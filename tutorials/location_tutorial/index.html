@@ -1,0 +1,3461 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.com/rcabdia/SurfQuake/tutorials/location_tutorial/">
+      
+      
+        <link rel="prev" href="../picking_tutorial/">
+      
+      
+        <link rel="next" href="../../processing_overview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Assoc & Locate - SurfQuake</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/surfquake_toolboxes.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#event-analysis-association-and-location-tutorial-6" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="SurfQuake" class="md-header__button md-logo" aria-label="SurfQuake" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SurfQuake
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Assoc & Locate
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Installation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../seismic_data_files/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../tutorial1/" class="md-tabs__link">
+          
+  
+  
+  Tutorial Book
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../processing_overview/" class="md-tabs__link">
+          
+  
+  
+  Signal Processing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../picker/" class="md-tabs__link">
+          
+  
+  
+  Event Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ppsd_DB/" class="md-tabs__link">
+          
+  
+  
+  Noise Processing
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../create_metadata/" class="md-tabs__link">
+          
+  
+  
+  Utilities
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SurfQuake" class="md-nav__button md-logo" aria-label="SurfQuake" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    SurfQuake
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../seismic_data_files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Book
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial Book
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1_part2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1_part3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polarization_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polarization & Rotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-Frequency Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beamforming_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beamfoming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xcorr_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CrossCorrelation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../picking_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Picking & First Polarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assoc & Locate
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assoc & Locate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-what-does-the-associator-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: What does the associator do?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-the-real-config-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: The REAL config file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-associate-the-picks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Associate the picks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-the-output-files-of-the-associator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: The output files of the associator
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: The output files of the associator">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#catalog_seltxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        catalog_sel.txt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nll_inputtxt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nll_input.txt
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-how-does-nonlinloc-locate-an-earthquake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: How does NonLinLoc locate an earthquake?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-the-velocity-model-and-the-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: The velocity model and the grid
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 6: The velocity model and the grid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-1d-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 1D model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The grid
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-the-first-location" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: The first location
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-8-choosing-the-stations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8: Choosing the stations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-9-station-corrections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 9: Station corrections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-10-the-location-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 10: The location files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-11-association-and-location-from-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 11: Association and location from Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-12-the-bash-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 12: The bash script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-comes-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What comes next?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discussion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signal Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signal Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trace_header_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trace Header
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explore_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Traces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_stream_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Stream
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../particle_motion_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particle Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spectral_analysis_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-Frequency Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../beamforming_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beamforming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characteristic_functions_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Characteristic Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plotting_interaction_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting Interaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../synthetic_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate Test Signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    My Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bash_script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash Script Interaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase Picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../xcorr_picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Xcorr Picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Associator
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event Associator
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../associate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering Associate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coincidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coincidence Trigger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../locate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Location
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Focal Mechanism
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../focmec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Motion Polarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moment Tensor Inversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Noise Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Noise Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PPSD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PPSD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ppsd_DB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DataBase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ppsd_plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting & Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ambient_noise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambient Noise Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dispersion_curves_processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispersion Curves Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../create_metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manage_catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manage Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="event-analysis-association-and-location-tutorial-6"><span style="color:darkcyan;"> <strong>Event Analysis: Association and Location Tutorial 6</strong> </span></h1>
+<p>At the end of <a href="../picking_tutorial/">Tutorial 5</a> we had the folder <code>tutorial5/picks</code> full of arrival times: the daily folder <code>20210126</code> with one file per station and phase, <code>nll_picks.txt</code> with all the picks and <code>nll_picks_polarities.txt</code> with the first-motion polarities of PolarCAP. That is a lot of information, but it is still a list of <strong>loose picks</strong>: PhaseNet picked every station alone and has no idea which pick belongs to which earthquake, or where the earthquakes are. In this tutorial we will answer those two questions with the commands <code>associate</code> and <code>locate</code>:</p>
+<ol>
+<li>Understand what the <strong>associator REAL</strong> does with the picks.</li>
+<li>Prepare the REAL <strong>config file</strong> for the Granada network.</li>
+<li><strong>Associate</strong> the picks into earthquakes, keeping the polarities.</li>
+<li>Read the <strong>output files</strong> of the associator.</li>
+<li>Understand how <strong>NonLinLoc</strong> locates an earthquake.</li>
+<li>Prepare the <strong>1D velocity model</strong> and the <strong>grid</strong>.</li>
+<li><strong>Locate</strong> the earthquakes and read the residuals.</li>
+<li>Improve the locations by choosing the <strong>stations</strong> and applying <strong>station corrections</strong>.</li>
+<li>Read the location files <code>.hyp</code> and check that the <strong>polarities</strong> are ready for the focal mechanisms.</li>
+<li>Run everything from <strong>Python</strong> and from a <strong>bash script</strong>.</li>
+</ol>
+<p>We continue with the same data: the Granada sequence of <strong>26 January 2021</strong>, from 21:00 to 22:30 UTC, with the three earthquakes of magnitude around 4 at 21:36:32, 21:44:18 and 21:54:55 UTC. We keep working in the same folder, <code>tutorial5</code>, so the picks of Tutorial 5 are used directly. We only need to add two config files and the velocity model:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>--tutorial5
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    --data
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    --metadata
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        --ES_network.xml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    --configs
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        --typical_config.yaml
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        --plotting_config.yaml
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        --real_config.ini          (new)
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        --nll_config.ini           (new)
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    --model1D                      (new)
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        --modelP
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        --modelS
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    --project
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        --granada
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    --picks                        (from Tutorial 5)
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        --20210126
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>        --nll_picks.txt
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        --nll_picks_polarities.txt
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    --associate                    (created by surfquake)
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>        --work
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        --output
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    --location                     (created by surfquake)
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you did not finish Tutorial 5, go back and run Steps 2, 3 and 7 (project, pick and polarity). Without <code>nll_picks_polarities.txt</code> everything in this tutorial works too, but the location files will not contain the polarities that we need for the focal mechanisms.</p>
+</div>
+<p>All the commands of this tutorial are run from the folder that contains <code>tutorial5</code>. Association takes about one minute and a half the first time; location takes a few seconds.</p>
+<hr />
+<h2 id="step-1-what-does-the-associator-do">Step 1: What does the associator do?</h2>
+<p>Open <code>tutorial5/picks/nll_picks.txt</code> and look at the picks around 21:36. You will find the P and S picks of the first big earthquake, but also picks of small aftershocks, picks of noise and, sometimes, the same arrival picked twice. The <strong>associator</strong> must find groups of picks that can be explained by <strong>one earthquake</strong>: an origin time and a hypocentre that predict all the arrival times of the group.</p>
+<p>surfquake uses REAL, <em>Rapid Earthquake Association and Location</em> (<a href="https://pubs.geoscienceworld.org/ssa/srl/article/90/6/2276/572450" rel="noopener noreferrer" target="_blank">Zhang et al., 2019</a>). The idea is simple:</p>
+<ol>
+<li>REAL takes the <strong>earliest P pick</strong> that is not associated yet. The earthquake must be close to that station, so REAL builds a search grid of possible hypocentres around it (<code>HORIZONTAL_SEARCH_RANGE</code>, <code>DEPTH_SEARCH_RANGE</code>).</li>
+<li>For every point of the grid, it computes the origin time from the first pick and the travel times, and <strong>counts</strong> how many P and S picks of the other stations arrive at the predicted time (inside a time tolerance).</li>
+<li>The point that explains the largest number of picks with the smallest residuals is the candidate event. If it has enough picks (<code>MIN_NUM_P_WAVE_PICKS</code>, <code>MIN_NUM_S_WAVE_PICKS</code>, <code>NUM_STATIONS_RECORDED</code>), the event is accepted and its picks are removed from the list.</li>
+<li>REAL repeats with the next free P pick until the list is empty. Finally, duplicated events and outlier picks are removed, and the events are relocated.</li>
+</ol>
+<p>REAL needs the <strong>travel times</strong> of P and S waves for all distances and depths. They are computed once with ObsPy TauP and stored in a table, <code>ttdb.txt</code>, in the working folder.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>REAL gives a <strong>first location</strong> of every event, but its grid is coarse (0.6° here). It is only a way to group the picks. The real location is done later with NonLinLoc.</p>
+</div>
+<hr />
+<h2 id="step-2-the-real-config-file">Step 2: The REAL config file</h2>
+<p>Create a template with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>real_config<span class="w"> </span>-o<span class="w"> </span>./tutorial5/configs
+</code></pre></div>
+<p>and edit <code>tutorial5/configs/real_config.ini</code> with the values for the Granada network:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>[GEOGRAPHIC_FRAME]
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>LAT_REF_MAX = 38.0000
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>LAT_REF_MIN = 35.5000
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>LON_REF_MIN = -6.8000
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>LON_REF_MAX = -0.8000
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>DEPTH = 10.00
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>#
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>[GRID_SEARCH_PARAMETERS]
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>HORIZONTAL_SEARCH_RANGE = 4.80
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>DEPTH_SEARCH_RANGE = 50.00
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>EVENT_TIME_WINDOW = 120.00
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>HORIZONTAL_SEARCH_GRID_SIZE = 0.60
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>DEPTH_SEARCH_GRID_SIZE = 10.00
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>#
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>[TRAVEL_TIME_GRID_SEARCH]
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>HORIZONTAL_RANGE = 5.00
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>DEPTH_RANGE = 50.00
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>DEPTH_GRID_RESOLUTION_SIZE = 2.00
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>HORIZONTAL_GRID_RESOLUTION_SIZE = 0.01
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>VELOCITY_MODEL =
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>#
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>[THRESHOLD_PICKS]
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>MIN_NUM_P_WAVE_PICKS = 3
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>MIN_NUM_S_WAVE_PICKS = 1
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>NUM_STATIONS_RECORDED = 1
+</code></pre></div>
+<p>Why these values?</p>
+<ul>
+<li><strong>Geographic frame.</strong> The stations go from 35.3° N to 38.6° N and from 6.7° W to 1.2° W. The frame covers the sequence and most of the network.</li>
+<li><strong>Search grid.</strong> The search goes 4.8° around the first station, every 0.6° horizontally and every 10 km in depth: <span class="arithmatex">\(2 \times 4.8 / 0.6 + 1 = 17\)</span> nodes in latitude and longitude, and 6 in depth, 1734 hypocentres in total. It is coarse, but it is enough to group the picks, and it is fast.</li>
+<li><strong>Event time window.</strong> 120 s: two picks more than 2 minutes apart never belong to the same event. The three big earthquakes are separated by more than 7 minutes.</li>
+<li><strong>Travel-time table.</strong> It must cover the largest event–station distance with some margin: 5° (about 550 km) and 50 km of depth, every 0.01° and every 2 km. That gives <span class="arithmatex">\(500 \times 26 = 13000\)</span> lines (500 distances and 26 depths, from 0 to 50 km), below the limit of REAL of 20000 lines.</li>
+<li><strong>Thresholds.</strong> An event needs at least 3 P picks and 1 S pick. These are permissive values: with 19 stations we prefer to find weak events and check them later.</li>
+<li><strong>VELOCITY_MODEL.</strong> Empty: surfquake uses its default 1D model. We will try our own model at the end of Step 4.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Every range must be a multiple of its step (5.00 / 0.01 and 50 / 2 here) and the table cannot have more than 20000 lines. If not, surfquake stops before running REAL and tells you which value to change.</p>
+</div>
+<hr />
+<h2 id="step-3-associate-the-picks">Step 3: Associate the picks</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>surfquake<span class="w"> </span>associate<span class="w"> </span>-i<span class="w"> </span>./tutorial5/metadata/ES_network.xml<span class="w"> </span>-p<span class="w"> </span>./tutorial5/picks<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/real_config.ini<span class="w"> </span>-w<span class="w"> </span>./tutorial5/associate/work<span class="w"> </span>-s<span class="w"> </span>./tutorial5/associate/output
+</code></pre></div>
+<ul>
+<li><code>-i</code> the metadata: REAL needs the coordinates of the stations.</li>
+<li><code>-p</code> the picks folder of Tutorial 5. REAL reads the daily folder <code>20210126</code>, and surfquake reads the polarities from the <code>.txt</code> pick files of that folder.</li>
+<li><code>-c</code> the config file.</li>
+<li><code>-w</code> the working folder: station file, travel-time table and temporary files.</li>
+<li><code>-s</code> the output folder.</li>
+</ul>
+<p>The most important lines of the output are:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>[INFO] Computing travel-time table with mymodel.nd: 0-5.0 deg every 0.01 deg, 0-50.0 km every 2.0 km (13000 lines)
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>[INFO] Travel-time table written in 64.9 s: ./tutorial5/associate/work/ttdb.txt
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>Running real. This may take a while...
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>Nlat= 17 Nlon= 17 Ndep= 6 Ntotal= 1734
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Actual     : Nst 19    Nps 326   Ntb 13000
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>before first selection: 35
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>remove duplicate events
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>after first selection: 7
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>before second selection: 7
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>remove suspicious events, outlier picks and duplicate associated picks
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>after second selection: 6
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>Relocate the 6 events using a simulated-annealing method
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>Finished after: 17.9 seconds
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>[INFO] 316 P-wave polarities read from 2 pick file(s)
+</code></pre></div>
+<p>Let's read them:</p>
+<ul>
+<li>The travel-time table took about 1 minute. It is saved in the working folder together with <code>ttdb_info.json</code>, which remembers the model and the grid. If you run <code>associate</code> again with the same values, you will see <code>[INFO] Reusing travel-time table ...</code> and that minute disappears.</li>
+<li>REAL used 19 stations and 326 picks.</li>
+<li>It found 35 candidates, but most of them were the same earthquake seen from different first stations. After removing duplicates and suspicious events, <strong>6 events</strong> remain.</li>
+<li>The <strong>316 polarities</strong> of PolarCAP were read (the same number we counted in Tutorial 5) and copied to the associated P picks.</li>
+</ul>
+<hr />
+<h2 id="step-4-the-output-files-of-the-associator">Step 4: The output files of the associator</h2>
+<p>The output folder contains:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>--associate/output
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    --catalog_sel.txt       the events (one line per event)
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    --phase_sel.txt         the events and their associated picks
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    --hypolocSA.dat         the events relocated by simulated annealing
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    --hypophase.dat         the picks in hypoDD/HYPOINVERSE-like format
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    --nll_input.txt         the picks of every event in NonLinLoc format (input of locate)
+</code></pre></div>
+<h3 id="catalog_seltxt">catalog_sel.txt</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>    1   2021 01 26 21:23:46.484    77026.484  3.1643 37.2217  -3.7620   0.00 10.026 1.156   3   1   4   1 210.99
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    2   2021 01 26 21:36:33.153    77793.153  2.8679 37.1749  -3.6679   0.00 12.106 0.417  18  16  34  16  61.29
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    3   2021 01 26 21:44:18.992    78258.992  4.6401 37.1473  -3.7738   0.00 12.026 0.417  17  15  32  14  76.58
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    4   2021 01 26 21:54:55.582    78895.582  4.6707 37.1749  -3.6679   0.00 12.268 0.412  18  15  33  15  61.29
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    5   2021 01 26 22:03:40.164    79420.164  4.0228 37.4752  -3.6174   0.00  9.840 0.744   5   5  10   5 217.31
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    6   2021 01 26 22:29:25.454    80965.454  3.9772 36.8752  -3.6174  50.00  9.781 0.963   4   5   9   3  89.68
+</code></pre></div>
+<p>The columns are: event number, date, origin time, origin time in seconds from the start of the day, standard deviation of the residuals (s), latitude, longitude, depth (km), median magnitude and its standard deviation (an uncalibrated amplitude magnitude, only useful to compare events), number of P picks, number of S picks, total picks, stations with both P and S, and azimuthal gap (°).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Origin time (UTC)</th>
+<th>P</th>
+<th>S</th>
+<th>Gap (°)</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>21:23:46.5</td>
+<td>3</td>
+<td>1</td>
+<td>211</td>
+<td>weak, only 4 picks</td>
+</tr>
+<tr>
+<td>2</td>
+<td>21:36:33.2</td>
+<td>18</td>
+<td>16</td>
+<td>61</td>
+<td>first ML 4.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>21:44:19.0</td>
+<td>17</td>
+<td>15</td>
+<td>77</td>
+<td>second ML 4.1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>21:54:55.6</td>
+<td>18</td>
+<td>15</td>
+<td>61</td>
+<td>ML 4.3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>22:03:40.2</td>
+<td>5</td>
+<td>5</td>
+<td>217</td>
+<td>weak aftershock</td>
+</tr>
+<tr>
+<td>6</td>
+<td>22:29:25.5</td>
+<td>4</td>
+<td>5</td>
+<td>90</td>
+<td>weak aftershock</td>
+</tr>
+</tbody>
+</table>
+<p>The three big earthquakes are there, at the times we knew, with about 33 picks each. Their REAL epicentres are close to Santa Fe, but notice the values: the latitudes and longitudes jump in steps of the grid, and the depth is 0 km for all of them. That is the coarse grid of REAL. The three weak events have very few picks and large gaps: they may be real aftershocks, but their locations will be poor.</p>
+<h3 id="nll_inputtxt">nll_input.txt</h3>
+<p>This is the file we will give to NonLinLoc. Every event is a block of picks separated by a blank line:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Station_name    Instrument  Component   P_phase_onset   P_phase_descriptor  First_Motion    Date    Hourmin Seconds GAU Err Coda_duration   Amplitude   Period
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>EMIJ    ?   ?   ?   P   U   20210126    2136    50.370  GAU 1.00E-01    -1.00E+00   486000000.0 -1.00E+00
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>EMIJ    ?   ?   ?   S   ?   20210126    2137    11.470  GAU 5.00E-01    -1.00E+00   1200000000.0    -1.00E+00
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>ESPR    ?   ?   ?   P   D   20210126    2137    04.707  GAU 1.00E-01    -1.00E+00   338000000.0 -1.00E+00
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>ESPR    ?   ?   ?   S   ?   20210126    2137    33.717  GAU 5.00E-01    -1.00E+00   1330000000.0    -1.00E+00
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>EGOR    ?   ?   ?   P   U   20210126    2136    38.370  GAU 4.00E-02    -1.00E+00   8660000000.0    -1.00E+00
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>...
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>UMV15   ?   ?   ?   P   U   20210126    2136    33.980  GAU 2.00E-02    -1.00E+00   149000000000.0  -1.00E+00
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>UMV15   ?   ?   ?   S   ?   20210126    2136    35.890  GAU 7.00E-02    -1.00E+00   519000000000.0  -1.00E+00
+</code></pre></div>
+<p>Compare it with the table of polarities of the first earthquake in Tutorial 5 (Step 7): EMIJ and EGOR are <strong>U</strong>, ESPR is <strong>D</strong>. The column <code>First_Motion</code> now carries the polarities of PolarCAP, and the S picks keep <code>?</code>. The column <code>Err</code> is the pick uncertainty in seconds, computed from the PhaseNet probability: confident picks have small errors (0.02–0.1 s) and weak picks have 0.5 s. NonLinLoc uses it to weight every pick.</p>
+<div class="admonition info">
+<p class="admonition-title">Using your own velocity model in REAL</p>
+<p>The default model of surfquake is a general crustal model. If you have a model of your region, write it in TauP <code>.nd</code> format and set its path in <code>VELOCITY_MODEL</code>. This is the Granada model that we will use with NonLinLoc in Step 6, written for TauP (depth, Vp, Vs, density, Qp, Qs; a repeated depth makes a discontinuity, and below the line <code>mantle</code> it continues with the default model down to the centre of the Earth):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>    0.00   6.10   3.49   2.70   1456.0   600.0
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>   11.00   6.10   3.49   2.70   1456.0   600.0
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>   11.00   6.40   3.66   2.70   1456.0   600.0
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>   24.00   6.40   3.66   2.70   1456.0   600.0
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>   24.00   6.90   3.94   2.70   1456.0   600.0
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>   31.00   6.90   3.94   2.70   1456.0   600.0
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>mantle
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>   31.00   8.00   4.47   3.38   1446.0   600.0
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>   45.63   8.04   4.47   3.38   1446.0   600.0
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>   60.00   8.08907   4.47715   3.37688   1447.0   600.0
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>...    (rest of the default model, down to 6371 km)
+</code></pre></div>
+<p>With <code>VELOCITY_MODEL = ./granada.nd</code> (a relative path is searched from the folder of the <code>.ini</code> file), the table is computed with this model (about 5 minutes the first time, and cached as before) and REAL finds <strong>7 events</strong> instead of 6: the same six plus a weak one at 21:49:24 with 12 picks. The association depends on the model: a model closer to the real Earth explains more picks.</p>
+<p>Avoid low-velocity layers, especially for S: TauP does not find a first arrival for some distances and surfquake stops with the message <code>No P or S travel time at dist=..., depth=...</code>.</p>
+</div>
+<hr />
+<h2 id="step-5-how-does-nonlinloc-locate-an-earthquake">Step 5: How does NonLinLoc locate an earthquake?</h2>
+<p>NonLinLoc (<a href="http://alomax.free.fr/nlloc/" rel="noopener noreferrer" target="_blank">Lomax et al., 2000</a>) does not linearise the problem like the classical location programs. It explores the space and computes, for every possible hypocentre <span class="arithmatex">\(\mathbf{x}\)</span>, how probable it is. The steps are:</p>
+<ol>
+<li><strong>Velocity grid</strong> (<code>Vel2Grid</code>): the velocity model is written on a grid.</li>
+<li><strong>Travel-time grids</strong> (<code>Grid2Time</code>): for every station and phase, the travel time from the station to every node of the grid. These are computed only once (option <code>-g</code>).</li>
+<li><strong>Location</strong> (<code>NLLoc</code>): for a hypocentre <span class="arithmatex">\(\mathbf{x}\)</span>, the residual of pick <span class="arithmatex">\(i\)</span> is the observed minus the predicted arrival time, <span class="arithmatex">\(r_i = t_i^{obs} - (T_0 + t_i^{calc}(\mathbf{x}))\)</span>. With Gaussian errors (<code>METHOD = GAU_ANALYTIC</code>, <a href="https://www.jstage.jst.go.jp/article/jgeo1949/50/1/50_1_159/_article" rel="noopener noreferrer" target="_blank">Tarantola and Valette, 1982</a>), the origin time <span class="arithmatex">\(T_0\)</span> is solved analytically and the probability density is</li>
+</ol>
+<div class="arithmatex">\[
+PDF(\mathbf{x}) \propto \exp\left(-\frac{1}{2} \sum_i \frac{r_i^2}{\sigma_i^2}\right)
+\]</div>
+<p>where <span class="arithmatex">\(\sigma_i\)</span> is the pick error (<code>Err</code>) plus a model error. The <strong>oct-tree</strong> search divides the grid into cells and keeps dividing the most probable ones, so it finds the maximum of the PDF without computing every node.</p>
+<p>The result is not only a point: it is a <strong>cloud of probable hypocentres</strong> (<code>.scat</code> file). Its size and shape give the location errors.</p>
+<p>In surfquake, all of this is done by:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>surfquake<span class="w"> </span>locate<span class="w"> </span>-i<span class="w"> </span>&lt;metadata&gt;<span class="w"> </span>-c<span class="w"> </span>&lt;nll_config.ini&gt;<span class="w"> </span>-o<span class="w"> </span>&lt;output_folder&gt;<span class="w"> </span>-g
+</code></pre></div>
+<hr />
+<h2 id="step-6-the-velocity-model-and-the-grid">Step 6: The velocity model and the grid</h2>
+<h3 id="the-1d-model">The 1D model</h3>
+<p>Create the folder <code>tutorial5/model1D</code> with two files, <code>modelP</code> and <code>modelS</code>. Both files have the <strong>same content</strong>: NonLinLoc takes Vp from one and Vs from the other. Each line is a layer, <code>LAYER depth VpTop VpGrad VsTop VsGrad rhoTop rhoGrad</code>, with the depth to the top of the layer in km, the velocities in km/s at the top and their gradients in km/s per km. This is the model of the Granada example (<a href="https://github.com/rcabdia/test_surfquake/tree/main/Granada/inputs/model1D" rel="noopener noreferrer" target="_blank">download it here</a>); the first lines describe the crust and the Moho at 31 km:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>LAYER   0.0  6.1 0.0    3.49  0.0  2.7 0.0
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>LAYER  11.0  6.4 0.0    3.66  0.0  2.7 0.0
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>LAYER  24.0  6.9 0.0    3.94  0.0  2.7 0.0
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>LAYER  31.0  8.0 0.0    4.57  0.0  2.7 0.0
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>LAYER    45.63   8.0412  0.000118   4.4737  0.000353
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>LAYER    56.25   8.0425  0.000118   4.4775  0.000353
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>...
+</code></pre></div>
+<h3 id="the-grid">The grid</h3>
+<p>Create the template and edit it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>nll_config<span class="w"> </span>-o<span class="w"> </span>./tutorial5/configs
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>[GRID_CONFIGURATION]
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>LATITUDE = 36.38
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>LONGITUDE = -4.70
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>DEPTH_KM = -3.0
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>X = 180
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>Y = 180
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>Z = 50
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>DX = 1
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>DY = 1
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>DZ = 1
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>GEO_TRANSFORMATION = SIMPLE
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>GRID_TYPE = SLOW_LEN
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>PATH_TO_PICKS = /full/path/to/tutorial5/associate/output/nll_input.txt
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>PATH_TO_1D_MODEL = /full/path/to/tutorial5/model1D
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>PATH_TO_3D_MODEL = NONE
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>MODEL = 1D
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>P_WAVE_TYPE = TRUE
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>S_WAVE_TYPE = TRUE
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>#
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>[TRAVEL_TIMES_CONFIGURATION]
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>DISTANCE_LIMIT = 300
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>GRID = 1D
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>#
+<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a>[LOCATION_PARAMETERS]
+<a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a>SEARCH = OCT-TREE
+<a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a>METHOD = GAU_ANALYTIC
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Write <strong>full paths</strong> in <code>PATH_TO_PICKS</code> and <code>PATH_TO_1D_MODEL</code>. NonLinLoc runs inside the output folder, so a relative path would point to the wrong place.</p>
+</div>
+<p><img alt="Screenshot" src="img/T6_grid.png" /></p>
+<!-- IMAGE PLACEHOLDER: map with the 19 stations (triangles), the location grid (180 x 180 km, SW corner at 36.38 N, 4.70 W), its centre (37.19 N, 3.70 W) and two circles of 150 and 300 km around the centre. -->
+
+<p>What do these values mean?</p>
+<ul>
+<li><strong>GEO_TRANSFORMATION = SIMPLE</strong> and <strong>MODEL = 1D</strong>: a flat local grid in km, with the 1D model. (<code>GLOBAL</code> uses the global model ak135 and ignores the 1D model; it is for regional and teleseismic events.)</li>
+<li><strong>LATITUDE, LONGITUDE</strong>: in 1D mode, the origin of the grid is its <strong>south-west corner</strong>. The grid goes <span class="arithmatex">\(X \cdot DX = 180\)</span> km to the east and <span class="arithmatex">\(Y \cdot DY = 180\)</span> km to the north, so its centre is at 37.19° N, 3.70° W, right on the sequence. The earthquakes must be inside the grid; the stations do not need to be.</li>
+<li><strong>DEPTH_KM = -3</strong> and <strong>Z = 50</strong>: the grid goes from 3 km <strong>above</strong> sea level to 47 km depth. The negative top is needed because some stations are high in the mountains (EBER is at 1690 m, EGOR at 1378 m). In NonLinLoc, depths are measured from sea level, so a negative depth means above sea level.</li>
+<li><strong>DX = DY = DZ = 1</strong> km: the size of the cells.</li>
+<li><strong>DISTANCE_LIMIT</strong>: only the stations closer than this distance (km) to the <strong>centre of the grid</strong> are used. We start with 300 km: all the stations.</li>
+<li><strong>P_WAVE_TYPE, S_WAVE_TYPE</strong>: travel times for both phases.</li>
+</ul>
+<p>For a 1D model, surfquake computes the travel times on a 2D grid (distance and depth) for every station. The 2D grid is long enough to reach every node of the location grid from every station inside <code>DISTANCE_LIMIT</code>, so no station is dropped.</p>
+<hr />
+<h2 id="step-7-the-first-location">Step 7: The first location</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>surfquake<span class="w"> </span>locate<span class="w"> </span>-i<span class="w"> </span>./tutorial5/metadata/ES_network.xml<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/nll_config.ini<span class="w"> </span>-o<span class="w"> </span>./tutorial5/location/regional<span class="w"> </span>-g
+</code></pre></div>
+<p>The option <code>-g</code> computes the velocity and travel-time grids (1–2 seconds with this 1D model). For every event NonLinLoc prints how many picks it uses:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>... 4 observations read, 4 will be used for location (.../location.20210126.212346).
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>... 34 observations read, 34 will be used for location (.../location.20210126.213633).
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>... 32 observations read, 32 will be used for location (.../location.20210126.214419).
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>... 33 observations read, 33 will be used for location (.../location.20210126.215456).
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>... 10 observations read, 10 will be used for location (.../location.20210126.220346).
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>... 9 observations read, 9 will be used for location (.../location.20210126.222933).
+</code></pre></div>
+<p>At the end, surfquake writes a summary of all the events in <code>tutorial5/location/regional/catalog.txt</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Origin time (UTC)</th>
+<th>RMS (s)</th>
+<th>Lat (°)</th>
+<th>Lon (°)</th>
+<th>Depth (km)</th>
+<th>Phases</th>
+<th>Gap (°)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21:23:45.89</td>
+<td>1.85</td>
+<td>37.1918</td>
+<td>-3.7450</td>
+<td>1.7</td>
+<td>4</td>
+<td>243</td>
+</tr>
+<tr>
+<td>21:36:33.48</td>
+<td>1.66</td>
+<td>37.1524</td>
+<td>-3.7310</td>
+<td>-1.9</td>
+<td>34</td>
+<td>72</td>
+</tr>
+<tr>
+<td>21:44:18.84</td>
+<td>2.39</td>
+<td>37.1622</td>
+<td>-3.7547</td>
+<td>-1.9</td>
+<td>32</td>
+<td>73</td>
+</tr>
+<tr>
+<td>21:54:55.96</td>
+<td>2.36</td>
+<td>37.1652</td>
+<td>-3.7551</td>
+<td>-1.9</td>
+<td>33</td>
+<td>73</td>
+</tr>
+<tr>
+<td>22:03:42.60</td>
+<td>1.95</td>
+<td>37.3685</td>
+<td>-3.6867</td>
+<td>11.0</td>
+<td>10</td>
+<td>208</td>
+</tr>
+<tr>
+<td>22:29:28.53</td>
+<td>2.48</td>
+<td>37.1625</td>
+<td>-3.6405</td>
+<td>31.0</td>
+<td>9</td>
+<td>136</td>
+</tr>
+</tbody>
+</table>
+<p>The epicentres are already better than those of REAL, but two things are wrong:</p>
+<ul>
+<li>The <strong>RMS</strong> of the big events is 1.7–2.4 s. With picks of 0.02–0.1 s of uncertainty, we expect a few tenths of a second.</li>
+<li>The three big earthquakes are at <strong>-1.9 km</strong>, that is, 1.9 km above sea level, at the top of the grid. The search wanted to go even higher. An earthquake stuck at the border of the grid is always a warning.</li>
+</ul>
+<p>Let's look at the residuals of the first earthquake (21:36) in its <code>.hyp</code> file, sorted by distance:</p>
+<table>
+<thead>
+<tr>
+<th>Station</th>
+<th>Distance (km)</th>
+<th>P residual (s)</th>
+<th>S residual (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UMV15</td>
+<td>8</td>
+<td>-0.80</td>
+<td>0.14</td>
+</tr>
+<tr>
+<td>EQTA</td>
+<td>26</td>
+<td>-1.48</td>
+<td>-1.05</td>
+</tr>
+<tr>
+<td>ELGU</td>
+<td>33</td>
+<td>-0.30</td>
+<td>1.28</td>
+</tr>
+<tr>
+<td>EGOR</td>
+<td>34</td>
+<td>-0.66</td>
+<td>0.99</td>
+</tr>
+<tr>
+<td>EBER</td>
+<td>80</td>
+<td>-0.57</td>
+<td>-</td>
+</tr>
+<tr>
+<td>E0802</td>
+<td>102</td>
+<td>-0.86</td>
+<td>-0.72</td>
+</tr>
+<tr>
+<td>EMIJ</td>
+<td>113</td>
+<td>-1.67</td>
+<td>5.56</td>
+</tr>
+<tr>
+<td>EADA</td>
+<td>136</td>
+<td>-0.64</td>
+<td>-0.24</td>
+</tr>
+<tr>
+<td>ENIJ</td>
+<td>137</td>
+<td>-0.88</td>
+<td>6.29</td>
+</tr>
+<tr>
+<td>EALB</td>
+<td>149</td>
+<td>-1.21</td>
+<td>-0.56</td>
+</tr>
+<tr>
+<td>ECAB</td>
+<td>181</td>
+<td>-1.52</td>
+<td>0.99</td>
+</tr>
+<tr>
+<td>ELOR</td>
+<td>183</td>
+<td>1.90</td>
+<td>3.40</td>
+</tr>
+<tr>
+<td>TLOR</td>
+<td>188</td>
+<td>1.22</td>
+<td>4.59</td>
+</tr>
+<tr>
+<td>ESPR</td>
+<td>191</td>
+<td>1.28</td>
+<td>7.84</td>
+</tr>
+<tr>
+<td>EZAR</td>
+<td>195</td>
+<td>1.30</td>
+<td>3.62</td>
+</tr>
+<tr>
+<td>EMUR</td>
+<td>231</td>
+<td>1.27</td>
+<td>-</td>
+</tr>
+<tr>
+<td>ETOB</td>
+<td>251</td>
+<td>0.33</td>
+<td>4.16</td>
+</tr>
+<tr>
+<td>EMIN</td>
+<td>268</td>
+<td>-1.22</td>
+<td>7.17</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern is clear: the P waves arrive <strong>late</strong> at most stations beyond 180 km (positive residuals), and many distant S picks are 3–8 s late. At those distances the first arrivals travel along the Moho (Pn and Sn), and a simple 1D model cannot reproduce the real crust under the Betic Cordillera: the Moho is deeper and changes a lot from place to place. Moreover, PhaseNet often picks the strong later S phases (Sg or Lg) instead of the weak first arrival Sn. To reduce the total misfit, the search moves the hypocentre to where it can absorb part of those errors, and that pushes the earthquakes to the surface.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The residuals are the best diagnosis of a location. Before trusting a hypocentre, look at them: one or two bad picks give large residuals at one or two stations; a problem of the model gives residuals that grow with the distance or change with the azimuth.</p>
+</div>
+<hr />
+<h2 id="step-8-choosing-the-stations">Step 8: Choosing the stations</h2>
+<p>The simplest solution is to locate with the stations where our model works: the local ones. Change one line of <code>nll_config.ini</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>DISTANCE_LIMIT = 150
+</code></pre></div>
+<p>and locate again (with <code>-g</code>, because the list of stations is decided when the travel times are computed):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>surfquake<span class="w"> </span>locate<span class="w"> </span>-i<span class="w"> </span>./tutorial5/metadata/ES_network.xml<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/nll_config.ini<span class="w"> </span>-o<span class="w"> </span>./tutorial5/location/local<span class="w"> </span>-g
+</code></pre></div>
+<p>Now only 9 stations are used: UMV15, EQTA, ELGU, EGOR, EBER, E0802, EMIJ, EADA and ENIJ.</p>
+<table>
+<thead>
+<tr>
+<th>Origin time (UTC)</th>
+<th>RMS (s)</th>
+<th>Lat (°)</th>
+<th>Lon (°)</th>
+<th>Depth (km)</th>
+<th>Phases</th>
+<th>Gap (°)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21:36:32.99</td>
+<td>1.16</td>
+<td>37.1631</td>
+<td>-3.7185</td>
+<td>-1.8</td>
+<td>17</td>
+<td>69</td>
+</tr>
+<tr>
+<td>21:44:18.65</td>
+<td>1.06</td>
+<td>37.1790</td>
+<td>-3.7055</td>
+<td>2.6</td>
+<td>16</td>
+<td>66</td>
+</tr>
+<tr>
+<td>21:54:55.44</td>
+<td>0.73</td>
+<td>37.1900</td>
+<td>-3.7020</td>
+<td>4.4</td>
+<td>17</td>
+<td>69</td>
+</tr>
+<tr>
+<td>22:03:44.16</td>
+<td>0.36</td>
+<td>37.2860</td>
+<td>-3.6875</td>
+<td>7.9</td>
+<td>8</td>
+<td>230</td>
+</tr>
+<tr>
+<td>22:29:32.77</td>
+<td>0.34</td>
+<td>37.2224</td>
+<td>-3.6825</td>
+<td>2.8</td>
+<td>7</td>
+<td>192</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The RMS of the big events goes down to 0.7–1.2 s, and two of them are no longer at the top of the grid.</li>
+<li>The gap is still small (66–69°): the local stations surround the sequence.</li>
+<li>The event of 21:23 is no longer located: only 2 of its 4 picks are within 150 km, and NonLinLoc needs at least 4 (<code>WARNING: too few observations to locate (2 available, 4 needed), skipping event.</code>).</li>
+</ul>
+<p>The RMS is still too high. The remaining residuals have a pattern too: the same station has a similar residual in all the earthquakes. EMIJ and ENIJ, for example, have S residuals of +5 to +7 s in every event. This is what <strong>station corrections</strong> are for.</p>
+<hr />
+<h2 id="step-9-station-corrections">Step 9: Station corrections</h2>
+<p>Part of every residual does not depend on the earthquake but on the station: the rocks just below it, its altitude, the real structure along the path, or, as with EMIJ and ENIJ, a systematic mistake of the picker. If we locate all the events, the <strong>average residual</strong> of each station and phase is an estimate of that delay. We subtract it from the observations and locate again; after a few iterations the corrections converge.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>surfquake<span class="w"> </span>locate<span class="w"> </span>-i<span class="w"> </span>./tutorial5/metadata/ES_network.xml<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/nll_config.ini<span class="w"> </span>-o<span class="w"> </span>./tutorial5/location/local_corr<span class="w"> </span>-g<span class="w"> </span>-s<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span>
+</code></pre></div>
+<ul>
+<li><code>-s</code> applies station corrections.</li>
+<li><code>-n 5</code> makes 5 iterations: the first one without corrections, and each new one with the corrections of the previous one.</li>
+</ul>
+<p>The corrections of the last iteration are in <code>tutorial5/location/local_corr/loc/last.stat_totcorr</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>#         ID      Phase   Nres      TotCorr      StdDev
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>LOCDELAY  E0802 P 3        0.180022     0.132630
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>LOCDELAY  E0802 S 3        1.038388     0.132465
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>LOCDELAY  EADA P 3        0.244063     0.078476
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>...
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>LOCDELAY  EMIJ P 3        -1.639817    0.096982
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>LOCDELAY  EMIJ S 3        4.719214     0.601670
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>LOCDELAY  ENIJ P 2        0.046997     0.079729
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>LOCDELAY  ENIJ S 2        7.259544     0.369231
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>LOCDELAY  EQTA P 5        -0.332629    0.098162
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a>LOCDELAY  EQTA S 5        0.114381     0.172628
+<a id="__codelineno-18-12" name="__codelineno-18-12" href="#__codelineno-18-12"></a>LOCDELAY  UMV15 P 5        -0.388898    0.036954
+<a id="__codelineno-18-13" name="__codelineno-18-13" href="#__codelineno-18-13"></a>LOCDELAY  UMV15 S 5        0.432356     0.037665
+</code></pre></div>
+<p><code>Nres</code> is the number of residuals used, <code>TotCorr</code> the correction in seconds and <code>StdDev</code> its spread between events. A small spread means a consistent delay. The new catalog:</p>
+<table>
+<thead>
+<tr>
+<th>Origin time (UTC)</th>
+<th>RMS (s)</th>
+<th>Lat (°)</th>
+<th>Lon (°)</th>
+<th>Depth (km)</th>
+<th>Max/Min hor. error (km)</th>
+<th>Depth error (km)</th>
+<th>Phases</th>
+<th>Gap (°)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21:36:32.93</td>
+<td>0.13</td>
+<td>37.1802</td>
+<td>-3.7011</td>
+<td>4.1</td>
+<td>1.1 / 0.9</td>
+<td>3.2</td>
+<td>17</td>
+<td>67</td>
+</tr>
+<tr>
+<td>21:44:18.35</td>
+<td>0.18</td>
+<td>37.1857</td>
+<td>-3.6974</td>
+<td>6.4</td>
+<td>1.1 / 0.9</td>
+<td>1.3</td>
+<td>16</td>
+<td>68</td>
+</tr>
+<tr>
+<td>21:54:55.53</td>
+<td>0.13</td>
+<td>37.1857</td>
+<td>-3.6999</td>
+<td>1.3</td>
+<td>1.1 / 0.7</td>
+<td>2.8</td>
+<td>17</td>
+<td>68</td>
+</tr>
+<tr>
+<td>22:03:45.11</td>
+<td>0.08</td>
+<td>37.2328</td>
+<td>-3.6883</td>
+<td>3.3</td>
+<td>3.6 / 1.0</td>
+<td>4.0</td>
+<td>8</td>
+<td>204</td>
+</tr>
+<tr>
+<td>22:29:33.01</td>
+<td>0.13</td>
+<td>37.1937</td>
+<td>-3.6977</td>
+<td>0.0</td>
+<td>2.8 / 1.2</td>
+<td>3.5</td>
+<td>7</td>
+<td>158</td>
+</tr>
+</tbody>
+</table>
+<p>The errors are given at 90% confidence. Now the RMS is 0.1–0.2 s, the three big earthquakes are within 1 km of each other, at 37.18–37.19° N and 3.70° W, and 1–6 km deep. This agrees with what we expected for the sequence (37.19° N, 3.69° W, about 5 km deep): the three big shocks broke almost the same place of the crust, a few kilometres below Santa Fe. The weak events of 22:03 and 22:29 are close to them, but their gaps (158–204°) and their few phases make them much less reliable.</p>
+<p><img alt="Screenshot" src="img/T6_locations.png" /></p>
+<!-- IMAGE PLACEHOLDER: map comparing the epicentres of the 3 big earthquakes for: REAL (catalog_sel.txt), regional (Step 7), local (Step 8) and local + station corrections (Step 9), with the stations UMV15, EQTA, ELGU and EGOR. Optionally the scatter clouds (.scat) of the final locations. -->
+
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Station corrections are powerful, but they <strong>absorb any systematic error</strong>, not only the station delays. With only 5 events of the same cluster, a correction of 7 s at ENIJ does not describe the Earth: it hides the fact that PhaseNet picked a later S phase at that station. The corrections improve the <strong>relative</strong> locations of the cluster a lot; the <strong>absolute</strong> location still depends on the velocity model. Use many events, check that the corrections are physically reasonable, and remove the picks that are clearly wrong.</p>
+</div>
+<hr />
+<h2 id="step-10-the-location-files">Step 10: The location files</h2>
+<p>The folder <code>tutorial5/location/local_corr</code> contains:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>--local_corr
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    --catalog.txt     the summary of all the events
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    --loc             the location files (one set per event)
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>        --location.20210126.213633.grid0.loc.hyp
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>        --location.20210126.213633.grid0.loc.hdr
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>        --location.20210126.213633.grid0.loc.scat
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>        ......
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>        --last.stat_totcorr
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>    --model           velocity grids
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>    --time            travel-time and take-off angle grids of every station
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>    --stations        stations used
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>    --temp            NonLinLoc control files (useful to check the parameters)
+</code></pre></div>
+<p>The <code>.hyp</code> file is the complete description of one event. The first earthquake, <code>location.20210126.213633.grid0.loc.hyp</code>, starts with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>NLLOC &quot;.../location.20210126.213633.grid0&quot; &quot;LOCATED&quot; &quot;Location completed.&quot;
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>GEOGRAPHIC  OT 2021 01 26  21 36 32.929264  Lat 37.180219 Long -3.701078 Depth 4.058594
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>QUALITY  Pmax 0.111874 MFmin 0.507633 MFmax 16.0571 RMS 0.126006 Nphs 17 Gap 66.8921 Dist 7.30976 ...
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>STATISTICS  ExpectX 88.574230 Y 88.978468 Z 2.977778  CovXX 0.174849 XY 0.00480035 XZ -0.270439 YY 0.255721 YZ 0.151968 ZZ 3.70839 ...
+</code></pre></div>
+<ul>
+<li><strong>GEOGRAPHIC</strong>: origin time and hypocentre (the maximum of the PDF).</li>
+<li><strong>QUALITY</strong>: RMS, number of phases, gap and distance to the nearest station (<code>Dist</code>, 7.3 km: UMV15).</li>
+<li><strong>STATISTICS</strong>: the mean of the cloud (<code>ExpectX/Y/Z</code>, in km inside the grid) and its covariance. The variance in depth (<code>ZZ</code>, 3.7 km²) is much larger than in the horizontal (0.17 and 0.26 km²): as usual, the depth is the worst-constrained coordinate.</li>
+</ul>
+<p>Then come the phases, one line per pick:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>PHASE ID Ins Cmp On Pha  FM Date     HrMn   Sec     Err  ErrMag    Coda      Amp       Per  &gt;   TTpred    Res       Weight    StaLoc(X  Y         Z)        SDist    SAzim  RAz  RDip RQual    Tcorr
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>UMV15  ?    ?    ? P      U 20210126 2136   33.9800 GAU  2.00e-02 ... &gt;    1.4174    0.0195    1.5251   82.2435   92.7640   -0.5490    7.3098 301.17 301.2 122.2  9    -0.3862
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>EQTA   ?    ?    ? P      U 20210126 2136   36.3270 GAU  2.00e-02 ... &gt;    3.9155   -0.1694    1.5251  111.5999   91.7359   -1.1000   23.2658  83.20  83.2 102.8  9    -0.3484
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>ELGU   ?    ?    ? P      U 20210126 2136   38.6100 GAU  7.00e-02 ... &gt;    5.8731   -0.0944    1.3723   95.4881   54.2410   -0.7800   35.4358 168.62 168.6  98.3  9    -0.0980
+</code></pre></div>
+<p>After the <code>&gt;</code> sign: predicted travel time, residual, weight, station position in the grid, distance (<code>SDist</code>, km), azimuth from the event to the station (<code>SAzim</code>), and the <strong>direction of the ray when it leaves the hypocentre</strong>: its azimuth (<code>RAz</code>) and its dip (<code>RDip</code>, measured from the vertical: 0° is straight down, 90° horizontal, more than 90° upwards). The last column, <code>Tcorr</code>, is the station correction applied.</p>
+<p>Now look at the column <code>FM</code>: the <strong>polarities of PolarCAP have survived the whole chain</strong>, pick → polarity → associate → locate. Together with <code>RAz</code> and <code>RDip</code> they are exactly what we need to draw the first motions on the focal sphere. These are the P polarities of the first earthquake that were used in the location:</p>
+<table>
+<thead>
+<tr>
+<th>Station</th>
+<th>Distance (km)</th>
+<th>Polarity</th>
+<th>RAz (°)</th>
+<th>RDip (°)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UMV15</td>
+<td>7.3</td>
+<td>U</td>
+<td>301.2</td>
+<td>122.2</td>
+</tr>
+<tr>
+<td>EQTA</td>
+<td>23.3</td>
+<td>U</td>
+<td>83.2</td>
+<td>102.8</td>
+</tr>
+<tr>
+<td>ELGU</td>
+<td>35.4</td>
+<td>U</td>
+<td>168.6</td>
+<td>98.3</td>
+</tr>
+<tr>
+<td>EGOR</td>
+<td>37.0</td>
+<td>U</td>
+<td>257.8</td>
+<td>98.9</td>
+</tr>
+<tr>
+<td>E0802</td>
+<td>98.0</td>
+<td>U</td>
+<td>16.3</td>
+<td>93.3</td>
+</tr>
+<tr>
+<td>EMIJ</td>
+<td>117.1</td>
+<td>U</td>
+<td>234.2</td>
+<td>84.0</td>
+</tr>
+<tr>
+<td>EADA</td>
+<td>134.5</td>
+<td>D</td>
+<td>324.7</td>
+<td>72.5</td>
+</tr>
+<tr>
+<td>ENIJ</td>
+<td>135.0</td>
+<td>D</td>
+<td>99.9</td>
+<td>72.5</td>
+</tr>
+</tbody>
+</table>
+<p>The near stations have rays going <strong>up</strong> (RDip &gt; 90°) because the earthquake is deeper than them; the distant ones leave the source downwards and come back as head waves. Notice also that the stations farther than 150 km are still in the file, with their polarities, but with weight 0, distance 0 and <code>RDip = -1</code>: they were not used in the location and they have no take-off angle, so the focal mechanism step will skip them.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This is the price of Step 8: 8 polarities instead of 18 for this event. If you need more polarities for the focal mechanisms, you can try a larger <code>DISTANCE_LIMIT</code> together with station corrections, but always check that the locations, and especially the depths, remain stable. A focal mechanism with a wrong depth has wrong take-off angles.</p>
+</div>
+<hr />
+<h2 id="step-11-association-and-location-from-python">Step 11: Association and location from Python</h2>
+<p>The same workflow with the library (<a href="https://projectisp.github.io/surfquaketutorial.github.io/associate/" rel="noopener noreferrer" target="_blank">RealCore</a> and <a href="https://projectisp.github.io/surfquaketutorial.github.io/locate/" rel="noopener noreferrer" target="_blank">NllManager</a>):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-22-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-22-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-22-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-22-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-22-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-22-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-22-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-22-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-22-10">10</a></span>
+<span class="normal"><a href="#__codelineno-22-11">11</a></span>
+<span class="normal"><a href="#__codelineno-22-12">12</a></span>
+<span class="normal"><a href="#__codelineno-22-13">13</a></span>
+<span class="normal"><a href="#__codelineno-22-14">14</a></span>
+<span class="normal"><a href="#__codelineno-22-15">15</a></span>
+<span class="normal"><a href="#__codelineno-22-16">16</a></span>
+<span class="normal"><a href="#__codelineno-22-17">17</a></span>
+<span class="normal"><a href="#__codelineno-22-18">18</a></span>
+<span class="normal"><a href="#__codelineno-22-19">19</a></span>
+<span class="normal"><a href="#__codelineno-22-20">20</a></span>
+<span class="normal"><a href="#__codelineno-22-21">21</a></span>
+<span class="normal"><a href="#__codelineno-22-22">22</a></span>
+<span class="normal"><a href="#__codelineno-22-23">23</a></span>
+<span class="normal"><a href="#__codelineno-22-24">24</a></span>
+<span class="normal"><a href="#__codelineno-22-25">25</a></span>
+<span class="normal"><a href="#__codelineno-22-26">26</a></span>
+<span class="normal"><a href="#__codelineno-22-27">27</a></span>
+<span class="normal"><a href="#__codelineno-22-28">28</a></span>
+<span class="normal"><a href="#__codelineno-22-29">29</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.real.real_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">RealCore</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.earthquake_location.run_nll</span><span class="w"> </span><span class="kn">import</span> <span class="n">NllManager</span><span class="p">,</span> <span class="n">Nllcatalog</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4"></a>
+<a id="__codelineno-22-5" name="__codelineno-22-5"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">&quot;./tutorial5&quot;</span><span class="p">)</span>
+<a id="__codelineno-22-7" name="__codelineno-22-7"></a>    <span class="n">inventory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;metadata&quot;</span><span class="p">,</span> <span class="s2">&quot;ES_network.xml&quot;</span><span class="p">)</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8"></a>
+<a id="__codelineno-22-9" name="__codelineno-22-9"></a>    <span class="c1"># 1. Association: the picks folder contains the daily folder and nll_picks_polarities.txt</span>
+<a id="__codelineno-22-10" name="__codelineno-22-10"></a>    <span class="n">rc</span> <span class="o">=</span> <span class="n">RealCore</span><span class="p">(</span><span class="n">inventory</span><span class="p">,</span>
+<a id="__codelineno-22-11" name="__codelineno-22-11"></a>                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;configs&quot;</span><span class="p">,</span> <span class="s2">&quot;real_config.ini&quot;</span><span class="p">),</span>
+<a id="__codelineno-22-12" name="__codelineno-22-12"></a>                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;picks&quot;</span><span class="p">),</span>
+<a id="__codelineno-22-13" name="__codelineno-22-13"></a>                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;associate&quot;</span><span class="p">,</span> <span class="s2">&quot;work&quot;</span><span class="p">),</span>
+<a id="__codelineno-22-14" name="__codelineno-22-14"></a>                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;associate&quot;</span><span class="p">,</span> <span class="s2">&quot;output&quot;</span><span class="p">))</span>
+<a id="__codelineno-22-15" name="__codelineno-22-15"></a>    <span class="n">rc</span><span class="o">.</span><span class="n">run_real</span><span class="p">()</span>
+<a id="__codelineno-22-16" name="__codelineno-22-16"></a>
+<a id="__codelineno-22-17" name="__codelineno-22-17"></a>    <span class="c1"># 2. Location with 5 iterations of station corrections</span>
+<a id="__codelineno-22-18" name="__codelineno-22-18"></a>    <span class="n">out</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;location&quot;</span><span class="p">,</span> <span class="s2">&quot;local_corr&quot;</span><span class="p">)</span>
+<a id="__codelineno-22-19" name="__codelineno-22-19"></a>    <span class="n">nll_manager</span> <span class="o">=</span> <span class="n">NllManager</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;configs&quot;</span><span class="p">,</span> <span class="s2">&quot;nll_config.ini&quot;</span><span class="p">),</span> <span class="n">inventory</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+<a id="__codelineno-22-20" name="__codelineno-22-20"></a>    <span class="n">nll_manager</span><span class="o">.</span><span class="n">clean_output_folder</span><span class="p">()</span>
+<a id="__codelineno-22-21" name="__codelineno-22-21"></a>    <span class="n">nll_manager</span><span class="o">.</span><span class="n">vel_to_grid</span><span class="p">()</span>      <span class="c1"># velocity grids</span>
+<a id="__codelineno-22-22" name="__codelineno-22-22"></a>    <span class="n">nll_manager</span><span class="o">.</span><span class="n">grid_to_time</span><span class="p">()</span>     <span class="c1"># travel-time grids</span>
+<a id="__codelineno-22-23" name="__codelineno-22-23"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+<a id="__codelineno-22-24" name="__codelineno-22-24"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Location iteration&quot;</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-22-25" name="__codelineno-22-25"></a>        <span class="n">nll_manager</span><span class="o">.</span><span class="n">run_nlloc</span><span class="p">(</span><span class="n">num_iter</span><span class="o">=</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-22-26" name="__codelineno-22-26"></a>
+<a id="__codelineno-22-27" name="__codelineno-22-27"></a>    <span class="c1"># 3. Summary of all the events</span>
+<a id="__codelineno-22-28" name="__codelineno-22-28"></a>    <span class="n">nll_catalog</span> <span class="o">=</span> <span class="n">Nllcatalog</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+<a id="__codelineno-22-29" name="__codelineno-22-29"></a>    <span class="n">nll_catalog</span><span class="o">.</span><span class="n">run_catalog</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Remember that <code>PATH_TO_PICKS</code> in <code>nll_config.ini</code> must point to <code>tutorial5/associate/output/nll_input.txt</code>.</p>
+<hr />
+<h2 id="step-12-the-bash-script">Step 12: The bash script</h2>
+<p>The whole workflow from Tutorial 5 to here in one <a href="https://projectisp.github.io/surfquaketutorial.github.io/bash_script/" rel="noopener noreferrer" target="_blank">bash script file</a>. Create <code>run_location.sh</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="ch">#!/bin/bash</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="c1"># Activate your conda environment</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">&quot;</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>conda<span class="w"> </span>activate<span class="w"> </span>surfquake<span class="w">  </span><span class="c1"># Replace with the name of your environment</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="nv">BASE</span><span class="o">=</span>./tutorial5
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="c1"># Tutorial 5: picks and polarities</span>
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a>surfquake<span class="w"> </span>project<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/data<span class="w"> </span>-s<span class="w"> </span><span class="nv">$BASE</span>/project<span class="w"> </span>-n<span class="w"> </span>granada
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>surfquake<span class="w"> </span>pick<span class="w"> </span>-f<span class="w"> </span><span class="nv">$BASE</span>/project/granada<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/picks<span class="w"> </span>-pt<span class="w"> </span><span class="m">0</span>.3<span class="w"> </span>-st<span class="w"> </span><span class="m">0</span>.3
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a>surfquake<span class="w"> </span>polarity<span class="w"> </span>-f<span class="w"> </span><span class="nv">$BASE</span>/picks/nll_picks.txt<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BASE</span>/project/granada<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/picks/nll_picks_polarities.txt<span class="w"> </span>-t<span class="w"> </span><span class="m">0</span>.9
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a>
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="c1"># Tutorial 6: association and location</span>
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a>surfquake<span class="w"> </span>associate<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/ES_network.xml<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BASE</span>/picks<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/real_config.ini<span class="w"> </span>-w<span class="w"> </span><span class="nv">$BASE</span>/associate/work<span class="w"> </span>-s<span class="w"> </span><span class="nv">$BASE</span>/associate/output
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a>surfquake<span class="w"> </span>locate<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/ES_network.xml<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/nll_config.ini<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/location/local_corr<span class="w"> </span>-g<span class="w"> </span>-s<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>chmod<span class="w"> </span>u+x<span class="w"> </span>run_location.sh
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>./run_location.sh
+</code></pre></div>
+<hr />
+<h2 id="what-comes-next">What comes next?</h2>
+<p>We have five located earthquakes, and every <code>.hyp</code> file contains the polarities of PolarCAP with the take-off angles of the rays. That is all we need for the next step: the <strong>focal mechanisms from first motions</strong> with <code>surfquake focmec</code> and <code>surfquake plotmec</code>. All the events of the folder <code>loc</code> are solved at once. See <a href="https://projectisp.github.io/surfquaketutorial.github.io/focmec/" rel="noopener noreferrer" target="_blank">First Motion Polarity</a>.</p>
+<hr />
+<h2 id="discussion">Discussion</h2>
+<ul>
+<li>The <strong>associator</strong> REAL turns loose picks into earthquakes: it searches a coarse grid of hypocentres around the first station and counts the picks that fit. Its locations are only a first guess.</li>
+<li>The <strong>travel-time table</strong> of REAL is computed once and reused. You can compute it with your own model (<code>VELOCITY_MODEL</code>, TauP <code>.nd</code> format), and the result of the association can change with it.</li>
+<li>The <strong>polarities</strong> of PolarCAP are copied to the associated P picks automatically if <code>nll_picks_polarities.txt</code> is in the picks folder, and they reach the location files.</li>
+<li><strong>NonLinLoc</strong> computes the probability of every possible hypocentre. In 1D mode the grid origin is its <strong>south-west corner</strong>, <code>DEPTH_KM</code> must be negative if there are stations above sea level, and <code>DISTANCE_LIMIT</code> selects the stations around the centre of the grid.</li>
+<li>Always look at the <strong>residuals</strong>. Here they grow with the distance: beyond about 150 km the 1D model does not explain the first arrivals and PhaseNet often picks later S phases. An event stuck at the border of the grid is a warning.</li>
+<li>Using only the <strong>local stations</strong> and <strong>station corrections</strong> reduces the RMS from about 2 s to 0.1–0.2 s and gathers the three big earthquakes within 1 km, at about 37.18° N, 3.70° W and 1–6 km deep.</li>
+<li>Station corrections absorb any systematic error. They are excellent for relative locations, but they do not fix a wrong model or wrong picks.</li>
+<li>The <strong>depth</strong> is the worst-constrained coordinate, and it controls the take-off angles of the focal mechanisms.</li>
+</ul>
+<hr />
+<h2 id="references">References</h2>
+<p>Lomax, Anthony, et al. "Probabilistic earthquake location in 3D and layered models: Introduction of a Metropolis-Gibbs method and comparison with linear locations." Advances in Seismic Event Location. Springer, Dordrecht (2000): 101-134.</p>
+<p>Tarantola, Albert, and Bernard Valette. "Inverse problems = quest for information." Journal of Geophysics 50.1 (1982): 159-170.</p>
+<p>Zhang, Miao, et al. "Rapid earthquake association and location." Seismological Research Letters 90.6 (2019): 2276-2284.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 <a href="https://robertocabieces.com"  target="_blank" rel="noopener">Roberto Cabieces</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/rcabdia/SurfQuake" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/ProgramSeismic" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
