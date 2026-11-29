@@ -2563,7 +2563,7 @@ R = -N\cos(\text{baz}) - E\sin(\text{baz}), \qquad T = N\sin(\text{baz}) - E\cos
 </ul>
 <p>The config file <code>typical_config.yaml</code> removes the trend, tapers and filters the traces between 0.5 and 8.5 Hz.</p>
 <p><img alt="GENF in ZNE" src="../img/TP_genf_zne.png" /></p>
-<p>The three traces are FR.GENF.00.HHZ, HH1 and HH2. Instead of N and E, GENF has the horizontal components <strong>1</strong> and <strong>2</strong>, a name used when the sensor is not exactly aligned with the north. The metadata says that HH1 points to 7° and HH2 to 97°, so they are close to N and E: surfquake reads 1 as N and 2 as E, and the error of 7° is small for this tutorial.</p>
+<p>The three traces are FR.GENF.00.HHZ, HH1 and HH2. Instead of N and E, GENF has the horizontal components <strong>1</strong> and <strong>2</strong>, a name used when the sensor is not exactly aligned with the north. The metadata says that HH1 points to 7° and HH2 to 97°, so they are close to N and E. Because the metadata is loaded, <code>rotate</code> uses these azimuths to correct the orientation before rotating (see the note at the end of Step 4).</p>
 <p>Look at the arrivals:</p>
 <ul>
 <li>The <strong>P wave</strong> arrives at about 02:03:06.1. It is clear on Z and on HH1 (north), and smaller on HH2 (east).</li>
@@ -2617,6 +2617,10 @@ R = -N\cos(\text{baz}) - E\sin(\text{baz}), \qquad T = N\sin(\text{baz}) - E\cos
 <li>The <strong>S wave</strong> is largest on <strong>T</strong>: at GENF this earthquake radiates mostly <strong>SH</strong> energy. The ratio between SH and SV depends on the focal mechanism and on the direction to the station, so at other stations the S wave can be larger on R.</li>
 </ul>
 <p>The interactive rotation is also possible with a fixed angle, for example <code>rotate NE-&gt;RT 194.2</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Orientation from the metadata</p>
+<p>When the metadata is loaded (<code>-i</code>), <code>rotate</code> first turns each sensor to the true Z, North and East with the azimuth and dip of its channels, and then rotates to R and T. This matters for components 1/2 that are not aligned with the north, and for ocean-bottom seismometers. Stations missing in the metadata are only renamed (1 → N, 2 → E). Use <code>rotate NE-&gt;RT --no_inventory</code> to skip the correction, or <code>rotate -&gt;ZNE</code> to only orient the sensors. See <a href="https://projectisp.github.io/surfquaketutorial.github.io/processing_stream_config/" rel="noopener noreferrer" target="_blank">Rotate Seismograms</a>.</p>
+</div>
 <hr />
 <h2 id="step-5-particle-motion-of-the-p-wave">Step 5: Particle motion of the P wave</h2>
 <p>The rotation used the back-azimuth computed from the event location. <strong>Polarization analysis</strong> does the opposite: it measures the direction of the wave from the waveforms of a single station.</p>
@@ -2718,7 +2722,7 @@ Planarity:       1.00
 <li><code>type: 'NE-&gt;RT'</code>: the rotation. The others are <code>RT-&gt;NE</code>, <code>ZNE-&gt;LQT</code> and <code>LQT-&gt;ZNE</code>.</li>
 <li><code>method: 'GAC'</code> (Great Arc Circle): the back-azimuth (and the incidence, for LQT) of each station is read from its header. With <code>method: 'FREE'</code>, the same <code>angle</code> (and <code>inclination</code>) is used for all the stations.</li>
 </ul>
-<p><code>rotate</code> is a stream method: by default it runs after the trace methods, on the stream of each event. The components of each station are renamed to Z/N/E if needed (1 → N, 2 → E) and cut to a common time window before rotating.</p>
+<p><code>rotate</code> is a stream method: by default it runs after the trace methods, on the stream of each event. The components of each station are oriented to the true Z/N/E with the metadata (only renamed 1 → N, 2 → E if the station is not in the metadata, or with <code>use_inventory: False</code>) and cut to a common time window before rotating.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>surfquake<span class="w"> </span>processing<span class="w"> </span>-p<span class="w"> </span>./tutorial1/project/andorra<span class="w"> </span>-i<span class="w"> </span>./tutorial1/metadata/inv_all.xml<span class="w"> </span>-e<span class="w"> </span>./tutorial1/events/event_ml35.txt<span class="w"> </span>-c<span class="w"> </span>./tutorial1/configs/rotate_config.yaml<span class="w"> </span>--phases<span class="w"> </span>p,s,P,S<span class="w"> </span>-cs<span class="w"> </span><span class="m">5</span><span class="w"> </span>-ce<span class="w"> </span><span class="m">20</span><span class="w"> </span>--plot_config<span class="w"> </span>./tutorial1/configs/plotting_config.yaml
 </code></pre></div>
 <p>The terminal shows the back-azimuth used for every station, and a summary:</p>
@@ -2845,11 +2849,7 @@ Planarity:       1.00
 <a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>        <span class="k">for</span> <span class="n">cha</span> <span class="ow">in</span> <span class="n">sta</span><span class="p">:</span>
 <a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>            <span class="nb">print</span><span class="p">(</span><span class="n">net</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="n">sta</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="n">cha</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="n">cha</span><span class="o">.</span><span class="n">azimuth</span><span class="p">,</span> <span class="n">cha</span><span class="o">.</span><span class="n">dip</span><span class="p">)</span>
 </code></pre></div>
-<p>surfquake reads 1 as N and 2 as E, so for ARBS the "north" component is really pointing to 241°. This means that:</p>
-<ul>
-<li>The <strong>rotation</strong> of ARBS to R and T uses the wrong axes: its R and T components are <strong>not</strong> the real radial and transverse.</li>
-<li>The <strong>azimuth</strong> measured with <code>pm</code> at ARBS is relative to the axes of the sensor, not to the north.</li>
-</ul>
+<p>Without the metadata (or with <code>--no_inventory</code>), surfquake reads 1 as N and 2 as E, so for ARBS the "north" component would really point to 241°, and its R and T components would <strong>not</strong> be the real radial and transverse. With the metadata loaded, <code>rotate</code> corrects this automatically, as in Step 7. The command <code>pm</code>, however, works on the axes of the sensor: the azimuth measured at ARBS in the table is relative to the sensor, not to the north. Run <code>rotate -&gt;ZNE</code> before <code>pm</code> to measure it from the north.</p>
 <p>Before rotating or measuring polarizations, always check the orientation of the horizontal components in the metadata, especially for components named 1 and 2 (or X and Y in ocean-bottom seismometers). With many earthquakes, the polarization of the P waves is also the standard method to <strong>measure</strong> the orientation of a sensor when it is unknown: the average difference between the measured azimuth and the back-azimuth is the misorientation.</p>
 <hr />
 <h2 id="step-9-the-bash-script">Step 9: The bash script</h2>
@@ -2878,7 +2878,7 @@ Planarity:       1.00
 <li>The <strong>polarization</strong> of the P wave measures the direction of the earthquake from a single station, with an ambiguity of 180°. Trust it only when the <strong>rectilinearity</strong> is high.</li>
 <li>The measured incidence is an <strong>apparent</strong> incidence: it is smaller than the theoretical one because of the slow near-surface rocks and the free surface. Use it for the <strong>LQT</strong> rotation, which then concentrates the P wave on L.</li>
 <li>Use <code>method: 'GAC'</code> in a config file to rotate all the stations of an event automatically.</li>
-<li>Always check the <strong>orientation of the sensors</strong> in the metadata. Components named 1/2 are read as N/E, so a misoriented sensor such as ARBS gives wrong R/T components and azimuths.</li>
+<li>Always check the <strong>orientation of the sensors</strong> in the metadata. With it, <code>rotate</code> corrects components named 1/2 with their real azimuth; without it they are only read as N/E, and a misoriented sensor such as ARBS gives wrong R/T components and azimuths.</li>
 </ul>
 <hr />
 <h2 id="references">References</h2>
