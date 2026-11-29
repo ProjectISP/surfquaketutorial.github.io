@@ -1,0 +1,2904 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.com/rcabdia/SurfQuake/tutorials/focmec_tutorial/">
+      
+      
+        <link rel="prev" href="../location_tutorial/">
+      
+      
+        <link rel="next" href="../../processing_overview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Focal Mechanism (FP) - SurfQuake</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/surfquake_toolboxes.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#event-analysis-focal-mechanisms-from-first-motion-polarities-tutorial-8" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="SurfQuake" class="md-header__button md-logo" aria-label="SurfQuake" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SurfQuake
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Focal Mechanism (FP)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Installation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../seismic_data_files/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../tutorial1/" class="md-tabs__link">
+          
+  
+  
+  Tutorial Book
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../processing_overview/" class="md-tabs__link">
+          
+  
+  
+  Signal Processing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../picker/" class="md-tabs__link">
+          
+  
+  
+  Event Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ppsd_DB/" class="md-tabs__link">
+          
+  
+  
+  Noise Processing
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../create_metadata/" class="md-tabs__link">
+          
+  
+  
+  Utilities
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SurfQuake" class="md-nav__button md-logo" aria-label="SurfQuake" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    SurfQuake
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../seismic_data_files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Book
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial Book
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1_part2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1_part3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polarization_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polarization & Rotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-Frequency Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beamforming_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beamfoming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xcorr_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CrossCorrelation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../picking_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Picking & First Polarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coincidence_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coincidence Trigger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../location_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assoc & Locate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism (FP)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism (FP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-how-do-polarities-constrain-the-fault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: How do polarities constrain the fault?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-the-input-of-focmec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: The input of FOCMEC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-first-run-no-polarity-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: First run, no polarity errors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-allowing-polarity-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Allowing polarity errors
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: Allowing polarity errors">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-maximum-number-of-solutions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The maximum number of solutions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-the-focal-mechanism-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: The focal mechanism catalog
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-plotting-the-mechanisms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Plotting the mechanisms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-how-good-is-each-mechanism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: How good is each mechanism?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-8-using-the-catalog-in-the-source-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8: Using the catalog in the source parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-9-focal-mechanisms-from-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 9: Focal mechanisms from Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-10-the-bash-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 10: The bash script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discussion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signal Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signal Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trace_header_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trace Header
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explore_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Traces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_stream_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Stream
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../particle_motion_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particle Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spectral_analysis_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-Frequency Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../beamforming_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beamforming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characteristic_functions_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Characteristic Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plotting_interaction_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting Interaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../synthetic_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate Test Signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    My Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bash_script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash Script Interaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase Picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../xcorr_picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Xcorr Picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Associator
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event Associator
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../associate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering Associate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coincidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coincidence Trigger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../locate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Location
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Focal Mechanism
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../focmec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Motion Polarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moment Tensor Inversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Noise Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Noise Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PPSD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PPSD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ppsd_DB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DataBase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ppsd_plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting & Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ambient_noise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambient Noise Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dispersion_curves_processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispersion Curves Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../create_metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manage_catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manage Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="event-analysis-focal-mechanisms-from-first-motion-polarities-tutorial-8"><span style="color:darkcyan;"> <strong>Event Analysis: Focal Mechanisms from First-Motion Polarities Tutorial 8</strong> </span></h1>
+<p>This tutorial closes the chain that started in <a href="../picking_tutorial/">Tutorial 5</a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pick (PhaseNet) -&gt; polarity (PolarCAP) -&gt; associate (REAL) -&gt; locate (NonLinLoc) -&gt; focmec (FOCMEC)
+</code></pre></div>
+<p>In Tutorial 5 we picked the arrivals and PolarCAP gave every vertical P pick a polarity, <strong>U</strong> (up) or <strong>D</strong> (down). In <a href="../location_tutorial/">Tutorial 6</a> the polarities travelled with the picks through the association and the location, and every <code>.hyp</code> file now contains, for each station, the polarity and the direction of the ray when it leaves the hypocentre. That is exactly what we need to find the <strong>focal mechanism</strong>: the orientation of the fault and the direction of slip. We will:</p>
+<ol>
+<li>Understand how first-motion polarities constrain the fault.</li>
+<li>Look at the input of FOCMEC that surfquake builds from the <code>.hyp</code> files.</li>
+<li>Run <code>focmec</code> without polarity errors.</li>
+<li>Allow polarity errors and control the search.</li>
+<li>Read the <strong>focal mechanism catalog</strong>: one preferred solution per event.</li>
+<li>Plot the mechanisms with <code>plotmec</code>.</li>
+<li>Judge the quality of each mechanism.</li>
+<li>Use the catalog in the <strong>source parameters</strong> (<code>surfquake source</code>).</li>
+<li>Run everything from <strong>Python</strong> and from a <strong>bash script</strong>.</li>
+</ol>
+<p>We use the final locations of Tutorial 6: the Granada sequence of <strong>26 January 2021</strong>, located with the local stations and station corrections. We keep working in the same folder, <code>tutorial5</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>--tutorial5
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    --metadata
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        --ES_network.xml
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    --picks                          (Tutorial 5)
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>        --nll_picks_polarities.txt
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    --location                       (Tutorial 6)
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>        --local_corr
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>            --loc
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>                --location.20210126.213633.grid0.loc.hyp
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>                --......
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    --focmec                         (created by surfquake)
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    --focmec_plots                   (created by surfquake)
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>FOCMEC is very fast. With the settings of this tutorial, the four events take about 25 seconds, most of it spent reading thousands of solutions.</p>
+</div>
+<hr />
+<h2 id="step-1-how-do-polarities-constrain-the-fault">Step 1: How do polarities constrain the fault?</h2>
+<p>The P wave of an earthquake does not leave the source with the same sign in every direction. Imagine a small sphere around the hypocentre, the <strong>focal sphere</strong>. A double-couple source (slip on a plane fault) divides it into four quadrants separated by two perpendicular planes, the <strong>nodal planes</strong>: one is the fault and the other is the <strong>auxiliary plane</strong>. In two opposite quadrants the ground is first <strong>pushed</strong> away from the source (<strong>compression</strong>, the first motion on the vertical component is <strong>up</strong>). In the other two it is <strong>pulled</strong> towards the source (<strong>dilatation</strong>, first motion <strong>down</strong>).</p>
+<p>Each station samples one point of the focal sphere: the point where its ray leaves the source. That point is given by two angles that NonLinLoc already computed in Tutorial 6:</p>
+<ul>
+<li>the <strong>azimuth</strong> of the ray (<code>RAz</code> in the <code>.hyp</code> file), and</li>
+<li>the <strong>take-off angle</strong> (<code>RDip</code>), measured from the vertical downwards.</li>
+</ul>
+<p>Every polarity says on which side of the nodal planes that point is. With enough stations well distributed on the sphere, only a few pairs of planes separate all the U from all the D. The result is described by:</p>
+<ul>
+<li><strong>strike, dip, rake</strong> of the two nodal planes (the two are equivalent for the polarities: first motions alone cannot say which one is the fault);</li>
+<li>the <strong>P axis</strong> (pressure) in the middle of the dilatational quadrants, and the <strong>T axis</strong> (tension) in the middle of the compressional quadrants.</li>
+</ul>
+<p><strong>FOCMEC</strong> (<a href="https://seiscode.iris.washington.edu/projects/focmec" rel="noopener noreferrer" target="_blank">Snoke, 2003</a>) does a <strong>grid search</strong>. It describes each mechanism by the orientation of its <strong>B axis</strong> (the intersection of the two nodal planes: trend and plunge) and an angle around it, every 5°. That is <span class="arithmatex">\(72 \times 19 \times 36 = 49\,248\)</span> mechanisms. It checks the polarities for each one and keeps all the mechanisms with an acceptable number of errors.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>The mechanisms are plotted on the <strong>lower hemisphere</strong> of the focal sphere. A ray that leaves the source upwards (a station close to the epicentre of a deep event, <code>RDip &gt; 90°</code>) is moved to the lower hemisphere through the centre of the sphere: azimuth + 180° and take-off angle 180° − <code>RDip</code>. surfquake does this automatically.</p>
+</div>
+<hr />
+<h2 id="step-2-the-input-of-focmec">Step 2: The input of FOCMEC</h2>
+<p><code>surfquake focmec</code> reads every <code>.hyp</code> file of the folder, takes the P picks with polarity that were <strong>used in the location</strong> (stations with weight 0 have no take-off angle and are skipped), and writes the input of FOCMEC. For the first earthquake (21:36:32.93, 4.1 km deep):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>26/01/2021, 21:36:32.929264 -3.701078 37.180219 4.058594
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>UMV1  121.20   57.80U
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>EQTA  263.20   77.20U
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ELGU  348.60   81.70U
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>EGOR   77.80   81.10U
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>E080  196.30   86.70U
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>EMIJ  234.20   84.00U
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>EADA  324.70   72.50D
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>ENIJ   99.90   72.50D
+</code></pre></div>
+<p>The first line is the origin (date, time, longitude, latitude, depth). Then one line per station: name, azimuth, take-off angle and polarity. Compare it with the table of Tutorial 6, Step 10: UMV15 had <code>RAz</code> 301.2° and <code>RDip</code> 122.2° (an upgoing ray), and here it appears at 121.2° and 57.8°, its point on the lower hemisphere.</p>
+<p>There are <strong>8 polarities</strong>: 6 U and 2 D. Notice also that all the take-off angles are between 58° and 87°. Our stations are at 7–135 km from a shallow earthquake, so the rays leave the source almost horizontally and we only sample a ring of the focal sphere around its equator. We will come back to this in Step 7.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>FOCMEC uses only the first 4 characters of the station name (<code>UMV15</code> → <code>UMV1</code>, <code>E0802</code> → <code>E080</code>). This is not a problem here, but be careful with networks where two stations share the first 4 characters.</p>
+</div>
+<hr />
+<h2 id="step-3-first-run-no-polarity-errors">Step 3: First run, no polarity errors</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>surfquake<span class="w"> </span>focmec<span class="w"> </span>-d<span class="w"> </span>./tutorial5/location/local_corr/loc<span class="w"> </span>-a<span class="w"> </span><span class="m">0</span><span class="w"> </span>-s<span class="w"> </span><span class="m">20000</span><span class="w"> </span>-o<span class="w"> </span>./tutorial5/focmec
+</code></pre></div>
+<ul>
+<li><code>-d</code> the folder with the <code>.hyp</code> files of Tutorial 6.</li>
+<li><code>-a</code> the allowed polarity errors. With <code>0</code> every polarity must be honoured.</li>
+<li><code>-s</code> the maximum number of acceptable solutions (Step 4).</li>
+<li><code>-o</code> the output folder. <strong>Its content is deleted</strong> at the beginning of every run.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Polarities</th>
+<th>Accepted solutions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21:36:32</td>
+<td>8</td>
+<td>32</td>
+</tr>
+<tr>
+<td>21:44:18</td>
+<td>8</td>
+<td>14</td>
+</tr>
+<tr>
+<td>21:54:55</td>
+<td>8</td>
+<td>0</td>
+</tr>
+<tr>
+<td>22:03:45</td>
+<td>4</td>
+<td>1173</td>
+</tr>
+</tbody>
+</table>
+<p>The fifth event of Tutorial 6 (22:29) is skipped: PolarCAP gave no polarity above the threshold for its P picks (<code>?</code>), so there is nothing to invert.</p>
+<ul>
+<li>The two first earthquakes have a few tens of mechanisms that explain all their polarities. That is a well-constrained problem.</li>
+<li>No mechanism explains all the polarities of the earthquake of 21:54: at least one polarity is wrong, or the sampling of the sphere is not good enough.</li>
+<li>The weak event of 22:03 has only 4 polarities: more than a thousand mechanisms fit them. Without errors this does not mean "well determined": it means "almost unconstrained".</li>
+</ul>
+<hr />
+<h2 id="step-4-allowing-polarity-errors">Step 4: Allowing polarity errors</h2>
+<p>Some polarities are always wrong: a noisy onset, an emergent arrival, a station very close to a nodal plane where the P wave is tiny. Run again allowing one error:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>surfquake<span class="w"> </span>focmec<span class="w"> </span>-d<span class="w"> </span>./tutorial5/location/local_corr/loc<span class="w"> </span>-a<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">20000</span><span class="w"> </span>-o<span class="w"> </span>./tutorial5/focmec
+</code></pre></div>
+<p>surfquake runs FOCMEC with <strong>relative weighting</strong>: an error at a station close to a nodal plane (where the amplitude of P is small and the polarity is uncertain) counts less than an error at a station in the middle of a quadrant. So <code>-a 1</code> allows a <strong>weighted sum of errors</strong> up to 1.0, which can be one clear error or several errors close to the nodal planes. For example, one of the solutions of the first earthquake has two errors, at UMV15 and EADA, with weights 0.55 and 0.39 (total 0.94).</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Accepted solutions with <code>-a 1</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21:36:32</td>
+<td>6487</td>
+</tr>
+<tr>
+<td>21:44:18</td>
+<td>6838</td>
+</tr>
+<tr>
+<td>21:54:55</td>
+<td>7627</td>
+</tr>
+<tr>
+<td>22:03:45</td>
+<td>19926</td>
+</tr>
+</tbody>
+</table>
+<p>Now the earthquake of 21:54 has solutions, and the number of solutions grows a lot for all the events.</p>
+<h3 id="the-maximum-number-of-solutions">The maximum number of solutions</h3>
+<p>FOCMEC stops searching when it reaches <code>-s</code> acceptable solutions (default 5000). Because it searches in order of the B axis trend (0°, 5°, 10°...), stopping early means that part of the possible mechanisms is <strong>never tested</strong>. surfquake tells you when that happens:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>[WARNING] FOCMEC reached the maximum of 5000 solutions: the search is not complete. Increase the maximum number of solutions (-s) or reduce the allowed errors (-a).
+</code></pre></div>
+<p>With the default 5000 and <code>-a 1</code>, the four events print this warning. With <code>-s 20000</code> the search is complete for all of them (the event of 22:03 is just below, 19926). Larger values give larger output files (the <code>.lst</code> of 22:03 is about 10 MB), but the search time is still a few seconds.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Never ignore this warning. A preferred solution computed from an incomplete search can be completely different from the real best one.</p>
+</div>
+<hr />
+<h2 id="step-5-the-focal-mechanism-catalog">Step 5: The focal mechanism catalog</h2>
+<p>The output folder contains, for each event, the files of FOCMEC named by origin time, plus a catalog:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>--focmec
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    --26-01-2021_21_36_32.929264.inp    input (Step 2)
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    --26-01-2021_21_36_32.929264.lst    all the accepted solutions, with details
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    --26-01-2021_21_36_32.929264.out    all the accepted solutions, short format
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    --26-01-2021_21_36_32.929264.txt    log of FOCMEC
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    --......
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    --focmec_catalog.txt                one line per event
+</code></pre></div>
+<p>FOCMEC gives thousands of acceptable solutions but does not say which one is the best. surfquake chooses a <strong>preferred solution</strong> for each event:</p>
+<ol>
+<li>it keeps the solutions with the <strong>minimum misfit</strong> (the smallest fraction of wrong polarities);</li>
+<li>among them, it takes the <strong>most central one</strong>: the solution whose P and T axes are closest to the mean P and T axes of the group.</li>
+</ol>
+<p>The catalog <code>focmec_catalog.txt</code> has one line per event, separated by <code>;</code>. These are the main columns:</p>
+<table>
+<thead>
+<tr>
+<th>date_id</th>
+<th>Strike/Dip/Rake (plane 1)</th>
+<th>Strike/Dip/Rake (plane 2)</th>
+<th>P axis (trend/plunge)</th>
+<th>T axis (trend/plunge)</th>
+<th>Misfit</th>
+<th>Polarities</th>
+<th>Gap (°)</th>
+<th>Best solutions</th>
+<th>Spread (°)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2021-01-26 21:36:32.929264</td>
+<td>318/25/−52</td>
+<td>97/71/−106</td>
+<td>344/61</td>
+<td>200/24</td>
+<td>0.000</td>
+<td>8</td>
+<td>89</td>
+<td>32</td>
+<td>8</td>
+</tr>
+<tr>
+<td>2021-01-26 21:44:18.350516</td>
+<td>336/56/−53</td>
+<td>103/48/−132</td>
+<td>304/60</td>
+<td>41/4</td>
+<td>0.000</td>
+<td>8</td>
+<td>118</td>
+<td>14</td>
+<td>16</td>
+</tr>
+<tr>
+<td>2021-01-26 21:54:55.531814</td>
+<td>358/50/−57</td>
+<td>132/50/−123</td>
+<td>335/65</td>
+<td>245/0</td>
+<td>0.125</td>
+<td>8</td>
+<td>88</td>
+<td>470</td>
+<td>22</td>
+</tr>
+<tr>
+<td>2021-01-26 22:03:45.108801</td>
+<td>143/86/60</td>
+<td>45/30/171</td>
+<td>258/34</td>
+<td>24/42</td>
+<td>0.000</td>
+<td>4</td>
+<td>204</td>
+<td>1173</td>
+<td>33</td>
+</tr>
+</tbody>
+</table>
+<p>The complete list of columns is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>date_id;latitude;longitude;depth_km;plane_1_strike;plane_1_dip;plane_1_slip_rake;plane_2_strike;plane_2_dip;plane_2_slip_rake;P_axis_trend;P_axis_plunge;T_axis_trend;T_axis_plunge;misfit;number_of_polarities;azimuthal_gap;number_of_solutions;number_of_best_solutions;axes_spread
+</code></pre></div>
+<ul>
+<li><strong>misfit</strong>: fraction of wrong polarities of the preferred solution (1 of 8 = 0.125).</li>
+<li><strong>azimuthal_gap</strong>: largest azimuthal gap between the polarities on the focal sphere.</li>
+<li><strong>number_of_solutions</strong>: all the accepted solutions.</li>
+<li><strong>number_of_best_solutions</strong>: how many solutions share the minimum misfit. The preferred solution is chosen among them.</li>
+<li><strong>axes_spread</strong>: mean angle between the P and T axes of those solutions and those of the preferred one. Small means a well-constrained mechanism.</li>
+</ul>
+<p>Compare the runs of Steps 3 and 4: the preferred solutions of 21:36, 21:44 and 22:03 are <strong>identical</strong>. Allowing one error adds thousands of solutions with one error, but the minimum misfit is still 0 and the group of best solutions is the same. Allowing errors only changes the result where it is needed, here the earthquake of 21:54.</p>
+<hr />
+<h2 id="step-6-plotting-the-mechanisms">Step 6: Plotting the mechanisms</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>surfquake<span class="w"> </span>plotmec<span class="w"> </span>-d<span class="w"> </span>./tutorial5/focmec<span class="w"> </span>-o<span class="w"> </span>./tutorial5/focmec_plots<span class="w"> </span>-p<span class="w"> </span>-m<span class="w"> </span>png
+</code></pre></div>
+<ul>
+<li><code>-d</code> the folder with the <code>.lst</code> files (or <code>-f</code> for one file).</li>
+<li><code>-p</code> plots the polarities on the beachball.</li>
+<li><code>-m</code> the format of the figures (pdf by default).</li>
+<li><code>-a</code> would also plot the nodal planes of <strong>all</strong> the accepted solutions. With thousands of solutions this is slow; use it on a run with few solutions, for example <code>focmec -a 0</code> (Step 3).</li>
+</ul>
+<p>For every event it prints a summary and saves a figure with the nodal planes, the P and T axes and the polarities. The plotted solution is the same as in the catalog:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>######
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>First Polarity Results: 26/01/2021,21:44:18.350516
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>Latitude 37.185721, Longitude -3.697399, Depth (km) 6.445312
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>Strike: 336.310
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>Dip: 56.170
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>Rake: -53.000
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>P axis trend &amp; plunge: 303.6 59.6
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>T axis trend &amp; plunge: 41.0 4.3
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>Misfit: 0.000
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>GAP: 118.300
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>Number of polarities: 8
+</code></pre></div>
+<p><img alt="Screenshot" src="img/T8_beachballs.png" /></p>
+<!-- IMAGE PLACEHOLDER: the four beachballs of plotmec -p (21:36, 21:44, 21:54, 22:03) side by side, with the polarities. -->
+
+<p><img alt="Screenshot" src="img/T8_all_solutions.png" /></p>
+<!-- IMAGE PLACEHOLDER (optional): plotmec -a -p for the earthquake of 21:36 run with -a 0 (only the 32 solutions without errors), to show the family of acceptable planes. -->
+
+<p>The three earthquakes of magnitude 4 are <strong>normal faults</strong>: the P axis is steep (60–65° of plunge) and the T axis is shallow (0–24° of plunge). The crust is being stretched, in agreement with the extensional faults of the Granada basin.</p>
+<hr />
+<h2 id="step-7-how-good-is-each-mechanism">Step 7: How good is each mechanism?</h2>
+<p>A beachball always looks convincing. The columns of the catalog tell us how much to trust it.</p>
+<ul>
+<li><strong>21:36:32</strong> — 8 polarities, no errors, 32 best solutions within 8°. The best constrained event.</li>
+<li><strong>21:44:18</strong> — 8 polarities, no errors, 14 best solutions, spread 16°. Good.</li>
+<li><strong>21:54:55</strong> — one wrong polarity is needed and 470 solutions fit equally well, with a spread of 22°. Look at its input: this event is located at only <strong>1.3 km</strong> depth (Tutorial 6), so all its take-off angles are between 75° and 88°. All the stations sample the same narrow ring around the equator of the focal sphere, and many mechanisms can separate the U from the D on that ring. In 442 of the 470 best solutions the wrong polarity is ENIJ, the most distant station.</li>
+<li><strong>22:03:45</strong> — only 4 polarities and a gap of 204°. 1173 solutions without errors and a spread of 33°: this mechanism should <strong>not</strong> be used.</li>
+</ul>
+<p>As a check, the same three big earthquakes have solutions from <strong>moment tensor inversion</strong> of the waveforms (Mw 4.0, 3.8 and 4.4), all normal faults: 273/31/−64, 319/42/−78 and 71/62/−108. The <strong>Kagan angle</strong> (<a href="https://academic.oup.com/gji/article/106/3/709/635473" rel="noopener noreferrer" target="_blank">Kagan, 1991</a>), the smallest rotation between two mechanisms, between our preferred solutions and the moment tensors is 36° for 21:36, 23° for 21:44 and 72° for 21:54. Two mechanisms are usually considered similar below about 30–40°. The two earthquakes with good polarity coverage agree with the waveforms; the poorly constrained one does not.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To improve the mechanisms, add polarities, not tricks. The stations beyond 150 km were removed from the location in Tutorial 6 and their 10 polarities were lost. Polarities from more stations, and a better depth (which controls the take-off angles), constrain the mechanism much more than tuning FOCMEC. You can also check and correct the automatic polarities in the plot, with the keys of Tutorial 5 (Step 7).</p>
+</div>
+<hr />
+<h2 id="step-8-using-the-catalog-in-the-source-parameters">Step 8: Using the catalog in the source parameters</h2>
+<p><code>focmec_catalog.txt</code> has the columns <code>date_id</code>, <code>plane_1_strike</code>, <code>plane_1_dip</code> and <code>plane_1_slip_rake</code> that <code>surfquake source</code> expects for the focal mechanisms. Every hypocentre takes the mechanism whose <code>date_id</code> is closest to its origin time (within <code>--mech_tolerance</code>, 2 s by default), and SourceSpec computes the <strong>radiation pattern</strong> of P and S from that mechanism instead of using a constant average. The other columns are ignored.</p>
+<p>Before using it, remove the events whose mechanism you don't trust (here, 22:03 and probably 21:54). The event without a mechanism keeps the average radiation pattern of the config file.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>surfquake<span class="w"> </span><span class="nb">source</span><span class="w"> </span>-i<span class="w"> </span>./tutorial5/metadata/ES_network.xml<span class="w"> </span>-p<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/sspec_config.conf<span class="w"> </span>-l<span class="w"> </span>./tutorial5/location/local_corr/loc<span class="w"> </span>-f<span class="w"> </span>./tutorial5/focmec/focmec_catalog.txt<span class="w"> </span>-o<span class="w"> </span>./tutorial5/source
+</code></pre></div>
+<p>The origin times of the catalog come from the same <code>.hyp</code> files that we give with <code>-l</code>, so they match exactly. See <a href="https://projectisp.github.io/surfquaketutorial.github.io/source/" rel="noopener noreferrer" target="_blank">Source Parameters</a> for the SourceSpec config file.</p>
+<hr />
+<h2 id="step-9-focal-mechanisms-from-python">Step 9: Focal mechanisms from Python</h2>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-11-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-11-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-11-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-11-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-11-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-11-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-11-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-11-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-11-10">10</a></span>
+<span class="normal"><a href="#__codelineno-11-11">11</a></span>
+<span class="normal"><a href="#__codelineno-11-12">12</a></span>
+<span class="normal"><a href="#__codelineno-11-13">13</a></span>
+<span class="normal"><a href="#__codelineno-11-14">14</a></span>
+<span class="normal"><a href="#__codelineno-11-15">15</a></span>
+<span class="normal"><a href="#__codelineno-11-16">16</a></span>
+<span class="normal"><a href="#__codelineno-11-17">17</a></span>
+<span class="normal"><a href="#__codelineno-11-18">18</a></span>
+<span class="normal"><a href="#__codelineno-11-19">19</a></span>
+<span class="normal"><a href="#__codelineno-11-20">20</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.first_polarity.first_polarity</span><span class="w"> </span><span class="kn">import</span> <span class="n">FirstPolarity</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5"></a>    <span class="n">hyp_folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">&quot;./tutorial5/location/local_corr/loc&quot;</span><span class="p">)</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6"></a>    <span class="n">output_folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">&quot;./tutorial5/focmec&quot;</span><span class="p">)</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7"></a>    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_folder</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8"></a>
+<a id="__codelineno-11-9" name="__codelineno-11-9"></a>    <span class="n">lst_files</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10"></a>    <span class="k">for</span> <span class="n">hyp</span> <span class="ow">in</span> <span class="n">FirstPolarity</span><span class="o">.</span><span class="n">find_hyp_files</span><span class="p">(</span><span class="n">hyp_folder</span><span class="p">):</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11"></a>        <span class="n">header</span> <span class="o">=</span> <span class="n">FirstPolarity</span><span class="o">.</span><span class="n">set_head</span><span class="p">(</span><span class="n">hyp</span><span class="p">)</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12"></a>        <span class="n">file_input</span> <span class="o">=</span> <span class="n">FirstPolarity</span><span class="p">()</span><span class="o">.</span><span class="n">create_input</span><span class="p">(</span><span class="n">hyp</span><span class="p">,</span> <span class="n">header</span><span class="p">)</span>     <span class="c1"># FOCMEC input from the .hyp</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13"></a>        <span class="k">if</span> <span class="n">FirstPolarity</span><span class="o">.</span><span class="n">check_no_empty</span><span class="p">(</span><span class="n">file_input</span><span class="p">):</span>               <span class="c1"># events with polarities</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14"></a>            <span class="n">out</span> <span class="o">=</span> <span class="n">FirstPolarity</span><span class="p">()</span><span class="o">.</span><span class="n">run_focmec</span><span class="p">(</span><span class="n">file_input</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">output_folder</span><span class="p">,</span> <span class="n">max_solutions</span><span class="o">=</span><span class="mi">20000</span><span class="p">)</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15"></a>            <span class="n">lst_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="s2">&quot;lst&quot;</span><span class="p">]))</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16"></a>
+<a id="__codelineno-11-17" name="__codelineno-11-17"></a>    <span class="c1"># One line per event with the preferred solution</span>
+<a id="__codelineno-11-18" name="__codelineno-11-18"></a>    <span class="n">catalog</span> <span class="o">=</span> <span class="n">FirstPolarity</span><span class="p">()</span><span class="o">.</span><span class="n">write_catalog</span><span class="p">(</span><span class="n">lst_files</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_folder</span><span class="p">,</span> <span class="s2">&quot;focmec_catalog.txt&quot;</span><span class="p">))</span>
+<a id="__codelineno-11-19" name="__codelineno-11-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">catalog</span><span class="p">[[</span><span class="s2">&quot;date_id&quot;</span><span class="p">,</span> <span class="s2">&quot;plane_1_strike&quot;</span><span class="p">,</span> <span class="s2">&quot;plane_1_dip&quot;</span><span class="p">,</span> <span class="s2">&quot;plane_1_slip_rake&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-20" name="__codelineno-11-20"></a>                   <span class="s2">&quot;number_of_polarities&quot;</span><span class="p">,</span> <span class="s2">&quot;axes_spread&quot;</span><span class="p">]])</span>
+</code></pre></div></td></tr></table></div>
+<p><code>FirstPolarity().solution_summary(lst_file)</code> returns the same information for one <code>.lst</code> file as a dictionary, and <code>preferred_solution(solutions)</code> the preferred solution of a list of ObsPy focal mechanisms.</p>
+<hr />
+<h2 id="step-10-the-bash-script">Step 10: The bash script</h2>
+<p>The complete workflow of Tutorials 5, 6 and 8 in one <a href="https://projectisp.github.io/surfquaketutorial.github.io/bash_script/" rel="noopener noreferrer" target="_blank">bash script file</a>. Create <code>run_focmec.sh</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="ch">#!/bin/bash</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="c1"># Activate your conda environment</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">&quot;</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>conda<span class="w"> </span>activate<span class="w"> </span>surfquake<span class="w">  </span><span class="c1"># Replace with the name of your environment</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="nv">BASE</span><span class="o">=</span>./tutorial5
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="c1"># Tutorial 5: picks and polarities</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>surfquake<span class="w"> </span>project<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/data<span class="w"> </span>-s<span class="w"> </span><span class="nv">$BASE</span>/project<span class="w"> </span>-n<span class="w"> </span>granada
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>surfquake<span class="w"> </span>pick<span class="w"> </span>-f<span class="w"> </span><span class="nv">$BASE</span>/project/granada<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/picks<span class="w"> </span>-pt<span class="w"> </span><span class="m">0</span>.3<span class="w"> </span>-st<span class="w"> </span><span class="m">0</span>.3
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>surfquake<span class="w"> </span>polarity<span class="w"> </span>-f<span class="w"> </span><span class="nv">$BASE</span>/picks/nll_picks.txt<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BASE</span>/project/granada<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/picks/nll_picks_polarities.txt<span class="w"> </span>-t<span class="w"> </span><span class="m">0</span>.9
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="c1"># Tutorial 6: association and location</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>surfquake<span class="w"> </span>associate<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/ES_network.xml<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BASE</span>/picks<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/real_config.ini<span class="w"> </span>-w<span class="w"> </span><span class="nv">$BASE</span>/associate/work<span class="w"> </span>-s<span class="w"> </span><span class="nv">$BASE</span>/associate/output
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>surfquake<span class="w"> </span>locate<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/ES_network.xml<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/nll_config.ini<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/location/local_corr<span class="w"> </span>-g<span class="w"> </span>-s<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="c1"># Tutorial 8: focal mechanisms</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>surfquake<span class="w"> </span>focmec<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/location/local_corr/loc<span class="w"> </span>-a<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">20000</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/focmec
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>surfquake<span class="w"> </span>plotmec<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/focmec<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/focmec_plots<span class="w"> </span>-p<span class="w"> </span>-m<span class="w"> </span>png
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>chmod<span class="w"> </span>u+x<span class="w"> </span>run_focmec.sh
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>./run_focmec.sh
+</code></pre></div>
+<hr />
+<h2 id="discussion">Discussion</h2>
+<ul>
+<li>The <strong>polarities</strong> of PolarCAP, the <strong>azimuths</strong> and the <strong>take-off angles</strong> of NonLinLoc are all that FOCMEC needs. surfquake builds the input from the <code>.hyp</code> files and moves upgoing rays to the lower hemisphere.</li>
+<li>FOCMEC searches 49 248 mechanisms and keeps all those with an acceptable (weighted) number of polarity errors (<code>-a</code>). Errors close to the nodal planes count less.</li>
+<li>If FOCMEC reaches the maximum number of solutions (<code>-s</code>), the search is incomplete. Raise <code>-s</code> until the warning disappears.</li>
+<li>FOCMEC gives no best solution. surfquake chooses the <strong>most central</strong> of the minimum-misfit solutions and writes it in <code>focmec_catalog.txt</code>, with the number of best solutions and their <strong>spread</strong> as measures of quality.</li>
+<li>The three Granada earthquakes of magnitude 4 are <strong>normal faults</strong>, in agreement with the extensional tectonics of the basin and, for the two best constrained ones, with the moment tensors (Kagan angles of 23–36°).</li>
+<li>The <strong>depth</strong> controls the take-off angles. A very shallow event seen by distant stations samples only the equator of the focal sphere, and its mechanism is poorly constrained.</li>
+<li>Few polarities (4) and a large gap (204°) give "solutions" that fit perfectly and mean nothing. Check <code>number_of_polarities</code>, <code>azimuthal_gap</code> and <code>axes_spread</code> before using a mechanism.</li>
+<li><code>focmec_catalog.txt</code> can be given directly to <code>surfquake source</code> to compute the radiation pattern from the mechanism.</li>
+</ul>
+<hr />
+<h2 id="references">References</h2>
+<p>Chakraborty, Megha, et al. "PolarCAP – A deep learning approach for first motion polarity classification of earthquake waveforms." Artificial Intelligence in Geosciences 3 (2022): 46-52.</p>
+<p>Kagan, Yan Y. "3-D rotation of double-couple earthquake sources." Geophysical Journal International 106.3 (1991): 709-716.</p>
+<p>Snoke, John A. "FOCMEC: FOCal MEChanism determinations." International Handbook of Earthquake and Engineering Seismology 85 (2003): 1629-1630.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 <a href="https://robertocabieces.com"  target="_blank" rel="noopener">Roberto Cabieces</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/rcabdia/SurfQuake" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/ProgramSeismic" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
