@@ -448,8 +448,9 @@ The equivalent of the SAC `WIENER` command: an **adaptive prediction-error filte
 |-----------|-------------|
 | `window_start`, `window_end` | Design window: seconds from the trace start, or UTC date-times. Choose a window of noise before the event. |
 | `ncoeff` | (optional, default 30, range 2–100) filter length including the leading 1 (prediction order = `ncoeff` − 1). More coefficients describe more complex noise spectra. |
-| `mu` | (optional, float) adaptation step. If not given, the filter is fixed (designed once on the window). If given, the coefficients keep adapting along the trace, as in SAC. |
-| `epsilon` | (optional, float) relative ridge added to the zero-lag autocorrelation to stabilise the design. If not given, the values 0, 1e-5, ..., 1e-2 are tried until the filter is stable (SAC default). |
+| `mu` | (optional, default `'off'`) adaptation step. `'off'`: the filter is fixed (designed once on the window). `'on'`: the coefficients keep adapting along the trace with the SAC step, 1.95 / Σ\|autocorrelation\|. A number: adaptive, with that step. |
+| `epsilon` | (optional, default `'off'`) relative ridge added to the zero-lag autocorrelation to stabilise the design. `'off'`: the values 0, 1e-5, ..., 1e-2 are tried until the filter is stable (SAC default). `'on'`: a single design with 0. A number: a single design with that value. |
+| `update` | (optional, default `'sac'`) how the coefficients adapt, only used when `mu` is not `'off'`. `'sac'`: exactly as SAC. `'lms'`: the standard LMS update, driven by the prediction error (results differ from SAC). |
 
 ```yaml
 Analysis:
@@ -457,6 +458,18 @@ Analysis:
     name: 'wiener_filter'
     window_start: 0
     window_end: 20
+```
+
+An adaptive filter, with the SAC step, that keeps following the noise along the trace:
+
+```yaml
+Analysis:
+  process_1:
+    name: 'wiener_filter'
+    window_start: 0
+    window_end: 20
+    ncoeff: 40
+    mu: 'on'
 ```
 
 ---
