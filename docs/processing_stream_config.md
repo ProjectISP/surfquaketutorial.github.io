@@ -164,20 +164,38 @@ Analysis:
 
 The horizontal sensors record in the North and East directions, which are not related to the earthquake. Rotating to the **ray** coordinates separates the wave types: on the **Radial** (R) component, along the great circle from the source, you find P and SV energy and Rayleigh waves; on the **Transverse** (T) component, perpendicular to it, SH energy and Love waves. The 3D rotation **LQT** goes one step further and uses the ray direction itself: L along the P ray, Q (SV) and T (SH) perpendicular to it.
 
-Before rotating, the components of each station are standardised to Z/N/E and cut to their common time window.
+Each station (network, station, location and band code) is rotated on its own, and its components are cut to their common time window.
+
+#### Orientation of the sensors with the metadata
+
+Not every sensor is installed with its horizontals pointing North and East. **Ocean-bottom seismometers** land on the sea floor with an unknown, random azimuth, and are recorded as `1`/`2` or `Y`/`X`; land sensors can also be misoriented by a few degrees. The real orientation of each channel, its **azimuth** (degrees clockwise from North) and its **dip** (degrees down from horizontal), is stored in the metadata.
+
+When the metadata is given (`-i`), the rotations that start from Z/N/E (`->ZNE`, `NE->RT`, `ZNE->LQT`) first rotate every 3-component sensor to the **true** Z, North and East, using the azimuth and dip of each of its channels (SEED convention). Then the requested rotation is applied. This is the right way to process a large network of OBSs: one step corrects every station with its own orientation.
+
+- Stations that are not in the metadata, or have no azimuth/dip, are not oriented: `1`/`2` and `Y`/`X` are only **renamed** to N/E, and a warning is printed. Their horizontals keep the sensor azimuth, so their rotations are only correct if the sensor was installed pointing North.
+- Hydrophones have their own band code (e.g. `BDH`) and are never mixed with the seismometer (`BHZ`, `BH1`, `BH2`).
+- A vertical with dip +90° (positive down) is flipped to the usual Z up.
+- `use_inventory: False` turns the orientation off and keeps the old behaviour (rename only).
+
+!!! tip "Orientation of OBSs"
+    The metadata must contain the real azimuth of the horizontals. For OBSs it is usually estimated after the deployment (e.g. from the polarisation of P or Rayleigh waves, or from ambient noise) and written into the station file.
+
+#### Parameters
 
 - **`type`**: the rotation.
+    - `->ZNE`: only orients the sensors to true Z, North, East with the metadata (needs `-i`; no `method` or angles).
     - `NE->RT`: North and East to Radial and Transverse.
     - `RT->NE`: Radial and Transverse back to North and East.
     - `ZNE->LQT`: Z, North, East to the ray-based L, Q, T system.
     - `LQT->ZNE`: L, Q, T back to Z, North, East.
 
-- **`method`**: how the angles are obtained.
+- **`method`**: how the angles are obtained (not used by `->ZNE`).
     - `GAC`: Great Arc Circle. The back-azimuth (and the inclination) come from the trace headers, so the event information must be available (e.g. processing with an event file).
     - `FREE`: the angles given by the user.
 
 - **`angle`** (float): back-azimuth from the station to the source, in degrees (`FREE`).
 - **`inclination`** (float): inclination of the ray at the station, in degrees (`FREE`). Only used by the LQT rotations; write `0.0` for `NE->RT`.
+- **`use_inventory`** (bool, optional, default `True`): orient the sensors with the metadata before rotating. Only used when the metadata is given.
 
 ```yaml
 Analysis:
@@ -188,6 +206,31 @@ Analysis:
     angle: 30.0
     inclination: 0.0
 ```
+
+Rotate a network of OBSs to the great circle of each station, with the orientation of every sensor from the metadata (`-i`) and the back-azimuth of each station from the event file (`-e`):
+
+```bash
+surfquake processing -w "./data/*" -i "./metadata/obs_network.xml" -e "./events/event_file.txt" -c "./configs/rotate_config.yaml" -o "./output" -t 300
+```
+
+```yaml
+Analysis:
+  process_1:
+    name: 'rotate'
+    type: 'NE->RT'
+    method: 'GAC'
+```
+
+Only orient the sensors to Z/N/E, for example before particle motion or a stack:
+
+```yaml
+Analysis:
+  process_1:
+    name: 'rotate'
+    type: '->ZNE'
+```
+
+In the interactive plot, the command `rotate` does the same: with metadata loaded it orients the sensors first, `rotate ->ZNE` only orients them, and `--no_inventory` skips the orientation (`help rotate`).
 
 ---
 
