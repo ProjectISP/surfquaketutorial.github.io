@@ -1,0 +1,3278 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.com/rcabdia/SurfQuake/tutorials/coincidence_tutorial/">
+      
+      
+        <link rel="prev" href="../picking_tutorial/">
+      
+      
+        <link rel="next" href="../location_tutorial/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Coincidence Trigger - SurfQuake</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/surfquake_toolboxes.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#event-analysis-cwt-characteristic-functions-and-coincidence-trigger-tutorial-7" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="SurfQuake" class="md-header__button md-logo" aria-label="SurfQuake" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SurfQuake
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Coincidence Trigger
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Installation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../seismic_data_files/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../tutorial1/" class="md-tabs__link">
+          
+  
+  
+  Tutorial Book
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../processing_overview/" class="md-tabs__link">
+          
+  
+  
+  Signal Processing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../picker/" class="md-tabs__link">
+          
+  
+  
+  Event Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ppsd_DB/" class="md-tabs__link">
+          
+  
+  
+  Noise Processing
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../create_metadata/" class="md-tabs__link">
+          
+  
+  
+  Utilities
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SurfQuake" class="md-nav__button md-logo" aria-label="SurfQuake" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    SurfQuake
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../seismic_data_files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Book
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial Book
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1_part2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1_part3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polarization_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polarization & Rotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-Frequency Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beamforming_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beamfoming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xcorr_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CrossCorrelation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../picking_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Picking & First Polarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coincidence Trigger
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coincidence Trigger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-what-is-a-characteristic-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: What is a characteristic function?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-the-power_mod-characteristic-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: The power_mod characteristic function
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-the-kurtosis-characteristic-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: The kurtosis characteristic function
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-combining-both-characteristic-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Combining both characteristic functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-the-coincidence-trigger-config-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: The coincidence trigger config file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-run-the-coincidence-trigger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Run the coincidence trigger
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-splitting-the-picks-into-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Splitting the picks into events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-8-locating-the-detected-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8: Locating the detected events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-9-coincidence-trigger-from-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 9: Coincidence trigger from Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-10-the-bash-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 10: The bash script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discussion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../location_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assoc & Locate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signal Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signal Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trace_header_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trace Header
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explore_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Traces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_stream_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Stream
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../particle_motion_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particle Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spectral_analysis_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-Frequency Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../beamforming_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beamforming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characteristic_functions_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Characteristic Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plotting_interaction_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting Interaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../synthetic_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate Test Signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    My Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bash_script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash Script Interaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase Picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../xcorr_picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Xcorr Picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Associator
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event Associator
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../associate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering Associate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coincidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coincidence Trigger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../locate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Location
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Focal Mechanism
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../focmec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Motion Polarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moment Tensor Inversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Noise Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Noise Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PPSD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PPSD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ppsd_DB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DataBase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ppsd_plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting & Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ambient_noise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambient Noise Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dispersion_curves_processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispersion Curves Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../create_metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manage_catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manage Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="event-analysis-cwt-characteristic-functions-and-coincidence-trigger-tutorial-7"><span style="color:darkcyan;"> <strong>Event Analysis: CWT Characteristic Functions and Coincidence Trigger Tutorial 7</strong> </span></h1>
+<p>In <a href="../picking_tutorial/">Tutorial 5</a> PhaseNet picked every station of the Granada network, and in <a href="../location_tutorial/">Tutorial 6</a> the associator REAL grouped the picks into earthquakes and NonLinLoc located them. In this tutorial we look at the same 90 minutes of data from a different point of view. Instead of starting from the picks, we start from the <strong>waveforms</strong>: we transform every trace into a <strong>characteristic function</strong> (CF) that grows when an earthquake arrives, and we declare an event when the CFs of several stations grow <strong>at the same time</strong>. This is the <strong>coincidence trigger</strong>. At the end, we use the detected events to split the picks of Tutorial 5 into events, as an alternative to the associator.</p>
+<p>We will:</p>
+<ol>
+<li>Understand what a <strong>characteristic function</strong> is.</li>
+<li>Compute and look at the CWT CF <strong>power_mod</strong>.</li>
+<li>Compute and look at the CWT CF <strong>kurtosis</strong>.</li>
+<li><strong>Combine</strong> both CFs into one.</li>
+<li>Prepare the <strong>coincidence trigger</strong> config file.</li>
+<li>Run the coincidence trigger with each CF and compare the detections.</li>
+<li>Split the <strong>picks</strong> of Tutorial 5 into events, keeping the polarities.</li>
+<li>Locate the new events with the configuration of Tutorial 6.</li>
+<li>Run everything from <strong>Python</strong> and from a <strong>bash script</strong>.</li>
+</ol>
+<p>We continue in the same folder, <code>tutorial5</code>. The data are the Granada sequence of <strong>26 January 2021</strong>, from 21:00 to 22:30 UTC, with the three earthquakes of magnitude around 4 at 21:36:32, 21:44:18 and 21:54:55 UTC. We only add a few config files:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>--tutorial5
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    --data
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    --metadata
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        --ES_network.xml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    --configs
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        --cf_power_mod.yaml        (new)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        --cf_kurtosis.yaml         (new)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        --cf_combined.yaml         (new)
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        --coin_config.ini          (new)
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        --nll_config.ini           (from Tutorial 6)
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    --project
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        --granada
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    --picks                        (from Tutorial 5)
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        --20210126
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        --nll_picks.txt
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>        --nll_picks_polarities.txt
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    --coincidence                  (created by surfquake)
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    --location                     (from Tutorial 6)
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All the commands are run from the folder that contains <code>tutorial5</code>. Every CF computation takes about one minute for the 18 vertical traces (90 minutes at 100 Hz).</p>
+</div>
+<hr />
+<h2 id="step-1-what-is-a-characteristic-function">Step 1: What is a characteristic function?</h2>
+<p>A seismogram is not a good input for a detector: it oscillates around zero, and its amplitude depends on the station, the instrument and the distance. A <strong>characteristic function</strong> transforms the trace into a positive curve that is low and flat during noise and high when a seismic phase arrives. Then a detector only needs a threshold.</p>
+<p>The classic CF is the STA/LTA (the ratio between the energy in a short and a long window). In this tutorial we use two CFs computed from the <strong>Continuous Wavelet Transform</strong> (CWT) (<a href="https://academic.oup.com/gji/article/223/3/1919/5897366" rel="noopener noreferrer" target="_blank">Cabieces et al., 2020</a>). The CWT decomposes the trace into many frequency bands at once, every band with the time resolution that fits its frequency. surfquake builds the bank of wavelets <strong>once</strong> and convolves all the traces with it, and from the same scalogram it can compute several CFs in one pass.</p>
+<ul>
+<li><strong>power_mod</strong>. For every time <span class="arithmatex">\(t\)</span> and every frequency <span class="arithmatex">\(f\)</span>, it compares the energy in a window <strong>after</strong> <span class="arithmatex">\(t\)</span> (<code>win_after</code>) with the background energy in a window <strong>before</strong> <span class="arithmatex">\(t\)</span> (<code>win_before</code>), and it weights the ratio by how much the energy after <span class="arithmatex">\(t\)</span> rises above the background (<a href="https://academic.oup.com/gji/article/172/1/405/2011452" rel="noopener noreferrer" target="_blank">Gibbons et al., 2008</a>). Roughly,</li>
+</ul>
+<div class="arithmatex">\[
+CF_{pm}(t) \sim \frac{1}{N_f} \sum_f w_f(t)\, \log_{10} \frac{A^{+}_f(t)}{A^{-}_f(t)}
+\]</div>
+<p>where <span class="arithmatex">\(A^{+}_f\)</span> and <span class="arithmatex">\(A^{-}_f\)</span> are the mean energies after and before <span class="arithmatex">\(t\)</span>, and <span class="arithmatex">\(w_f\)</span> is the weight. It is a multi-band STA/LTA that prefers <strong>strong, broadband</strong> arrivals: typically the P wave.</p>
+<ul>
+<li><strong>kurtosis</strong>. For every band, it computes the excess kurtosis of the band-passed signal in a trailing window (<code>win_kurt</code>) and averages the bands:</li>
+</ul>
+<div class="arithmatex">\[
+K(t) = \frac{\langle (x - \mu)^4 \rangle}{\sigma^4} - 3
+\]</div>
+<p>Gaussian noise has <span class="arithmatex">\(K \approx 0\)</span>; when the signal becomes <strong>impulsive</strong> (a sharp onset), <span class="arithmatex">\(K\)</span> jumps. Kurtosis sees <strong>weak but sharp</strong> onsets and gives precise times (<a href="https://pubs.geoscienceworld.org/ssa/bssa/article/104/1/394/331701" rel="noopener noreferrer" target="_blank">Baillard et al., 2014</a>), but it also reacts to spikes and glitches, and it does not help with emergent signals.</p>
+<p>The two CFs see different things, so it is a good idea to <strong>combine</strong> them.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>The CWT module computes six CFs: <code>power</code>, <code>power_win</code>, <code>power_mod</code>, <code>entropy</code>, <code>centroid</code> and <code>kurtosis</code>. In this tutorial we only use <code>power_mod</code> and <code>kurtosis</code>. See <a href="https://projectisp.github.io/surfquaketutorial.github.io/characteristic_functions_documentation/" rel="noopener noreferrer" target="_blank">Characteristic Functions</a> for all of them.</p>
+</div>
+<hr />
+<h2 id="step-2-the-power_mod-characteristic-function">Step 2: The power_mod characteristic function</h2>
+<p>Get the template of the characteristic functions:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>ch_functions<span class="w"> </span>-o<span class="w"> </span>./tutorial5/configs
+</code></pre></div>
+<p>The template has a pre-processing block and one block for each CF. Copy it to <code>tutorial5/configs/cf_power_mod.yaml</code> and keep only this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">Analysis</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">process_1</span><span class="p">:</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;concat&#39;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nt">process_2</span><span class="p">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;rmean&#39;</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;linear&#39;</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="nt">process_3</span><span class="p">:</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;taper&#39;</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;cosine&#39;</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">    </span><span class="nt">max_percentage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">  </span><span class="nt">process_4</span><span class="p">:</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;filter&#39;</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;bandpass&#39;</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">    </span><span class="nt">fmin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span><span class="nt">fmax</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.0</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">    </span><span class="nt">corners</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">    </span><span class="nt">zerophase</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">  </span><span class="nt">process_5</span><span class="p">:</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;cwt_cf&#39;</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="nt">cycles</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span><span class="nt">fmin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="w">    </span><span class="nt">fmax</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.0</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="w">    </span><span class="nt">voices_per_octave</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="w">    </span><span class="nt">wavelet_type</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;cm&#39;</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="w">    </span><span class="nt">cf_type</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;power_mod&#39;</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="w">    </span><span class="nt">lowpass_freq</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="w">    </span><span class="nt">win_before</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20.0</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">    </span><span class="nt">win_after</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4.0</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="w">    </span><span class="nt">gap</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="w">    </span><span class="nt">norm</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;tail&#39;</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="w">    </span><span class="nt">tail_quantile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.99</span>
+</code></pre></div>
+<p>The parameters:</p>
+<ul>
+<li><strong>fmin, fmax</strong>: the analysis band, 0.5–8 Hz. Local earthquakes of magnitude 2–4 have most of their energy in this band, and it is the same band as the pre-processing filter.</li>
+<li><strong>cycles = 6</strong>, <strong>wavelet_type = cm</strong> (complex Morlet), <strong>voices_per_octave = 16</strong>: the standard wavelet bank. Four octaves (0.5 → 8 Hz) with 16 voices each.</li>
+<li><strong>win_after = 4 s</strong>: the signal window. It must contain at least about two periods of <code>fmin</code> (2 s at 0.5 Hz).</li>
+<li><strong>win_before = 20 s</strong>: the background window, 5 times longer.</li>
+<li><strong>gap = 0.5 s</strong>: the background window ends 0.5 s before <span class="arithmatex">\(t\)</span>, so the first part of an emergent arrival does not contaminate the background.</li>
+<li><strong>lowpass_freq = 1.0 Hz</strong>: smooths the CF. The window CFs are already smooth, so 0.5–1 Hz is enough.</li>
+<li><strong>norm = tail</strong>, <strong>tail_quantile = 0.99</strong>: transforms the CF into <strong>sigma units</strong>. The value of the CF that is exceeded only 1% of the time is mapped to 2.33 (the 99% quantile of a Gaussian). After this, a threshold of 4.5 means the same for every station, whatever its noise level.</li>
+</ul>
+<p>Now compute the CF of the vertical components and look at it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>surfquake<span class="w"> </span>processing<span class="w"> </span>-p<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/cf_power_mod.yaml<span class="w"> </span>-ch<span class="w"> </span><span class="s2">&quot;?HZ&quot;</span>
+</code></pre></div>
+<p>The filter <code>-ch "?HZ"</code> keeps the 18 vertical channels: 17 stations with <code>HHZ</code> and UMV15 with <code>EHZ</code>. The command opens the interactive plot with one CF per station. To save the CFs instead, add <code>-o ./tutorial5/coincidence/cf_power_mod -a</code>.</p>
+<p><img alt="Screenshot" src="img/T7_power_mod.png" /></p>
+<!-- IMAGE PLACEHOLDER: CF power_mod of the 18 vertical traces, 21:00-22:30. Ideally a zoom 21:35-21:57 showing the three big earthquakes. -->
+
+<p>The three big earthquakes stand out at every station. This table gives the maximum of the CF (in sigma) in the 90 s after each earthquake, and the maximum in the rest of the 90 minutes, which includes the small aftershocks:</p>
+<table>
+<thead>
+<tr>
+<th>Station</th>
+<th>21:36</th>
+<th>21:44</th>
+<th>21:54</th>
+<th>Rest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UMV15</td>
+<td>5.8</td>
+<td>5.7</td>
+<td>4.1</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>EQTA</td>
+<td>5.3</td>
+<td>4.8</td>
+<td>4.1</td>
+<td>3.7</td>
+</tr>
+<tr>
+<td>EBER</td>
+<td>4.6</td>
+<td>4.1</td>
+<td>3.9</td>
+<td>2.6</td>
+</tr>
+<tr>
+<td>E0802</td>
+<td>7.0</td>
+<td>7.0</td>
+<td>6.1</td>
+<td>3.6</td>
+</tr>
+<tr>
+<td>EMIJ</td>
+<td>5.4</td>
+<td>5.3</td>
+<td>4.6</td>
+<td>2.9</td>
+</tr>
+<tr>
+<td>TLOR</td>
+<td>7.6</td>
+<td>7.4</td>
+<td>8.0</td>
+<td>4.7</td>
+</tr>
+<tr>
+<td>EMIN</td>
+<td>4.4</td>
+<td>4.3</td>
+<td>3.9</td>
+<td>2.1</td>
+</tr>
+</tbody>
+</table>
+<p>power_mod is a <strong>clean</strong> CF: outside the big earthquakes it never goes above 4.7 sigma. But its peaks are moderate (4–8 sigma), and for the earthquake of 21:54 several stations stay below 4.5. That earthquake has a foreshock at 21:54:05, about 50 s before (PhaseNet picked it at 10 stations). Its coda is probably still in the background window when the main shock arrives, so the contrast after/before is smaller.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>power_mod looks <strong>forward</strong> (<code>win_after</code>), so it starts to rise up to <code>win_after</code> seconds before the arrival. That is fine for detection; for precise onset times use a picker.</p>
+</div>
+<hr />
+<h2 id="step-3-the-kurtosis-characteristic-function">Step 3: The kurtosis characteristic function</h2>
+<p>Copy <code>cf_power_mod.yaml</code> to <code>tutorial5/configs/cf_kurtosis.yaml</code> and change only the CF block:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="w">  </span><span class="nt">process_5</span><span class="p">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;cwt_cf&#39;</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">cycles</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">fmin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="nt">fmax</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.0</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nt">voices_per_octave</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nt">wavelet_type</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;cm&#39;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="nt">cf_type</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;kurtosis&#39;</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="nt">lowpass_freq</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="nt">win_kurt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4.0</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="nt">norm</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;tail&#39;</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="nt">tail_quantile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.99</span>
+</code></pre></div>
+<ul>
+<li><strong>win_kurt = 4 s</strong>: the trailing window of the kurtosis. Shorter windows give sharper and noisier CFs; use 1–5 s, and at least a few periods of <code>fmin</code>.</li>
+<li><code>win_before</code>, <code>win_after</code> and <code>gap</code> are not used by kurtosis.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>surfquake<span class="w"> </span>processing<span class="w"> </span>-p<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/cf_kurtosis.yaml<span class="w"> </span>-ch<span class="w"> </span><span class="s2">&quot;?HZ&quot;</span>
+</code></pre></div>
+<p><img alt="Screenshot" src="img/T7_kurtosis.png" /></p>
+<!-- IMAGE PLACEHOLDER: CF kurtosis of the 18 vertical traces, same time window as T7_power_mod.png. -->
+
+<table>
+<thead>
+<tr>
+<th>Station</th>
+<th>21:36</th>
+<th>21:44</th>
+<th>21:54</th>
+<th>Rest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UMV15</td>
+<td>6.5</td>
+<td>6.3</td>
+<td>4.8</td>
+<td>6.1</td>
+</tr>
+<tr>
+<td>EQTA</td>
+<td>7.9</td>
+<td>7.7</td>
+<td>6.4</td>
+<td>7.4</td>
+</tr>
+<tr>
+<td>EBER</td>
+<td>12.2</td>
+<td>12.1</td>
+<td>9.8</td>
+<td>9.6</td>
+</tr>
+<tr>
+<td>E0802</td>
+<td>10.7</td>
+<td>10.8</td>
+<td>8.2</td>
+<td>7.4</td>
+</tr>
+<tr>
+<td>EMIJ</td>
+<td>11.7</td>
+<td>12.0</td>
+<td>7.5</td>
+<td>7.7</td>
+</tr>
+<tr>
+<td>TLOR</td>
+<td>6.8</td>
+<td>6.5</td>
+<td>5.9</td>
+<td>6.3</td>
+</tr>
+<tr>
+<td>EMIN</td>
+<td>16.5</td>
+<td>16.7</td>
+<td>12.6</td>
+<td>11.9</td>
+</tr>
+</tbody>
+</table>
+<p>Kurtosis is very different:</p>
+<ul>
+<li>The peaks are much higher (up to 17 sigma at EMIN): the P onsets of the Granada earthquakes are impulsive.</li>
+<li>But "the rest" is high too, often as high as the earthquakes. Part of it is the small aftershocks, which kurtosis sees very well. Part of it is noise: glitches, spikes, and the start of the traces.</li>
+</ul>
+<p>So power_mod gives <strong>few, clean</strong> detections and kurtosis gives <strong>many, noisy</strong> ones.</p>
+<hr />
+<h2 id="step-4-combining-both-characteristic-functions">Step 4: Combining both characteristic functions</h2>
+<p>When <code>cf_type</code> has several CFs, surfquake computes all of them from the same scalogram and combines them into <strong>one CF per station</strong>. Create <code>tutorial5/configs/cf_combined.yaml</code> with this CF block:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w">  </span><span class="nt">process_5</span><span class="p">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;cwt_cf&#39;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nt">cycles</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">6</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="nt">fmin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="nt">fmax</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">8.0</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nt">voices_per_octave</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="nt">wavelet_type</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;cm&#39;</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="nt">cf_type</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;power_mod,kurtosis&#39;</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="nt">lowpass_freq</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="nt">win_before</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">20.0</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="nt">win_after</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4.0</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">    </span><span class="nt">gap</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">    </span><span class="nt">win_kurt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4.0</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">    </span><span class="nt">combine</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;stouffer&#39;</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">    </span><span class="nt">tolerance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">    </span><span class="nt">norm</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;tail&#39;</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="w">    </span><span class="nt">tail_quantile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.99</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="w">    </span><span class="nt">final_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
+</code></pre></div>
+<p>The new parameters:</p>
+<ul>
+<li><strong>combine = stouffer</strong>: every CF is first normalised (<code>norm</code>), and then they are added and divided by the square root of the sum of their correlations. If both CFs fire together, the result is high; if only one fires, it is moderate; and two CFs that are strongly correlated are not counted twice. The other options are <code>max</code> (fires if any CF fires: more detections, more false alarms), <code>mean</code> (fires only if both agree) and <code>gmean</code> (between both, controlled by <code>p</code>).</li>
+<li><strong>tolerance = 0.5 s</strong>: before combining, each CF is replaced by its running maximum over ±0.5 s, so peaks that are slightly shifted in time still add up.</li>
+<li><strong>final_norm = True</strong>: the combined CF is normalised again, so the thresholds are in sigma units as before.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>surfquake<span class="w"> </span>processing<span class="w"> </span>-p<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/cf_combined.yaml<span class="w"> </span>-ch<span class="w"> </span><span class="s2">&quot;?HZ&quot;</span>
+</code></pre></div>
+<p><img alt="Screenshot" src="img/T7_combined.png" /></p>
+<!-- IMAGE PLACEHOLDER: combined CF (power_mod + kurtosis, stouffer) of the 18 vertical traces, same time window. Optionally, the three CFs of one station (e.g. E0802) one above the other. -->
+
+<table>
+<thead>
+<tr>
+<th>Station</th>
+<th>21:36</th>
+<th>21:44</th>
+<th>21:54</th>
+<th>Rest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UMV15</td>
+<td>5.5</td>
+<td>5.4</td>
+<td>4.0</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>EQTA</td>
+<td>5.6</td>
+<td>5.3</td>
+<td>4.5</td>
+<td>4.7</td>
+</tr>
+<tr>
+<td>EBER</td>
+<td>7.5</td>
+<td>7.2</td>
+<td>6.2</td>
+<td>5.4</td>
+</tr>
+<tr>
+<td>E0802</td>
+<td>9.9</td>
+<td>9.9</td>
+<td>8.0</td>
+<td>5.8</td>
+</tr>
+<tr>
+<td>EMIJ</td>
+<td>8.1</td>
+<td>8.1</td>
+<td>5.6</td>
+<td>4.7</td>
+</tr>
+<tr>
+<td>TLOR</td>
+<td>7.5</td>
+<td>7.3</td>
+<td>7.3</td>
+<td>5.0</td>
+</tr>
+<tr>
+<td>EMIN</td>
+<td>12.2</td>
+<td>12.3</td>
+<td>9.6</td>
+<td>8.1</td>
+</tr>
+</tbody>
+</table>
+<p>The combined CF keeps the high peaks where kurtosis and power_mod agree (E0802, EMIN), and a peak of kurtosis alone without energy (a glitch) is reduced. The earthquake of 21:54 is now above 4.5 sigma at most stations.</p>
+<hr />
+<h2 id="step-5-the-coincidence-trigger-config-file">Step 5: The coincidence trigger config file</h2>
+<p>Each CF alone is a detector for one station. The <strong>coincidence trigger</strong> (<a href="https://pubs.geoscienceworld.org/ssa/bssa/article/88/1/95/120284" rel="noopener noreferrer" target="_blank">Withers et al., 1998</a>) joins the stations:</p>
+<ol>
+<li>For each station, the trigger switches <strong>ON</strong> when the CF goes above <code>threshold_on</code>, and <strong>OFF</strong> when it goes below <code>threshold_off</code>.</li>
+<li>At every moment, the <strong>coincidence sum</strong> is the number of stations that are ON.</li>
+<li>When the coincidence sum reaches <code>coincidence</code>, an event is declared.</li>
+</ol>
+<p>A noise burst at one station does not make an event; a real earthquake is seen by many stations within a few seconds.</p>
+<p>Get the template and edit it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>coin_config<span class="w"> </span>-o<span class="w"> </span>./tutorial5/configs
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>[Cluster]
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>method_preferred = CWT
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>centroid_radio = 40.0
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>coincidence = 3
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>threshold_on = 4.5
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>threshold_off = 1.5
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>fmin = 0.5
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>fmax = 8.0
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>[CWT]
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>cycles = 6
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>voices_per_octave = 16
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>wavelet_type = cm
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>cf_type = power_mod,kurtosis
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>lowpass_freq = 1.0
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>win_before = 20.0
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>win_after = 4.0
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>gap = 0.5
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>direction = up
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>win_kurt = 4.0
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>combine = stouffer
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>norm = tail
+<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>tail_quantile = 0.99
+<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>tolerance = 0.5
+<a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>final_norm = True
+<a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a>
+<a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a>[Kurtosis]
+<a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a>CF_decay_win = 4.0
+<a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a>
+<a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>[STA_LTA]
+<a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a>method = classic
+<a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a>sta_win = 1
+<a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>lta_win = 40
+</code></pre></div>
+<p>The <code>[CWT]</code> section has exactly the same parameters as the CF block of Step 4, and the band is taken from <code>fmin</code> and <code>fmax</code> of <code>[Cluster]</code>. So what you saw with <code>processing</code> is what the trigger uses. The other parameters of <code>[Cluster]</code>:</p>
+<ul>
+<li><strong>method_preferred = CWT</strong>: use the CWT CFs. (<code>SNR</code> and <code>Kurtosis</code> use the classic STA/LTA and the recursive kurtosis, with the sections <code>[STA_LTA]</code> and <code>[Kurtosis]</code>. Those sections must stay in the file, but they are not used here.)</li>
+<li><strong>threshold_on = 4.5</strong>, <strong>threshold_off = 1.5</strong>: in sigma units, thanks to <code>norm</code>. From the tables of Steps 2–4, 4.5 is above the noise of power_mod and below the peaks of the earthquakes.</li>
+<li><strong>coincidence = 3</strong>: at least 3 stations ON at the same time. This is also the minimum number of picks per event in Step 7.</li>
+<li><strong>centroid_radio = 40 s</strong>: three uses. The trigger of each station is extended 40 s after it switches OFF; triggers closer than 40 s are grouped into the same event; and in Step 7 the picks within ±20 s (half of it) of the event time are given to that event.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code>tail_quantile</code> must be larger than the fraction of time occupied by events. Here the window is 90 minutes with many earthquakes, so 0.99 is a reasonable value. For full days use 0.99–0.999, and for short windows that contain one big event, 0.95.</p>
+</div>
+<hr />
+<h2 id="step-6-run-the-coincidence-trigger">Step 6: Run the coincidence trigger</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>surfquake<span class="w"> </span>trigg<span class="w"> </span>-p<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/coin_config.ini<span class="w"> </span>-o<span class="w"> </span>./tutorial5/coincidence/combined<span class="w"> </span>-ch<span class="w"> </span><span class="s2">&quot;?HZ&quot;</span><span class="w"> </span>--picking_file<span class="w"> </span>./tutorial5/picks/nll_picks_polarities.txt<span class="w"> </span>--plot
+</code></pre></div>
+<ul>
+<li><code>-p</code> the project of Tutorial 5.</li>
+<li><code>-c</code> the config file.</li>
+<li><code>-o</code> the output folder (create it first).</li>
+<li><code>-ch "?HZ"</code> only the vertical components.</li>
+<li><code>--picking_file</code> the picks of Tutorial 5 with the polarities. They will be split into events (Step 7).</li>
+<li><code>--plot</code> saves a figure with the traces, the CFs and the detected events in the output folder.</li>
+</ul>
+<p>The project is shorter than one day, so it is processed in one piece. For longer projects, <code>trigg</code> splits it into pieces of <code>--span_seconds</code> (default one day). The output folder contains <code>coincidence_sum.txt</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>date;hour;num_traces;coincidence_sum;duration
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>2021-01-26;21:36:33.2;18;18.0;49.6
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>2021-01-26;21:44:18.9;18;18.0;50.2
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>2021-01-26;21:55:08.8;14;14.0;36.3
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>2021-01-26;22:00:01.1;13;13.0;43.8
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>2021-01-26;22:18:30.3;8;8.0;38.9
+</code></pre></div>
+<p>One line per event: the time of the first trigger of the event, the number of stations that triggered, the coincidence sum and the duration of the trigger (s).</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code>trigg</code> <strong>appends</strong> to <code>coincidence_sum.txt</code> and <code>coincidence_pick.txt</code>. If you run it again with the same output folder, delete them first or use a new folder.</p>
+</div>
+<p><img alt="Screenshot" src="img/T7_coincidence.png" /></p>
+<!-- IMAGE PLACEHOLDER: the figure saved by --plot (traces, combined CF and the red dotted lines of the 5 events). -->
+
+<p>To compare the CFs, change <code>cf_type</code> in <code>coin_config.ini</code> to <code>power_mod</code> and then to <code>kurtosis</code>, and run <code>trigg</code> again with other output folders. These are the three results:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>power_mod</th>
+<th>kurtosis</th>
+<th>power_mod + kurtosis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>start of the data</td>
+<td></td>
+<td>21:00:01.8 (9)</td>
+<td></td>
+</tr>
+<tr>
+<td>21:36 earthquake</td>
+<td>21:36:31.2 (16)</td>
+<td>21:36:33.9 (18)</td>
+<td>21:36:33.2 (18)</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>21:40:10.0 (4)</td>
+<td></td>
+</tr>
+<tr>
+<td>21:44 earthquake</td>
+<td>21:44:17.1 (15)</td>
+<td>21:44:19.5 (18)</td>
+<td>21:44:18.9 (18)</td>
+</tr>
+<tr>
+<td>21:54 earthquake</td>
+<td>21:55:09.5 (10)</td>
+<td>21:53:32.9 (18), 127 s long</td>
+<td>21:55:08.8 (14)</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>21:57:51.2 (8)</td>
+<td></td>
+</tr>
+<tr>
+<td>aftershock</td>
+<td></td>
+<td>22:00:01.3 (16)</td>
+<td>22:00:01.1 (13)</td>
+</tr>
+<tr>
+<td>aftershock</td>
+<td></td>
+<td>22:09:21.0 (13)</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>22:11:21.0 (3)</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>22:13:24.7 (8)</td>
+<td></td>
+</tr>
+<tr>
+<td>aftershock</td>
+<td></td>
+<td>22:18:28.1 (14)</td>
+<td>22:18:30.3 (8)</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>22:24:46.1 (3)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>3</strong></td>
+<td><strong>12</strong></td>
+<td><strong>5</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The number of stations that triggered is in brackets. Let's discuss them:</p>
+<ul>
+<li><strong>power_mod</strong> finds only the three big earthquakes. Its trigger for 21:54 comes 13 s late (21:55:09.5, while the first P arrives at UMV15 at 21:54:56) and with only 10 stations, because of the foreshock in the background window (Step 2).</li>
+<li><strong>kurtosis</strong> finds 12 detections. Most of them have consistent P picks in Tutorial 5 at many stations, so they are real small aftershocks (22:00, 22:09, 22:18...). But it also has problems:<ul>
+<li>a false detection at 21:00:01.8, in the first seconds of the data;</li>
+<li>the foreshock of 21:54:05 and the main shock are joined into one trigger of 127 s that starts at 21:53:32.9;</li>
+<li>several detections with only 3–4 stations, which need to be checked.</li>
+</ul>
+</li>
+<li><strong>power_mod + kurtosis</strong> finds the three big earthquakes and the two clearest aftershocks, at 22:00 and 22:18, with no false detections.</li>
+</ul>
+<p>The combination is the most balanced choice, and it is the one we keep.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Lowering the threshold gives more events, but be careful. With the combined CF and <code>threshold_on = 3.5</code> you get 10 detections: the small aftershock of 22:09 appears, but also the false detection at the start of the data, and the trigger of 21:54 starts with the foreshock (21:54:15) and lasts 90 s. Calibrate the thresholds on a quiet period of your data and look at the CFs (Steps 2–4) before trusting the detections.</p>
+</div>
+<hr />
+<h2 id="step-7-splitting-the-picks-into-events">Step 7: Splitting the picks into events</h2>
+<p>Because we gave <code>--picking_file</code>, <code>trigg</code> also wrote <code>coincidence_pick.txt</code>. For every event, it takes the picks of Tutorial 5 within ±<code>centroid_radio</code>/2 = ±20 s of the event time, and it writes the events that have at least <code>coincidence</code> picks:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Event_1
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>Station_name    Instrument  Component   P_phase_onset   P_phase_descriptor  First_Motion    Date    Hour_min    Seconds Err ErrMag  Coda_duration   Amplitude   Period
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>EADA    ?   HHE ?   S   ?   20210126    2136    18.02   GAU 0.5 -1.0    2330000.0   -1.0
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>EADA    ?   HHN ?   S   ?   20210126    2136    19.85   GAU 0.5 -1.0    1720000.0   -1.0
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>UMV15   ?   EHZ ?   P   U   20210126    2136    33.98   GAU 0.02    -1.0    149000000000.0  -1.0
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>...
+</code></pre></div>
+<p>It has the same format as the picks of Tutorial 5, with the column <code>First_Motion</code>: the <strong>polarities of PolarCAP are kept</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Time</th>
+<th>Picks</th>
+<th>First and last pick</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Event_1</td>
+<td>21:36:33.2</td>
+<td>32</td>
+<td>21:36:18.0 – 21:36:51.7</td>
+</tr>
+<tr>
+<td>Event_2</td>
+<td>21:44:18.9</td>
+<td>33</td>
+<td>21:44:06.4 – 21:44:37.3</td>
+</tr>
+<tr>
+<td>Event_3</td>
+<td>21:55:08.8</td>
+<td>62</td>
+<td>21:54:51.2 – 21:55:28.6</td>
+</tr>
+<tr>
+<td>Event_4</td>
+<td>22:00:01.1</td>
+<td>37</td>
+<td>21:59:51.0 – 22:00:19.2</td>
+</tr>
+<tr>
+<td>Event_5</td>
+<td>22:18:30.3</td>
+<td>40</td>
+<td>22:18:12.5 – 22:18:49.1</td>
+</tr>
+</tbody>
+</table>
+<p>Look at the first and last picks of Event_1. The window starts at 21:36:18, <strong>15 seconds before the earthquake</strong>: the two S picks of EADA at 21:36:18 and 21:36:20 are noise. And it ends at 21:36:52, so the S waves of the distant stations (which arrive until 21:37:33 in Tutorial 6) are lost. This is the main difference with the associator:</p>
+<ul>
+<li>the <strong>coincidence trigger</strong> groups the picks only by <strong>time</strong>, in a fixed window around the detection;</li>
+<li><strong>REAL</strong> (Tutorial 6) checks that every pick is <strong>consistent with a hypocentre and the travel times</strong>, and throws away the picks that are not.</li>
+</ul>
+<hr />
+<h2 id="step-8-locating-the-detected-events">Step 8: Locating the detected events</h2>
+<p><code>coincidence_pick.txt</code> can be given directly to <code>locate</code>. Use the <code>nll_config.ini</code> of Tutorial 6 (with <code>DISTANCE_LIMIT = 150</code>) and change only the picks:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>PATH_TO_PICKS = /full/path/to/tutorial5/coincidence/combined/coincidence_pick.txt
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>surfquake<span class="w"> </span>locate<span class="w"> </span>-i<span class="w"> </span>./tutorial5/metadata/ES_network.xml<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/nll_config.ini<span class="w"> </span>-o<span class="w"> </span>./tutorial5/location/coincidence<span class="w"> </span>-g
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Origin time (UTC)</th>
+<th>Lat (°)</th>
+<th>Lon (°)</th>
+<th>Depth (km)</th>
+<th>RMS (s)</th>
+<th>Phases used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Event_1</td>
+<td>21:36:22.07</td>
+<td>37.6986</td>
+<td>-4.2945</td>
+<td>11.0</td>
+<td>5.54</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Event_2</td>
+<td>21:44:18.19</td>
+<td>37.1741</td>
+<td>-3.7073</td>
+<td>7.0</td>
+<td>0.37</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Event_3</td>
+<td>21:54:54.28</td>
+<td>37.2242</td>
+<td>-3.7687</td>
+<td>20.9</td>
+<td>5.05</td>
+<td>32</td>
+</tr>
+<tr>
+<td>Event_4</td>
+<td>21:59:59.66</td>
+<td>37.1704</td>
+<td>-3.6974</td>
+<td>4.4</td>
+<td>0.34</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Event_5</td>
+<td>22:18:26.79</td>
+<td>37.1937</td>
+<td>-3.6972</td>
+<td>4.4</td>
+<td>0.44</td>
+<td>21</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Event_2, Event_4 and Event_5</strong> are well located (RMS below 0.5 s), in the same place as the sequence of Tutorial 6. Event_4 and Event_5 are <strong>new</strong>: the two aftershocks of 22:00 and 22:18 were not in the REAL catalogue of Tutorial 6.</li>
+<li><strong>Event_1 and Event_3</strong> have RMS of 5 s and wrong locations: Event_1 is about 80 km to the northwest of the sequence, and Event_3 is 21 km deep. The noise picks of the ±20 s window (like the S picks of EADA before the origin time) pull the location away.</li>
+</ul>
+<p>So the two tools are complementary:</p>
+<ul>
+<li>the <strong>coincidence trigger</strong> is a good <strong>detector</strong>: it found events that the associator missed, and it is fast and easy to tune by looking at the CFs;</li>
+<li>the <strong>associator</strong> is a better way to <strong>group the picks</strong>, because it checks them against the travel times.</li>
+</ul>
+<p>A practical workflow is to use <code>trigg</code> to find the events and check their number, and <code>associate</code> to build the pick files for the location. If you locate the output of <code>trigg</code>, always look at the RMS and the residuals (Tutorial 6, Step 7) and remove the bad picks.</p>
+<hr />
+<h2 id="step-9-coincidence-trigger-from-python">Step 9: Coincidence trigger from Python</h2>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-15-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-15-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-15-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-15-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-15-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-15-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-15-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-15-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-15-10">10</a></span>
+<span class="normal"><a href="#__codelineno-15-11">11</a></span>
+<span class="normal"><a href="#__codelineno-15-12">12</a></span>
+<span class="normal"><a href="#__codelineno-15-13">13</a></span>
+<span class="normal"><a href="#__codelineno-15-14">14</a></span>
+<span class="normal"><a href="#__codelineno-15-15">15</a></span>
+<span class="normal"><a href="#__codelineno-15-16">16</a></span>
+<span class="normal"><a href="#__codelineno-15-17">17</a></span>
+<span class="normal"><a href="#__codelineno-15-18">18</a></span>
+<span class="normal"><a href="#__codelineno-15-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.project.surf_project</span><span class="w"> </span><span class="kn">import</span> <span class="n">SurfProject</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.coincidence_trigger.coincidence_trigger</span><span class="w"> </span><span class="kn">import</span> <span class="n">CoincidenceTrigger</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4"></a>
+<a id="__codelineno-15-5" name="__codelineno-15-5"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">&quot;./tutorial5&quot;</span><span class="p">)</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7"></a>    <span class="n">output</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;coincidence&quot;</span><span class="p">,</span> <span class="s2">&quot;combined&quot;</span><span class="p">)</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8"></a>    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9"></a>
+<a id="__codelineno-15-10" name="__codelineno-15-10"></a>    <span class="c1"># Project of Tutorial 5, only vertical components</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11"></a>    <span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;project&quot;</span><span class="p">,</span> <span class="s2">&quot;granada&quot;</span><span class="p">))</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12"></a>    <span class="n">sp</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">channel</span><span class="o">=</span><span class="s2">&quot;?HZ&quot;</span><span class="p">)</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13"></a>    <span class="n">sp</span><span class="o">.</span><span class="n">get_data_files</span><span class="p">()</span>
+<a id="__codelineno-15-14" name="__codelineno-15-14"></a>
+<a id="__codelineno-15-15" name="__codelineno-15-15"></a>    <span class="n">ct</span> <span class="o">=</span> <span class="n">CoincidenceTrigger</span><span class="p">([</span><span class="n">sp</span><span class="p">],</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;configs&quot;</span><span class="p">,</span> <span class="s2">&quot;coin_config.ini&quot;</span><span class="p">),</span>
+<a id="__codelineno-15-16" name="__codelineno-15-16"></a>                            <span class="n">picking_file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;picks&quot;</span><span class="p">,</span> <span class="s2">&quot;nll_picks_polarities.txt&quot;</span><span class="p">),</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17"></a>                            <span class="n">output_folder</span><span class="o">=</span><span class="n">output</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-15-18" name="__codelineno-15-18"></a>    <span class="n">events</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">optimized_project_processing</span><span class="p">()</span>
+<a id="__codelineno-15-19" name="__codelineno-15-19"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Detected events:&quot;</span><span class="p">,</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">events</span><span class="p">])</span>
+</code></pre></div></td></tr></table></div>
+<p>The CFs can also be computed directly on an ObsPy Stream, for example to make your own plots:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-16-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-16-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-16-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-16-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-16-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-16-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-16-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-16-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-16-10">10</a></span>
+<span class="normal"><a href="#__codelineno-16-11">11</a></span>
+<span class="normal"><a href="#__codelineno-16-12">12</a></span>
+<span class="normal"><a href="#__codelineno-16-13">13</a></span>
+<span class="normal"><a href="#__codelineno-16-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">obspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">read</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.data_processing.wavelet</span><span class="w"> </span><span class="kn">import</span> <span class="n">cwt_cf_stream</span><span class="p">,</span> <span class="n">robust_zscore</span><span class="p">,</span> <span class="n">combine_cf_streams</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4"></a><span class="n">st</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="s2">&quot;./tutorial5/data/*HZ*&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5"></a><span class="n">st</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="s2">&quot;interpolate&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6"></a>
+<a id="__codelineno-16-7" name="__codelineno-16-7"></a><span class="n">cfs</span> <span class="o">=</span> <span class="n">cwt_cf_stream</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">fmin</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">fmax</span><span class="o">=</span><span class="mf">8.0</span><span class="p">,</span> <span class="n">cycles</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">voices_per_octave</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">wavelet</span><span class="o">=</span><span class="s2">&quot;cm&quot;</span><span class="p">,</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8"></a>                    <span class="n">cf_type</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;power_mod&quot;</span><span class="p">,</span> <span class="s2">&quot;kurtosis&quot;</span><span class="p">),</span> <span class="n">lowpass_freq</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9"></a>                    <span class="n">win_before</span><span class="o">=</span><span class="mf">20.0</span><span class="p">,</span> <span class="n">win_after</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">win_kurt</span><span class="o">=</span><span class="mf">4.0</span><span class="p">)</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10"></a>
+<a id="__codelineno-16-11" name="__codelineno-16-11"></a><span class="n">st_pm</span> <span class="o">=</span> <span class="n">robust_zscore</span><span class="p">(</span><span class="n">cfs</span><span class="p">[</span><span class="s2">&quot;power_mod&quot;</span><span class="p">],</span> <span class="n">norm</span><span class="o">=</span><span class="s2">&quot;tail&quot;</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="mf">0.99</span><span class="p">)</span>    <span class="c1"># sigma units</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12"></a><span class="n">st_ku</span> <span class="o">=</span> <span class="n">robust_zscore</span><span class="p">(</span><span class="n">cfs</span><span class="p">[</span><span class="s2">&quot;kurtosis&quot;</span><span class="p">],</span> <span class="n">norm</span><span class="o">=</span><span class="s2">&quot;tail&quot;</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="mf">0.99</span><span class="p">)</span>
+<a id="__codelineno-16-13" name="__codelineno-16-13"></a><span class="n">st_cf</span> <span class="o">=</span> <span class="n">combine_cf_streams</span><span class="p">(</span><span class="n">cfs</span><span class="p">[</span><span class="s2">&quot;power_mod&quot;</span><span class="p">],</span> <span class="n">cfs</span><span class="p">[</span><span class="s2">&quot;kurtosis&quot;</span><span class="p">],</span> <span class="n">method</span><span class="o">=</span><span class="s2">&quot;stouffer&quot;</span><span class="p">,</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14"></a>                           <span class="n">norm</span><span class="o">=</span><span class="s2">&quot;tail&quot;</span><span class="p">,</span> <span class="n">q</span><span class="o">=</span><span class="mf">0.99</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">final_norm</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p><code>cwt_cf_stream</code> returns a dictionary with one Stream per CF type. The CF traces keep the ids of the input traces and are aligned with them in time.</p>
+<hr />
+<h2 id="step-10-the-bash-script">Step 10: The bash script</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="ch">#!/bin/bash</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="c1"># Activate your conda environment</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">&quot;</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>conda<span class="w"> </span>activate<span class="w"> </span>surfquake<span class="w">  </span><span class="c1"># Replace with the name of your environment</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="nv">BASE</span><span class="o">=</span>./tutorial5
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BASE</span>/coincidence/combined
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="c1"># Look at the characteristic functions (interactive)</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>surfquake<span class="w"> </span>processing<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BASE</span>/project/granada<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/cf_combined.yaml<span class="w"> </span>-ch<span class="w"> </span><span class="s2">&quot;?HZ&quot;</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="c1"># Coincidence trigger and splitting of the picks of Tutorial 5</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a>surfquake<span class="w"> </span>trigg<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BASE</span>/project/granada<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/coin_config.ini<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/coincidence/combined<span class="w"> </span>-ch<span class="w"> </span><span class="s2">&quot;?HZ&quot;</span><span class="w"> </span>--picking_file<span class="w"> </span><span class="nv">$BASE</span>/picks/nll_picks_polarities.txt<span class="w"> </span>--plot
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="c1"># Location (PATH_TO_PICKS in nll_config.ini -&gt; coincidence_pick.txt)</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>surfquake<span class="w"> </span>locate<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/ES_network.xml<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/nll_config.ini<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/location/coincidence<span class="w"> </span>-g
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>chmod<span class="w"> </span>u+x<span class="w"> </span>run_coincidence.sh
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>./run_coincidence.sh
+</code></pre></div>
+<hr />
+<h2 id="discussion">Discussion</h2>
+<ul>
+<li>A <strong>characteristic function</strong> transforms each trace into a curve that grows when a phase arrives. The CWT computes many frequency bands at once and several CFs from the same scalogram.</li>
+<li><strong>power_mod</strong> compares the energy after and before each moment, weighted by the energy: few and clean detections of strong arrivals. A previous event inside the background window (the foreshock of 21:54) lowers its contrast.</li>
+<li><strong>kurtosis</strong> reacts to impulsive onsets: it sees small aftershocks, but also glitches and the start of the data, and it can join close events into one long trigger.</li>
+<li>With <code>norm = tail</code>, all the CFs are in <strong>sigma units</strong>, so the same threshold works for every station and every CF.</li>
+<li><strong>Combining</strong> both with <code>stouffer</code> keeps the detections where they agree: here the three big earthquakes and two aftershocks, with no false detections.</li>
+<li>The <strong>coincidence trigger</strong> declares an event when at least <code>coincidence</code> stations are ON at the same time. Look at the CFs with <code>processing</code> before choosing the thresholds.</li>
+<li>With <code>--picking_file</code>, <code>trigg</code> splits the picks into events and keeps the polarities. The split is only by time (±<code>centroid_radio</code>/2), so it can include noise picks and lose late phases. REAL checks the picks against the travel times.</li>
+<li>Use the coincidence trigger to <strong>detect</strong> and the associator to <strong>group the picks</strong> for the location.</li>
+</ul>
+<hr />
+<h2 id="references">References</h2>
+<p>Baillard, Christian, et al. "An automatic kurtosis-based P- and S-phase picker designed for local seismic networks." Bulletin of the Seismological Society of America 104.1 (2014): 394-409.</p>
+<p>Cabieces, Roberto, et al. "Slowness vector estimation over large-aperture sparse arrays with the Continuous Wavelet Transform (CWT): application to Ocean Bottom Seismometers." Geophysical Journal International 223.3 (2020): 1919-1934.</p>
+<p>Gibbons, Steven J., Frode Ringdal, and Tormod Kværna. "Detection and characterization of seismic phases using continuous spectral estimation on incoherent and partially coherent arrays." Geophysical Journal International 172.1 (2008): 405-421.</p>
+<p>Withers, Mitchell, et al. "A comparison of select trigger algorithms for automated global seismic phase and event detection." Bulletin of the Seismological Society of America 88.1 (1998): 95-106.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 <a href="https://robertocabieces.com"  target="_blank" rel="noopener">Roberto Cabieces</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/rcabdia/SurfQuake" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/ProgramSeismic" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
