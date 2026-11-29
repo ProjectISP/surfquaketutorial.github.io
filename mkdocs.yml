@@ -16,6 +16,7 @@ nav:
       - Beamfoming: tutorials/beamforming_tutorial.md
       - CrossCorrelation: tutorials/xcorr_tutorial.md
       - Picking & First Polarity: tutorials/picking_tutorial.md
+      - Coincidence Trigger: tutorials/coincidence_tutorial.md
       - Assoc & Locate: tutorials/location_tutorial.md
   - Signal Processing:
       - Overview: processing_overview.md
