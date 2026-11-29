@@ -24,7 +24,7 @@ Analysis:
 **A typical workflow** follows this order:
 
 1. **Prepare** the data: `fill_gaps`, `cut`, `rmean`, `taper`.
-2. **Physical units**: `remove_response`, `differentiate` / `integrate`.
+2. **Physical units**: `remove_response`, `differentiate` / `integrate`, `rq`.
 3. **Frequency content**: `filter`, `resample`.
 4. **Clean**: `remove_spikes`, `wavelet_denoise`, `wiener_smoothing`, `wiener_filter`, `smoothing`.
 5. **Normalise**: `normalize`, `time_normalization`, `whitening`.
@@ -221,6 +221,62 @@ Analysis:
 
 !!! tip
     Detrend and high-pass filter before integrating, otherwise the result drifts.
+
+---
+
+### Remove Q (SAC RQ)
+
+The equivalent of the SAC `RQ` command: it **removes the anelastic attenuation** (the seismic quality factor $Q$) that a wave suffers along its path. The Earth is not perfectly elastic: in every cycle a wave loses a fraction $2\pi/Q$ of its energy. After a travel time $t = R/C$, the amplitude of the frequency $f$ is reduced by
+
+$$A(f) = A_0(f)\, e^{-\pi f t / Q} = A_0(f)\, e^{-\pi f R / (Q C)}$$
+
+High frequencies go through more cycles on the same path, so they are attenuated more: distant records look low-pass filtered. `rq` undoes this by multiplying the amplitude spectrum by the inverse factor:
+
+$$A_{corr}(f) = A(f)\, e^{\pi f R / (Q(f)\, C)}, \qquad Q(f) = Q\,(f/f_{ref})^{\eta}$$
+
+where $R$ is the distance (km), $C$ the group velocity (km/s) and $Q$ the nondimensional quality factor. The trace is tapered, zero-padded and transformed with an FFT; only the amplitude is corrected and the **phase is kept**, so the correction is zero-phase (arrivals do not move) and the 0 Hz component is unchanged. With $\eta = 0$ (default) $Q$ is constant, exactly as in SAC.
+
+| Parameter | Description |
+|-----------|-------------|
+| `q` | (optional, default `1.0`) quality factor $Q$ (> 0). |
+| `r` | (optional, default `0.0`) source–station distance in km, or `'header'` to read it for each trace from the event geodetic header (`tr.stats.geodetic`, or `sac.dist` for SAC files). With `0` nothing is corrected. |
+| `c` | (optional, default `1.0`) group velocity in km/s (> 0). |
+| `eta` | (optional, default `0.0`) frequency exponent of $Q$, $0 \le \eta < 1$. Not in SAC. |
+| `fref` | (optional, default `1.0`) reference frequency of $Q$ in Hz, used when `eta` ≠ 0. |
+| `fmax` | (optional, default none) above `fmax` (Hz) the gain is held constant instead of growing. Recommended. |
+| `max_gain` | (optional, default none) upper limit of the linear gain (e.g. `100`), like a water level. |
+
+The defaults (`q: 1`, `r: 0`, `c: 1`) are those of SAC and leave the trace unchanged.
+
+```yaml
+Analysis:
+  process_1:
+    name: 'rmean'
+    method: 'linear'
+  process_2:
+    name: 'taper'
+    method: 'cosine'
+    max_percentage: 0.05
+  process_3:
+    name: 'remove_response'
+    water_level: 90
+    units: 'VEL'
+    pre_filt: [0.005, 0.008, 45, 48]
+  process_4:
+    name: 'rq'
+    q: 200.0
+    r: 'header'
+    c: 3.5
+    fmax: 15.0
+```
+
+!!! warning
+    The gain grows **exponentially** with frequency. Where the signal has already been attenuated below the noise, `rq` mostly amplifies noise: with $Q = 200$, $R = 50$ km and $C = 3.5$ km/s the gain is about 9 at 10 Hz but about 75 000 at 50 Hz. Always limit it with `fmax` (around the upper end of your signal band) or `max_gain`, or band-pass filter the result.
+
+!!! tip
+    - `rq` corrects only the anelastic attenuation, not the geometrical spreading ($1/R$).
+    - As in SAC, the correction is zero-phase: the velocity dispersion that a causal $Q$ also produces is not corrected.
+    - `r: 'header'` requires the traces to be associated with an event (the distance must be in the header), see [Trace Header](https://projectisp.github.io/surfquaketutorial.github.io/trace_header_documentation/){: target="_blank" rel="noopener noreferrer" }.
 
 ---
 
