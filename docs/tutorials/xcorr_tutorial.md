@@ -263,14 +263,14 @@ Open the prompt with `v`, and cut the traces to the window:
 ![Cross-correlations](img/cut_xcorr.png)
 
 
-Then cross-correlate all the traces with the first one:
+Then cross-correlate all the traces with the reference station IL02:
 
 ```
 >> help xcorr
->> xcorr --ref 0 --mode full --normalize full --trim False
+>> xcorr --ref IM.IL02..SHZ --mode full --normalize full --trim False
 ```
 
-- `--ref 0`: the reference is the first trace, IM.IL02..SHZ.
+- `--ref IM.IL02..SHZ`: the reference (master) trace, given by its id. You can also give its position in the list of loaded traces: here IL02 is the first one, so `--ref 0` gives the same result.
 - `--mode full`: all the possible lags are computed, from −20 to +20 s.
 - `--normalize full`: the correlation coefficient of the equation above, between −1 and 1.
 
@@ -278,8 +278,8 @@ The traces are replaced by 18 correlations, named after the two stations: `IM.IL
 
 ![Cross-correlations](img/TX_xcorr.png)
 
-!!! warning
-    `--ref` is the position of the trace in the list of loaded traces. Check the name of the correlations: the station before the underscore is the reference.
+!!! tip
+    `--ref` accepts the trace id or the position of the trace in the list of loaded traces. The id is safer: the position depends on the order in which the files were read. In both cases, check the name of the correlations: the station before the underscore is the reference.
 
 !!! note
     The horizontal axis of a correlation is a **lag**, not a date: surfquake draws the correlations starting at 1970-01-01 00:00:00, which is the default start time of a new trace. In Step 2 we will plot them against the lag time.
@@ -406,7 +406,7 @@ Look at the phase panel of IL09. Between 0.8 and 2.2 Hz, where the coherence is 
 To save the coherences and transfer functions to disk:
 
 ```
->> save_tf coh all --ref 0 --win 4 --folder_path ./tutorial3/coh
+>> save_tf coh all --ref IM.IL02..SHZ --win 4 --folder_path ./tutorial3/coh
 ```
 
 ---
@@ -441,18 +441,19 @@ Analysis:
     method: 'welch'
     win: 4.0
     overlap_percent: 50.0
-    reference_idx: 0
+    reference_idx: 'IM.IL02..SHZ'
     output_path: './tutorial3/coh'
   process_6:
     name: 'cross_correlate'
     mode: 'full'
     normalize: 'full'
-    reference_idx: 0
+    reference_idx: 'IM.IL02..SHZ'
     trim: True
 ```
 
 - The trace methods (`rmean`, `taper`, `filter`) are applied first to the two hours of data, and then the stream methods, in order. This is important: filtering before cutting avoids the edge effects of filtering a short window.
 - `cut_stream` keeps the 20 s of the P wave at all the stations.
+- `reference_idx: 'IM.IL02..SHZ'` selects the reference by its id, so it does not depend on the order in which the files of `./tutorial3/data/*` are read. An index (`reference_idx: 0`) also works.
 - `cross_spectrum` computes the coherence and the transfer function of every station with respect to the reference, and saves them in `output_path`. It does not change the traces. Since the traces are already filtered, look at the results only between 0.8 and 2.2 Hz.
 - `cross_correlate` replaces the traces by their correlations with the reference. It must be the **last** step, because the following steps would receive correlations instead of waveforms.
 
@@ -484,7 +485,7 @@ surfquake specplot -f "./tutorial3/coh/IM.IL02..SHZ__IM.IL13..SHZ.D.2017.246.coh
 ```
 
 !!! tip
-    `reference_idx` is the position of the trace in the stream. Check the names of the output files and of the correlations to confirm which station is the reference.
+    `reference_idx` accepts the trace id (`'IM.IL02..SHZ'`, between quotes) or the position of the trace in the stream (`0`). The names of the output files and of the correlations confirm which station is the reference: it is the first station in the name.
 
 ---
 

@@ -208,7 +208,23 @@ Analysis:
 
 ## C. Operations against a reference trace
 
-These methods take the trace at position `reference_idx` as a reference and process every trace of the stream against it: **n traces in, n traces out**. The reference trace is processed with itself (autocorrelation, autodeconvolution).
+These methods take one trace of the stream as a reference (the *master* trace) and process every trace of the stream against it: **n traces in, n traces out**. The reference trace is processed with itself (autocorrelation, autodeconvolution).
+
+The reference is set with `reference_idx`, in one of two ways:
+
+- **Index** (int): the position of the trace in the stream, `0` = first trace.
+- **Trace id** (str): `'NET.STA.LOC.CHA'`, between quotes, e.g. `'IM.IL02..SHZ'`.
+
+```yaml
+    reference_idx: 0                # by index: the first trace of the stream
+```
+
+```yaml
+    reference_idx: 'IM.IL02..SHZ'   # by id: this trace, wherever it is in the stream
+```
+
+!!! tip "Prefer the trace id"
+    The order of the traces in the stream depends on the files that are read and on the previous steps, so an index can silently point to a different station. The id always selects the same trace. If the id is not in the stream, the step stops with an error that lists the available ids; if the same id appears more than once (e.g. several segments of one channel), use `concat` first or give an index.
 
 ### Cross Correlation & Convolution
 
@@ -227,7 +243,7 @@ These methods take the trace at position `reference_idx` as a reference and proc
     - `full`: zero-normalised cross-correlation (ZNCC), normalised by the local energy of the signals. The result is a correlation coefficient between −1 and 1, the most statistically meaningful.
     - `naive`: normalised by the global energy of both signals. Faster, but it may be biased if the amplitude changes along the traces.
 
-- **`reference_idx`**: index of the reference trace (int).
+- **`reference_idx`**: the reference trace, as its index (int) or its trace id (str). See above.
 - **`trim`**: if `True`, all traces are first cut to the common time window (latest start, earliest end). Recommended, because then the zero lag means the same time for every pair.
 
 The output traces are named `<ref_station>_<station>` with an `X` in the channel (e.g. `HXZ`).
@@ -238,7 +254,7 @@ Analysis:
     name: 'cross_correlate'
     mode: 'full'
     normalize: 'full'
-    reference_idx: 0
+    reference_idx: 'IM.IL02..SHZ'
     trim: True
 ```
 
@@ -254,7 +270,7 @@ The spectral division is unstable where the reference spectrum is close to zero,
 
 | Parameter | Description |
 |-----------|-------------|
-| `reference_idx` | Index of the reference trace (int). |
+| `reference_idx` | The reference trace, as its index (int) or its trace id (str). |
 | `water_level` | Fraction of the maximum reference power used as floor (float, default 0.001). Typical 0.001–0.1: larger = more stable, but lower resolution. |
 | `normalize` | `True`: scale so that the reference deconvolved by itself peaks at 1. |
 | `trim` | `True`: cut all traces to the common time window first. |
@@ -286,7 +302,7 @@ Compares every trace with the reference trace **in the frequency domain**. *Stre
 | `method` | `welch` (average of overlapping windows) or `multitaper` (several orthogonal tapers, lower variance). |
 | `win` | Window length in seconds (`welch`). |
 | `overlap_percent` | Overlap between windows, in percent. |
-| `reference_idx` | Index of the reference trace (int). |
+| `reference_idx` | The reference trace, as its index (int) or its trace id (str). |
 | `output_path` | Folder for the results. |
 | optional | `nw` (multitaper time-bandwidth, default 4.0), `linf` / `lsup` (band limits in Hz), `trim` (default `True`), `compress` (default `True`). |
 
