@@ -135,7 +135,7 @@ The config file `typical_config.yaml` removes the trend, tapers and filters the 
 
 ![GENF in ZNE](img/TP_genf_zne.png)
 
-The three traces are FR.GENF.00.HHZ, HH1 and HH2. Instead of N and E, GENF has the horizontal components **1** and **2**, a name used when the sensor is not exactly aligned with the north. The metadata says that HH1 points to 7° and HH2 to 97°, so they are close to N and E: surfquake reads 1 as N and 2 as E, and the error of 7° is small for this tutorial.
+The three traces are FR.GENF.00.HHZ, HH1 and HH2. Instead of N and E, GENF has the horizontal components **1** and **2**, a name used when the sensor is not exactly aligned with the north. The metadata says that HH1 points to 7° and HH2 to 97°, so they are close to N and E. Because the metadata is loaded, `rotate` uses these azimuths to correct the orientation before rotating (see the note at the end of Step 4).
 
 Look at the arrivals:
 
@@ -175,6 +175,9 @@ Compare the maximum amplitudes (in counts) before and after the rotation:
 - The **S wave** is largest on **T**: at GENF this earthquake radiates mostly **SH** energy. The ratio between SH and SV depends on the focal mechanism and on the direction to the station, so at other stations the S wave can be larger on R.
 
 The interactive rotation is also possible with a fixed angle, for example `rotate NE->RT 194.2`.
+
+!!! note "Orientation from the metadata"
+    When the metadata is loaded (`-i`), `rotate` first turns each sensor to the true Z, North and East with the azimuth and dip of its channels, and then rotates to R and T. This matters for components 1/2 that are not aligned with the north, and for ocean-bottom seismometers. Stations missing in the metadata are only renamed (1 → N, 2 → E). Use `rotate NE->RT --no_inventory` to skip the correction, or `rotate ->ZNE` to only orient the sensors. See [Rotate Seismograms](https://projectisp.github.io/surfquaketutorial.github.io/processing_stream_config/){: target="_blank" rel="noopener noreferrer" }.
 
 ---
 
@@ -284,7 +287,7 @@ Analysis:
 - `type: 'NE->RT'`: the rotation. The others are `RT->NE`, `ZNE->LQT` and `LQT->ZNE`.
 - `method: 'GAC'` (Great Arc Circle): the back-azimuth (and the incidence, for LQT) of each station is read from its header. With `method: 'FREE'`, the same `angle` (and `inclination`) is used for all the stations.
 
-`rotate` is a stream method: by default it runs after the trace methods, on the stream of each event. The components of each station are renamed to Z/N/E if needed (1 → N, 2 → E) and cut to a common time window before rotating.
+`rotate` is a stream method: by default it runs after the trace methods, on the stream of each event. The components of each station are oriented to the true Z/N/E with the metadata (only renamed 1 → N, 2 → E if the station is not in the metadata, or with `use_inventory: False`) and cut to a common time window before rotating.
 
 ```bash
 surfquake processing -p ./tutorial1/project/andorra -i ./tutorial1/metadata/inv_all.xml -e ./tutorial1/events/event_ml35.txt -c ./tutorial1/configs/rotate_config.yaml --phases p,s,P,S -cs 5 -ce 20 --plot_config ./tutorial1/configs/plotting_config.yaml
@@ -342,10 +345,7 @@ for net in inv:
             print(net.code, sta.code, cha.code, cha.azimuth, cha.dip)
 ```
 
-surfquake reads 1 as N and 2 as E, so for ARBS the "north" component is really pointing to 241°. This means that:
-
-- The **rotation** of ARBS to R and T uses the wrong axes: its R and T components are **not** the real radial and transverse.
-- The **azimuth** measured with `pm` at ARBS is relative to the axes of the sensor, not to the north.
+Without the metadata (or with `--no_inventory`), surfquake reads 1 as N and 2 as E, so for ARBS the "north" component would really point to 241°, and its R and T components would **not** be the real radial and transverse. With the metadata loaded, `rotate` corrects this automatically, as in Step 7. The command `pm`, however, works on the axes of the sensor: the azimuth measured at ARBS in the table is relative to the sensor, not to the north. Run `rotate ->ZNE` before `pm` to measure it from the north.
 
 Before rotating or measuring polarizations, always check the orientation of the horizontal components in the metadata, especially for components named 1 and 2 (or X and Y in ocean-bottom seismometers). With many earthquakes, the polarization of the P waves is also the standard method to **measure** the orientation of a sensor when it is unknown: the average difference between the measured azimuth and the back-azimuth is the misorientation.
 
@@ -384,7 +384,7 @@ chmod u+x run_rotation.sh
 - The **polarization** of the P wave measures the direction of the earthquake from a single station, with an ambiguity of 180°. Trust it only when the **rectilinearity** is high.
 - The measured incidence is an **apparent** incidence: it is smaller than the theoretical one because of the slow near-surface rocks and the free surface. Use it for the **LQT** rotation, which then concentrates the P wave on L.
 - Use `method: 'GAC'` in a config file to rotate all the stations of an event automatically.
-- Always check the **orientation of the sensors** in the metadata. Components named 1/2 are read as N/E, so a misoriented sensor such as ARBS gives wrong R/T components and azimuths.
+- Always check the **orientation of the sensors** in the metadata. With it, `rotate` corrects components named 1/2 with their real azimuth; without it they are only read as N/E, and a misoriented sensor such as ARBS gives wrong R/T components and azimuths.
 
 ---
 
