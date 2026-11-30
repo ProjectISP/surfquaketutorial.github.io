@@ -18,6 +18,7 @@ nav:
       - Picking & First Polarity: tutorials/picking_tutorial.md
       - Coincidence Trigger: tutorials/coincidence_tutorial.md
       - Assoc & Locate: tutorials/location_tutorial.md
+      - Focal Mechanism (FP): tutorials/focmec_tutorial.md
   - Signal Processing:
       - Overview: processing_overview.md
       - Trace Header: trace_header_documentation.md
