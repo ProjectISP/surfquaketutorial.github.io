@@ -2859,7 +2859,10 @@ E0802  ?    HHE  ? P      ? 20210126 2136 49.4200 GAU 1.50e-01 -1.00e+00 4.98e+0
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><code>pick_output_file</code> is also the file where surfquake <strong>saves</strong> your manual picks: every time you add or delete a pick, the file is rewritten with the picks of the traces that are open. If you open only some stations, the picks of the other stations would be lost from that file. Use <code>auto_load_pick_file</code> with a copy of the pick file, or load the picks with <code>load_picks</code> and keep <code>pick_output_file</code> pointing to another file.</p>
+<p><code>pick_output_file</code> is also the file where surfquake <strong>saves</strong> your manual picks: every time you add or delete a pick, the file is rewritten with the picks of the traces that are open. Loading a file with <code>load_picks</code> makes that file the save target too (the terminal prints <code>[INFO] Output target set → NLLOC_OBS: ...</code>). If you open only some stations and edit a pick, the picks of the other stations are lost from that file. Before editing picks, <strong>load a copy</strong> of the pick file, for example:</p>
+<div class="highlight"><pre><span></span><code>cp ./tutorial5/picks/nll_picks.txt ./tutorial5/picks/nll_picks_edit.txt
+</code></pre></div>
+<p>and load <code>nll_picks_edit.txt</code> instead. Just looking at the picks, without editing them, does not change the file.</p>
 </div>
 <p>surfquake draws every pick on the trace of the same station and channel, and stores it in the <a href="https://projectisp.github.io/surfquaketutorial.github.io/trace_header_documentation/" rel="noopener noreferrer" target="_blank">trace header</a> (<code>picks</code>). The picks of the whole 1.5 hours are read, but only those inside the window are visible.</p>
 <p><img alt="PhaseNet picks of the first earthquake at EQTA" src="../img/T5_picks.png" /></p>
