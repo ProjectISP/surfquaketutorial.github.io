@@ -249,7 +249,11 @@ Two different ways:
 ```
 
 !!! warning
-    `pick_output_file` is also the file where surfquake **saves** your manual picks: every time you add or delete a pick, the file is rewritten with the picks of the traces that are open. If you open only some stations, the picks of the other stations would be lost from that file. Use `auto_load_pick_file` with a copy of the pick file, or load the picks with `load_picks` and keep `pick_output_file` pointing to another file.
+    `pick_output_file` is also the file where surfquake **saves** your manual picks: every time you add or delete a pick, the file is rewritten with the picks of the traces that are open. Loading a file with `load_picks` makes that file the save target too (the terminal prints `[INFO] Output target set → NLLOC_OBS: ...`). If you open only some stations and edit a pick, the picks of the other stations are lost from that file. Before editing picks, **load a copy** of the pick file, for example:
+
+        cp ./tutorial5/picks/nll_picks.txt ./tutorial5/picks/nll_picks_edit.txt
+
+    and load `nll_picks_edit.txt` instead. Just looking at the picks, without editing them, does not change the file.
 
 surfquake draws every pick on the trace of the same station and channel, and stores it in the [trace header](https://projectisp.github.io/surfquaketutorial.github.io/trace_header_documentation/){: target="_blank" rel="noopener noreferrer" } (`picks`). The picks of the whole 1.5 hours are read, but only those inside the window are visible.
 
