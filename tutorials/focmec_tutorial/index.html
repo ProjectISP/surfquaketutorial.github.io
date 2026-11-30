@@ -2483,7 +2483,7 @@
 </div>
 <hr />
 <h2 id="step-3-first-run-no-polarity-errors">Step 3: First run, no polarity errors</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>surfquake<span class="w"> </span>focmec<span class="w"> </span>-d<span class="w"> </span>./tutorial5/location/local_corr/loc<span class="w"> </span>-a<span class="w"> </span><span class="m">0</span><span class="w"> </span>-s<span class="w"> </span><span class="m">20000</span><span class="w"> </span>-o<span class="w"> </span>./tutorial5/focmec
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>surfquake<span class="w"> </span>focmec<span class="w"> </span>-d<span class="w"> </span>./tutorial5/location/local_corr/loc<span class="w"> </span>-a<span class="w"> </span><span class="m">0</span><span class="w"> </span>-m<span class="w"> </span><span class="m">20000</span><span class="w"> </span>-o<span class="w"> </span>./tutorial5/focmec
 </code></pre></div>
 <ul>
 <li><code>-d</code> the folder with the <code>.hyp</code> files of Tutorial 6.</li>
@@ -2531,7 +2531,7 @@
 <hr />
 <h2 id="step-4-allowing-polarity-errors">Step 4: Allowing polarity errors</h2>
 <p>Some polarities are always wrong: a noisy onset, an emergent arrival, a station very close to a nodal plane where the P wave is tiny. Run again allowing one error:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>surfquake<span class="w"> </span>focmec<span class="w"> </span>-d<span class="w"> </span>./tutorial5/location/local_corr/loc<span class="w"> </span>-a<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">20000</span><span class="w"> </span>-o<span class="w"> </span>./tutorial5/focmec
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>surfquake<span class="w"> </span>focmec<span class="w"> </span>-d<span class="w"> </span>./tutorial5/location/local_corr/loc<span class="w"> </span>-a<span class="w"> </span><span class="m">1</span><span class="w"> </span>-m<span class="w"> </span><span class="m">20000</span><span class="w"> </span>-o<span class="w"> </span>./tutorial5/focmec
 </code></pre></div>
 <p>surfquake runs FOCMEC with <strong>relative weighting</strong>: an error at a station close to a nodal plane (where the amplitude of P is small and the polarity is uncertain) counts less than an error at a station in the middle of a quadrant. So <code>-a 1</code> allows a <strong>weighted sum of errors</strong> up to 1.0, which can be one clear error or several errors close to the nodal planes. For example, one of the solutions of the first earthquake has two errors, at UMV15 and EADA, with weights 0.55 and 0.39 (total 0.94).</p>
 <table>
@@ -2562,10 +2562,10 @@
 </table>
 <p>Now the earthquake of 21:54 has solutions, and the number of solutions grows a lot for all the events.</p>
 <h3 id="the-maximum-number-of-solutions">The maximum number of solutions</h3>
-<p>FOCMEC stops searching when it reaches <code>-s</code> acceptable solutions (default 5000). Because it searches in order of the B axis trend (0°, 5°, 10°...), stopping early means that part of the possible mechanisms is <strong>never tested</strong>. surfquake tells you when that happens:</p>
+<p>FOCMEC stops searching when it reaches <code>-m</code> acceptable solutions (default 5000). Because it searches in order of the B axis trend (0°, 5°, 10°...), stopping early means that part of the possible mechanisms is <strong>never tested</strong>. surfquake tells you when that happens:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>[WARNING] FOCMEC reached the maximum of 5000 solutions: the search is not complete. Increase the maximum number of solutions (-s) or reduce the allowed errors (-a).
 </code></pre></div>
-<p>With the default 5000 and <code>-a 1</code>, the four events print this warning. With <code>-s 20000</code> the search is complete for all of them (the event of 22:03 is just below, 19926). Larger values give larger output files (the <code>.lst</code> of 22:03 is about 10 MB), but the search time is still a few seconds.</p>
+<p>With the default 5000 and <code>-a 1</code>, the four events print this warning. With <code>-m 20000</code> the search is complete for all of them (the event of 22:03 is just below, 19926). Larger values give larger output files (the <code>.lst</code> of 22:03 is about 10 MB), but the search time is still a few seconds.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Never ignore this warning. A preferred solution computed from an incomplete search can be completely different from the real best one.</p>
@@ -2778,7 +2778,7 @@
 <a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>surfquake<span class="w"> </span>locate<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/ES_network.xml<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/nll_config.ini<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/location/local_corr<span class="w"> </span>-g<span class="w"> </span>-s<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span>
 <a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>
 <a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="c1"># Tutorial 8: focal mechanisms</span>
-<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>surfquake<span class="w"> </span>focmec<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/location/local_corr/loc<span class="w"> </span>-a<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">20000</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/focmec
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>surfquake<span class="w"> </span>focmec<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/location/local_corr/loc<span class="w"> </span>-a<span class="w"> </span><span class="m">1</span><span class="w"> </span>-m<span class="w"> </span><span class="m">20000</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/focmec
 <a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>surfquake<span class="w"> </span>plotmec<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/focmec<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/focmec_plots<span class="w"> </span>-p<span class="w"> </span>-m<span class="w"> </span>png
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>chmod<span class="w"> </span>u+x<span class="w"> </span>run_focmec.sh
