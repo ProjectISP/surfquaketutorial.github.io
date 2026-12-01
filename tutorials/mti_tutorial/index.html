@@ -2913,7 +2913,7 @@ M_w = \frac{2}{3}\left(\log_{10} M_0 - 9.1\right)
 </code></pre></div>
 <p>Rename the file to <code>mti_template.ini</code> and edit it:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[ORIGIN]
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ORIGIN_DATE = 01/26/2021 21:36:32.929264
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>ORIGIN_DATE = 26/01/2021 21:36:32.929264
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>LATITUDE = 37.180219
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>LONGITUDE = -3.701078
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>DEPTH_KM = 4.06
@@ -2952,7 +2952,7 @@ M_w = \frac{2}{3}\left(\log_{10} M_0 - 9.1\right)
 <a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a>RMS_THRESH = 5.0
 </code></pre></div>
 <ul>
-<li><strong>[ORIGIN]</strong>: the section of the template is not used, because every event will get its own. It must still be valid.</li>
+<li><strong>[ORIGIN]</strong>: the section of the template is not used, because every event will get its own. It must still be valid. <code>ORIGIN_DATE</code> is always <strong>day/month/year</strong> (<code>26/01/2021 21:36:32.93</code>); the ISO format (<code>2021-01-26 21:36:32.93</code>) is also accepted.</li>
 <li><strong>[STATIONS_AND_CHANNELS]</strong>: one line per station, with its channels separated by commas or a regular expression. <code>.+</code> takes all the channels of the station in the project. For a station with more than one instrument, write the channels explicitly (Step 9).</li>
 <li><strong>EARTH_MODEL_FILE</strong>: the model of Step 3. Write the <strong>full path</strong>: the file is read from wherever you run the command.</li>
 <li><strong>LOCATION_UNC</strong> and <strong>DEPTH_UNC</strong> (m): the size of the grid of trial centroids around the hypocentre. surfquake adds the estimated rupture length to them, so with 3000 m the grid has a radius of about 4–5 km. The number of grid points is limited (a few hundred), so a larger grid has a coarser step.</li>
@@ -2989,16 +2989,16 @@ M_w = \frac{2}{3}\left(\log_{10} M_0 - 9.1\right)
 <li><code>-s</code>, <code>-e</code> the time window (day/month/year).</li>
 <li><code>-l</code>, <code>-a</code>, <code>-d</code>, <code>-k</code> the minimum and maximum latitude and longitude; <code>-w</code>, <code>-f</code> the minimum and maximum depth (km); <code>-g</code>, <code>-p</code> the minimum and maximum magnitude. Give all of them.</li>
 </ul>
-<p>The magnitude filter uses the <strong>ML</strong> of each event: with <code>-g 3.0</code> we keep the three big earthquakes (ML 4.0–4.2, Tutorial 9) and drop the weak events of 22:03 and 22:29. The folder <code>tutorial5/configs/mti</code> now contains one file per event, named after the origin time (month_day_year_hhmmss):</p>
+<p>The magnitude filter uses the <strong>ML</strong> of each event: with <code>-g 3.0</code> we keep the three big earthquakes (ML 4.0–4.2, Tutorial 9) and drop the weak events of 22:03 and 22:29. The folder <code>tutorial5/configs/mti</code> now contains one file per event, named after the origin time (day_month_year_hhmmss, the same name as its output folder in Step 6):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>--configs
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    --mti
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        --01_26_2021_213632.ini
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        --01_26_2021_214418.ini
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        --01_26_2021_215455.ini
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        --26_01_2021_213632.ini
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        --26_01_2021_214418.ini
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        --26_01_2021_215455.ini
 </code></pre></div>
 <p>and each one has the origin of Tutorial 6 and the <strong>Mw</strong> of Tutorial 9:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>[ORIGIN]
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>origin_date = 01/26/2021 21:36:32.929264
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>origin_date = 26/01/2021 21:36:32.929264
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>latitude = 37.180219
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>longitude = -3.701078
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>depth_km = 4.058594
@@ -3007,7 +3007,7 @@ M_w = \frac{2}{3}\left(\log_{10} M_0 - 9.1\right)
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The dates of the config files are written <strong>month/day/year</strong>, while the filters of the command line are <strong>day/month/year</strong>. If you write a config file by hand, use the same month/day/year format, or the ISO format <code>2021-01-26 21:36:32.93</code>, to avoid any confusion between day and month.</p>
+<p>All the dates of <code>mti</code> are <strong>day/month/year</strong>: the filters of the command line (<code>26/01/2021, 21:00:00.0</code>) and the <code>ORIGIN_DATE</code> of the config files (<code>26/01/2021 21:36:32.93</code>). <code>05/03/2021</code> is always 5 March. If you prefer, write the config dates in ISO format, <code>2021-01-26 21:36:32.93</code>. Old config files written month/day/year (<code>01/26/2021</code>) are still read, with a warning, when the date is impossible as day/month.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
