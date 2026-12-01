@@ -1,0 +1,3016 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.com/rcabdia/SurfQuake/tutorials/source_tutorial/">
+      
+      
+        <link rel="prev" href="../focmec_tutorial/">
+      
+      
+        <link rel="next" href="../../processing_overview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Source Parameters - SurfQuake</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/surfquake_toolboxes.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#event-analysis-source-parameters-tutorial-9" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="SurfQuake" class="md-header__button md-logo" aria-label="SurfQuake" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SurfQuake
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Source Parameters
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Installation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../seismic_data_files/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../overview/" class="md-tabs__link">
+          
+  
+  
+  Tutorial Book
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../processing_overview/" class="md-tabs__link">
+          
+  
+  
+  Signal Processing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../picker/" class="md-tabs__link">
+          
+  
+  
+  Event Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ppsd_DB/" class="md-tabs__link">
+          
+  
+  
+  Noise Processing
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../create_metadata/" class="md-tabs__link">
+          
+  
+  
+  Utilities
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SurfQuake" class="md-nav__button md-logo" aria-label="SurfQuake" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    SurfQuake
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../seismic_data_files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Book
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial Book
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1_part2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1_part3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polarization_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polarization & Rotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-Frequency Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beamforming_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beamfoming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xcorr_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CrossCorrelation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../picking_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Picking & First Polarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coincidence_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coincidence Trigger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../location_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assoc & Locate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../focmec_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism (FP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source Parameters
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-from-spectra-to-source-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: From spectra to source parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-the-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: The inputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 2: The inputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-earth-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Earth model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-the-config-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: The config file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-run-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Run it
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: Run it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-one-event-station-by-station" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: One event, station by station
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-adding-the-focal-mechanisms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Adding the focal mechanisms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-how-reliable-are-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: How reliable are the results?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-8-source-parameters-from-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8: Source parameters from Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-9-the-bash-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 9: The bash script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discussion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signal Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signal Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trace_header_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trace Header
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explore_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Traces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_stream_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Stream
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../particle_motion_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particle Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spectral_analysis_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-Frequency Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../beamforming_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beamforming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characteristic_functions_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Characteristic Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plotting_interaction_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting Interaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../synthetic_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate Test Signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    My Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bash_script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash Script Interaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase Picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../xcorr_picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Xcorr Picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Associator
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event Associator
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../associate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering Associate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coincidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coincidence Trigger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../locate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Location
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Focal Mechanism
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../focmec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Motion Polarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moment Tensor Inversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Noise Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Noise Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PPSD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PPSD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ppsd_DB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DataBase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ppsd_plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting & Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ambient_noise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambient Noise Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dispersion_curves_processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispersion Curves Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../create_metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manage_catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manage Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="event-analysis-source-parameters-tutorial-9"><span style="color:darkcyan;"> <strong>Event Analysis: Source Parameters Tutorial 9</strong> </span></h1>
+<p>At the end of <a href="../focmec_tutorial/">Tutorial 8</a> we had, for the Granada sequence of <strong>26 January 2021</strong>, the hypocentres of five earthquakes (<a href="../location_tutorial/">Tutorial 6</a>) and a catalog of focal mechanisms. We know <strong>where</strong> and <strong>how</strong> the faults slipped. In this tutorial we answer <strong>how big</strong> the earthquakes were and <strong>how</strong> they broke: the seismic moment and the moment magnitude, the size of the rupture, the stress drop, the radiated energy and the attenuation along the paths. We use the command <code>source</code>, which runs <strong>SourceSpec</strong> (<a href="https://doi.org/10.5281/zenodo.3688587" rel="noopener noreferrer" target="_blank">Satriano, 2023</a>) on the waveforms of every located event. We will:</p>
+<ol>
+<li>Understand how the <strong>displacement spectrum</strong> of the S waves gives the source parameters.</li>
+<li>Prepare the <strong>inputs</strong>: the locations, the waveforms, the metadata and an Earth model.</li>
+<li>Prepare the SourceSpec <strong>config file</strong>.</li>
+<li>Run <code>source</code> and read the <strong>summary</strong> of all the events.</li>
+<li>Look at the results of <strong>one event</strong>, station by station.</li>
+<li>Add the <strong>focal mechanisms</strong> of Tutorial 8 to compute the radiation pattern.</li>
+<li>Judge the results: magnitudes, stress drops and weak events.</li>
+<li>Run everything from <strong>Python</strong> and from a <strong>bash script</strong>.</li>
+</ol>
+<p>We keep working in the same folder, <code>tutorial5</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>--tutorial5
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    --data
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    --metadata
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        --ES_network.xml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    --configs
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        --sspec_config.conf         (new)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        --earth_model.txt           (new)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    --project
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        --granada                   (Tutorial 5)
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    --location
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        --local_corr
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>            --loc                   (Tutorial 6: .hyp files)
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    --focmec
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        --focmec_catalog.txt        (Tutorial 8)
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        --focmec_catalog_good.txt   (new: only the trusted mechanisms)
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    --source                        (created by surfquake)
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>With the fast inversion algorithm of this tutorial (<code>TNC</code>), the five events take about 2 minutes, most of it spent making the figures.</p>
+</div>
+<hr />
+<h2 id="step-1-from-spectra-to-source-parameters">Step 1: From spectra to source parameters</h2>
+<p>Far from the source, the <strong>displacement spectrum</strong> of an S wave has a simple shape (the <strong>Brune model</strong>, <a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB075i026p04997" rel="noopener noreferrer" target="_blank">Brune, 1970</a>):</p>
+<div class="arithmatex">\[
+\Omega(f) = \frac{\Omega_0 \, e^{-\pi f t^*}}{1 + (f/f_c)^2}
+\]</div>
+<ul>
+<li>At low frequencies the spectrum is flat, with level <span class="arithmatex">\(\Omega_0\)</span>. This <strong>plateau</strong> is proportional to the <strong>seismic moment</strong> <span class="arithmatex">\(M_0\)</span>, the size of the earthquake.</li>
+<li>Above the <strong>corner frequency</strong> <span class="arithmatex">\(f_c\)</span> the spectrum decays as <span class="arithmatex">\(f^{-2}\)</span>. Small earthquakes have high corner frequencies; large ones have low corner frequencies.</li>
+<li>The term <span class="arithmatex">\(e^{-\pi f t^*}\)</span> is the <strong>attenuation</strong> along the path: <span class="arithmatex">\(t^* = T / Q\)</span>, the travel time divided by the quality factor <span class="arithmatex">\(Q\)</span> of the rocks.</li>
+</ul>
+<p>SourceSpec computes the spectrum of the S wave at every station, removes the instrument response, corrects it for the geometrical spreading, and fits this model to find <span class="arithmatex">\(\Omega_0\)</span>, <span class="arithmatex">\(f_c\)</span> and <span class="arithmatex">\(t^*\)</span>. From them:</p>
+<div class="arithmatex">\[
+M_0 = \frac{4 \pi \rho \beta^3 \, r \, \Omega_0}{F \, R_{\theta\phi}}, \qquad M_w = \frac{2}{3}\left(\log_{10} M_0 - 9.1\right)
+\]</div>
+<p>where <span class="arithmatex">\(\rho\)</span> and <span class="arithmatex">\(\beta\)</span> are the density and the S velocity at the source, <span class="arithmatex">\(r\)</span> the hypocentral distance (for a geometrical spreading <span class="arithmatex">\(1/r\)</span>), <span class="arithmatex">\(F = 2\)</span> the amplification of the free surface and <span class="arithmatex">\(R_{\theta\phi}\)</span> the <strong>radiation pattern</strong>: how much S energy the fault sends towards that station. Without a focal mechanism, SourceSpec uses an average value (0.62 for S waves).</p>
+<p>The corner frequency gives the <strong>radius</strong> of the rupture, <span class="arithmatex">\(a = k \beta / f_c\)</span> (with <span class="arithmatex">\(k = 0.3724\)</span> for S waves, <a href="https://pubs.geoscienceworld.org/ssa/bssa/article/66/3/639/117482" rel="noopener noreferrer" target="_blank">Madariaga, 1976</a>), and the radius and the moment give the <strong>static stress drop</strong>:</p>
+<div class="arithmatex">\[
+\Delta\sigma = \frac{7}{16} \frac{M_0}{a^3}
+\]</div>
+<p>The <strong>radiated energy</strong> <span class="arithmatex">\(E_r\)</span> is computed by integrating the squared velocity spectrum. And, as a bonus, SourceSpec measures the maximum amplitude on simulated Wood-Anderson seismograms and gives the <strong>local magnitude</strong> <span class="arithmatex">\(M_L\)</span>.</p>
+<p>Every station gives one estimate. The values of the event are a (weighted) average of the stations.</p>
+<hr />
+<h2 id="step-2-the-inputs">Step 2: The inputs</h2>
+<p><code>surfquake source</code> needs:</p>
+<ul>
+<li>the <strong>project</strong> (<code>-p</code>), to read the waveforms: <code>tutorial5/project/granada</code>;</li>
+<li>the <strong>metadata</strong> (<code>-i</code>), to remove the instrument response: <code>ES_network.xml</code>;</li>
+<li>the <strong>locations</strong> (<code>-l</code>): the folder with the <code>.hyp</code> files of Tutorial 6. surfquake reads every event, its picks and the take-off angles of the rays. The summary files of NonLinLoc (<code>last.hyp</code>, <code>location.sum.grid0.loc.hyp</code>) are skipped;</li>
+<li>the <strong>config file</strong> of SourceSpec (<code>-c</code>);</li>
+<li>optionally, an <strong>Earth model</strong> (<code>-m</code>) and the <strong>focal mechanisms</strong> (<code>-f</code>).</li>
+</ul>
+<h3 id="the-earth-model">The Earth model</h3>
+<p>SourceSpec needs the velocities and the density <strong>at the source</strong>, because <span class="arithmatex">\(M_0\)</span> depends on <span class="arithmatex">\(\rho \beta^3\)</span>. Instead of a single value in the config file, we give surfquake the same 1D model that we used for the location in Tutorial 6, as a table. Create <code>tutorial5/configs/earth_model.txt</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>top_depth_km;vp;vs;rho
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>0.0;6.1;3.49;2700
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>11.0;6.4;3.66;2700
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>24.0;6.9;3.94;2700
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>31.0;8.0;4.57;3300
+</code></pre></div>
+<p>The columns are the depth of the top of each layer (km), Vp and Vs (km/s) and the density (kg/m³). Every event takes the values of the layer that contains its hypocentre: our earthquakes (1–6 km deep) are in the first layer, with <span class="arithmatex">\(V_s\)</span> = 3.49 km/s and <span class="arithmatex">\(\rho\)</span> = 2700 kg/m³.</p>
+<hr />
+<h2 id="step-3-the-config-file">Step 3: The config file</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>sspec_config<span class="w"> </span>-o<span class="w"> </span>./tutorial5/configs
+</code></pre></div>
+<p>The SourceSpec config file is long, and every parameter is explained in it (<a href="https://sourcespec.readthedocs.io/en/stable/" rel="noopener noreferrer" target="_blank">SourceSpec documentation</a>). We keep the default values except one, and these are the ones that matter most:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a># Waves and windows
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>wave_type = S
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>noise_pre_time = 6.0
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>win_length = 5.0
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a># Geometrical spreading
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>geom_spread_model = r_power_n
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>geom_spread_n_exponent = 1.0
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a># Radiation pattern (used when there is no focal mechanism)
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>rpp = 0.52
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>rps = 0.62
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a># Inversion
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>weighting = noise
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>inv_algorithm = TNC
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>t_star_0 = 0.045
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>t_star_min_max = 0.001, 0.25
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a># Local magnitude
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>compute_local_magnitude = True
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>a = 1.0
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>b = 0.00301
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>c = 3.0
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a># Output
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>plot_save = True
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>plot_save_format = png
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>html_report = True
+</code></pre></div>
+<ul>
+<li><strong>wave_type = S</strong>: the source parameters are estimated from the S waves, which carry most of the energy. The window starts 1 s before the S arrival (<code>signal_pre_time</code>) and is 5 s long; the noise window is taken 6 s before the P arrival, to compute the signal-to-noise ratio.</li>
+<li><strong>geom_spread_model = r_power_n</strong> with <strong>n = 1</strong>: body waves spreading as <span class="arithmatex">\(1/r\)</span>.</li>
+<li><strong>inv_algorithm = TNC</strong>: the truncated Newton algorithm, a local optimisation with bounds. It is <strong>very fast</strong>. The default <code>GS</code> (grid search) and <code>IS</code> (importance sampling) explore the whole parameter space and give better uncertainties, but they are much slower. TNC is a good choice to explore data and to tune the config; for the final results you can switch to <code>GS</code> or <code>IS</code>.</li>
+<li><strong>weighting = noise</strong>: frequencies with a better signal-to-noise ratio have more weight in the fit.</li>
+<li><strong>t_star_0</strong> and <strong>t_star_min_max</strong>: the starting value and the limits of <span class="arithmatex">\(t^*\)</span>.</li>
+<li><strong>a, b, c</strong>: the coefficients of the local magnitude, <span class="arithmatex">\(M_L = \log_{10} A + a \log_{10}(R/100) + b (R - 100) + c\)</span> (the default values of California).</li>
+</ul>
+<p>So the only change is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>inv_algorithm = TNC
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>vp_source</code>, <code>vs_source</code>, <code>rho_source</code> and <code>layer_top_depths</code> are not used: the Earth model of Step 2 replaces them.</p>
+</div>
+<hr />
+<h2 id="step-4-run-it">Step 4: Run it</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>surfquake<span class="w"> </span><span class="nb">source</span><span class="w"> </span>-i<span class="w"> </span>./tutorial5/metadata/ES_network.xml<span class="w"> </span>-p<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/sspec_config.conf<span class="w"> </span>-l<span class="w"> </span>./tutorial5/location/local_corr/loc<span class="w"> </span>-m<span class="w"> </span>./tutorial5/configs/earth_model.txt<span class="w"> </span>-o<span class="w"> </span>./tutorial5/source/no_mechanism
+</code></pre></div>
+<ul>
+<li><code>-i</code> the metadata.</li>
+<li><code>-p</code> the project.</li>
+<li><code>-c</code> the SourceSpec config file.</li>
+<li><code>-l</code> the folder with the <code>.hyp</code> files.</li>
+<li><code>-m</code> the Earth model.</li>
+<li><code>-o</code> the output folder.</li>
+</ul>
+<p>The output folder contains one folder per event and a summary:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>--source/no_mechanism
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    --20210126_213633
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>        --....ssp.out              results of every station
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>        --....ssp.yaml             all the results, machine readable
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>        --....ssp.00.png           spectra and fits
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>        --....traces.00.png        the waveforms and the windows
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        --....boxplot.png          the spread of the station estimates
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        --....stacked_spectra.png  all the spectra together
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        --index.html               HTML report of the event
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        --source_spec.conf         the config used
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    --20210126_214419
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    --......
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>    --source_summary.txt           one line per event
+</code></pre></div>
+<h3 id="the-summary">The summary</h3>
+<p><code>source_summary.txt</code> has one line per event, separated by <code>;</code>. These are the main columns:</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Mw</th>
+<th>ML</th>
+<th><span class="arithmatex">\(M_0\)</span> (N·m)</th>
+<th><span class="arithmatex">\(f_c\)</span> (Hz)</th>
+<th>Radius (m)</th>
+<th><span class="arithmatex">\(\Delta\sigma\)</span> (MPa)</th>
+<th><span class="arithmatex">\(t^*\)</span> (s)</th>
+<th><span class="arithmatex">\(Q_0\)</span></th>
+<th><span class="arithmatex">\(E_r\)</span> (J)</th>
+<th>Stations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21:36:32</td>
+<td>3.59 ± 0.23</td>
+<td>4.04</td>
+<td>3.0e14</td>
+<td>2.17</td>
+<td>443</td>
+<td>1.49</td>
+<td>0.052</td>
+<td>607</td>
+<td>2.3e9</td>
+<td>19</td>
+</tr>
+<tr>
+<td>21:44:18</td>
+<td>3.53 ± 0.24</td>
+<td>4.00</td>
+<td>2.4e14</td>
+<td>2.03</td>
+<td>527</td>
+<td>0.60</td>
+<td>0.052</td>
+<td>588</td>
+<td>1.5e9</td>
+<td>19</td>
+</tr>
+<tr>
+<td>21:54:55</td>
+<td>3.75 ± 0.26</td>
+<td>4.23</td>
+<td>3.1e14</td>
+<td>1.92</td>
+<td>553</td>
+<td>1.40</td>
+<td>0.053</td>
+<td>511</td>
+<td>7.5e9</td>
+<td>19</td>
+</tr>
+<tr>
+<td>22:03:45</td>
+<td>1.68 ± 0.43</td>
+<td>2.16</td>
+<td>4.2e11</td>
+<td>6.64</td>
+<td>199</td>
+<td>0.01</td>
+<td>0.020</td>
+<td>993</td>
+<td>6.0e5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>22:29:33</td>
+<td>1.72</td>
+<td>1.05</td>
+<td>4.8e11</td>
+<td>7.14</td>
+<td>182</td>
+<td>0.03</td>
+<td>0.028</td>
+<td>84</td>
+<td>1.3e5</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>The complete list of columns is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>date_id;lats;longs;depths;Mw;Mw_error;ML;ML_error;Mo;Mo_std;radius;radius_std;Er;Er_std;ssd;ssd_std;fc;fc_std;t_star;t_star_std;Qo;Qo_std;sigma_a;sigma_a_std
+</code></pre></div>
+<p>What do we learn?</p>
+<ul>
+<li>The <strong>local magnitudes</strong> of the three big earthquakes, 4.04, 4.00 and 4.23, are very close to the catalogue values of the sequence (ML 4.1, 4.1 and 4.3, Tutorial 5).</li>
+<li>Their <strong>moment magnitudes</strong> are smaller, 3.5–3.75. For moderate earthquakes it is common that <span class="arithmatex">\(M_w\)</span> and <span class="arithmatex">\(M_L\)</span> differ by a few tenths, because they measure different things: <span class="arithmatex">\(M_L\)</span> is the peak amplitude of a short-period (Wood-Anderson) seismogram, <span class="arithmatex">\(M_w\)</span> the low-frequency plateau of the spectrum.</li>
+<li>The corner frequencies, about 2 Hz, give ruptures of <strong>450–550 m</strong> of radius and stress drops of <strong>0.6–1.5 MPa</strong>, typical values for shallow crustal earthquakes.</li>
+<li>The 21:54 earthquake is the largest of the three, as in the catalogue.</li>
+<li><span class="arithmatex">\(t^* \approx 0.05\)</span> s and <span class="arithmatex">\(Q_0 \approx 500\)</span>–<span class="arithmatex">\(600\)</span> describe the attenuation along the paths.</li>
+</ul>
+<hr />
+<h2 id="step-5-one-event-station-by-station">Step 5: One event, station by station</h2>
+<p>Open <code>tutorial5/source/no_mechanism/20210126_213633/index.html</code> in a browser: it is a report with all the figures of the first earthquake. The file <code>.ssp.out</code> lists the results of every station. These are some of them:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>  ES.E0802..HHH broadb   Mw  3.571   fc  4.115   t_star  0.048   Qo   597.4   Mo 2.861e+14   ssd 3.973e+00   ra  315.807   hyp_dist  98.266   az  16.926   Er 9.189e+09
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  ES.EBER..HHH broadb    Mw  3.548   fc  2.311   t_star  0.072   Qo   325.6   Mo 2.641e+14   ssd 6.496e-01   ra  562.407   hyp_dist  78.909   az 113.215   Er 1.401e+09
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  ES.EGOR..HHH broadb    Mw  3.890   fc  3.502   t_star  0.058   Qo   195.5   Mo 8.602e+14   ssd 7.363e+00   ra  371.125   hyp_dist  37.515   az 258.022  *Er 5.566e+10
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  ES.ELGU..HHH broadb    Mw  3.793   fc  4.357   t_star  0.042   Qo   268.4   Mo 6.156e+14   ssd 1.015e+01   ra  298.273   hyp_dist  35.629   az 169.156   Er 4.742e+10
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>  ES.EMIN..HHH broadb    Mw  3.222   fc  3.048   t_star  0.059   Qo  1211.8   Mo 8.560e+13   ssd 4.831e-01   ra  426.392   hyp_dist 270.814   az 284.829   Er 3.125e+08
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>  ES.ELOR.00.HHH broadb  Mw  3.892   fc  0.836   t_star  0.031  *Qo  1769.4   Mo 8.677e+14   ssd 1.011e-01  *ra 1554.403   hyp_dist 180.536   az  73.016   Er 1.025e+09
+</code></pre></div>
+<ul>
+<li><code>HHH</code> means the two horizontal components combined: the S wave is mostly horizontal.</li>
+<li>The station estimates of <span class="arithmatex">\(M_w\)</span> go from 3.2 to 3.9. This spread is normal: the radiation pattern, the site effects and the paths are different for every station.</li>
+<li>An asterisk (<code>*</code>) marks an <strong>outlier</strong>: a value far from the others, which is not used in the average. ELOR gives a corner frequency of only 0.8 Hz and a radius of 1.5 km; it is rejected.</li>
+<li>The near stations (EGOR, ELGU) give higher corner frequencies than the distant ones (EMIN, ELOR): at large distances the attenuation removes the high frequencies, and a poorly corrected attenuation can be confused with a lower corner frequency. This is the classic trade-off between <span class="arithmatex">\(f_c\)</span> and <span class="arithmatex">\(t^*\)</span>.</li>
+</ul>
+<p><img alt="Screenshot" src="img/T9_spectra.png" /></p>
+<!-- IMAGE PLACEHOLDER: ...ssp.00.png of 20210126_213633: displacement spectra of some stations with the noise spectrum and the Brune fit, showing Omega_0, fc and the f^-2 decay. -->
+
+<p><img alt="Screenshot" src="img/T9_boxplot.png" /></p>
+<!-- IMAGE PLACEHOLDER: ...boxplot.png of 20210126_213633: spread of Mw, fc, t_star, ssd... over the stations, with the outliers. -->
+
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>The summary uses the <strong>weighted mean</strong> of the stations (<code>reference_statistics = weighted_mean</code>), where the stations with smaller uncertainties have more weight. For the 21:36 earthquake, the simple mean of <span class="arithmatex">\(M_w\)</span> is 3.72 and the weighted mean 3.59. Both are stored in the <code>.ssp.yaml</code> file, together with the percentiles.</p>
+</div>
+<hr />
+<h2 id="step-6-adding-the-focal-mechanisms">Step 6: Adding the focal mechanisms</h2>
+<p>With the average radiation pattern (0.62), SourceSpec assumes that every station receives the same fraction of the S energy. With a focal mechanism, it can compute the real radiation pattern for every station, from the strike, dip and rake and the take-off angle of the ray (from the <code>.hyp</code> file).</p>
+<p>In Tutorial 8 we decided that only the mechanisms of 21:36 and 21:44 are reliable. Make a copy of the catalog with only those two lines, <code>tutorial5/focmec/focmec_catalog_good.txt</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>date_id;latitude;longitude;depth_km;plane_1_strike;plane_1_dip;plane_1_slip_rake;...
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>2021-01-26 21:36:32.929264;37.180219;-3.701078;4.058594;318.27;24.81;-51.92;...
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>2021-01-26 21:44:18.350516;37.185721;-3.697399;6.445312;336.31;56.17;-53.0;...
+</code></pre></div>
+<p>and run again with <code>-f</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>surfquake<span class="w"> </span><span class="nb">source</span><span class="w"> </span>-i<span class="w"> </span>./tutorial5/metadata/ES_network.xml<span class="w"> </span>-p<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/sspec_config.conf<span class="w"> </span>-l<span class="w"> </span>./tutorial5/location/local_corr/loc<span class="w"> </span>-m<span class="w"> </span>./tutorial5/configs/earth_model.txt<span class="w"> </span>-f<span class="w"> </span>./tutorial5/focmec/focmec_catalog_good.txt<span class="w"> </span>-o<span class="w"> </span>./tutorial5/source/mechanism
+</code></pre></div>
+<p>Every hypocentre takes the mechanism whose <code>date_id</code> is closest to its origin time, within <code>--mech_tolerance</code> (2 s by default). The other events keep the average radiation pattern. The output starts with:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Focal mechanisms: 2 of 5 events matched (tolerance 2 s)
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>20210126_213633 2021-01-26T21:36:32.929264Z 37.180219 -3.701078 4.058594  mechanism strike/dip/rake 318.3/24.8/-51.9
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  takeoff angles for the radiation pattern: NonLinLoc hyp (RDip, 17 station/phase values)
+</code></pre></div>
+<p>and for every station:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>ES.E0802..HHE: S radiation pattern from focal mechanism: 0.66
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>ES.EADA..HHE: S radiation pattern from focal mechanism: 0.72
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>ES.EALB..HHE: S radiation pattern from focal mechanism: 0.80
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>ES.EBER..HHE: S radiation pattern from focal mechanism: 0.33
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>ES.ECAB..HHE: S radiation pattern from focal mechanism: 0.47
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>ES.EGOR..HHE: S radiation pattern from focal mechanism: 0.39
+</code></pre></div>
+<p>The radiation pattern now goes from 0.33 (EBER, close to a nodal direction of S) to 0.80 (EALB), instead of 0.62 everywhere. A station with a small radiation pattern receives less energy, so its spectrum is corrected upwards, and the other way round.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Mw (no mechanism)</th>
+<th>Mw (mechanism)</th>
+<th><span class="arithmatex">\(f_c\)</span> (Hz)</th>
+<th><span class="arithmatex">\(\Delta\sigma\)</span> (MPa)</th>
+<th><span class="arithmatex">\(E_r\)</span> (J)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21:36:32</td>
+<td>3.59</td>
+<td>3.57</td>
+<td>2.17 → 2.21</td>
+<td>1.49 → 1.43</td>
+<td>2.3e9 → 3.5e9</td>
+</tr>
+<tr>
+<td>21:44:18</td>
+<td>3.53</td>
+<td>3.54</td>
+<td>2.03 → 1.92</td>
+<td>0.60 → 0.58</td>
+<td>1.5e9 → 2.6e9</td>
+</tr>
+</tbody>
+</table>
+<p>The magnitudes change by only 0.01–0.02. With 19 stations well distributed around the source, the radiation patterns above and below 0.62 compensate each other, and the average 0.62 is a good approximation. The radiated energy changes more (up to 70%), because it depends on the high frequencies of each station. The focal mechanism matters more when there are <strong>few stations</strong>, or when they are all on the same side of the source.</p>
+<hr />
+<h2 id="step-7-how-reliable-are-the-results">Step 7: How reliable are the results?</h2>
+<ul>
+<li><strong>The three big earthquakes</strong> (19 stations each) are well determined: the uncertainty of <span class="arithmatex">\(M_w\)</span> is about 0.25, and <span class="arithmatex">\(M_L\)</span> agrees with the catalogue.</li>
+<li><strong>The event of 22:03</strong> was recorded by only 5 stations with enough signal: <span class="arithmatex">\(M_w\)</span> 1.7 ± 0.4. It is a small aftershock, but with so few stations and such a large uncertainty its corner frequency and stress drop (0.01 MPa) are only indicative.</li>
+<li><strong>The event of 22:29</strong> has only <strong>one station</strong> (UMV15): there is no uncertainty, <span class="arithmatex">\(Q_0\)</span> = 84 and <span class="arithmatex">\(M_L\)</span> = 1.05 differs from <span class="arithmatex">\(M_w\)</span> = 1.72. Do not use it.</li>
+</ul>
+<p>Compare also with the <strong>moment tensor inversion</strong> of the same earthquakes (next tutorial), which gives <span class="arithmatex">\(M_w\)</span> 4.0, 3.8 and 4.4. The spectral <span class="arithmatex">\(M_w\)</span> is 0.3–0.6 lower. Both methods are correct within their assumptions, but they use different data (the S spectra of local stations or the long-period waveforms), different models and different frequency bands. The differences tell us how uncertain a magnitude really is.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The results depend on the choices of the config file. For example, with <code>geom_spread_model = boatwright</code> (geometrical spreading <span class="arithmatex">\(1/r\)</span> up to 50 km and <span class="arithmatex">\(1/\sqrt{r}\)</span> beyond, for regional distances where S, Lg and surface waves mix), <span class="arithmatex">\(M_w\)</span> goes down by 0.05–0.08 and the stress drops by about 30%. Change one parameter at a time and compare: with <code>TNC</code> every test takes only two minutes.</p>
+</div>
+<hr />
+<h2 id="step-8-source-parameters-from-python">Step 8: Source parameters from Python</h2>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-13-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-13-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-13-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-13-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-13-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-13-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-13-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-13-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-13-10">10</a></span>
+<span class="normal"><a href="#__codelineno-13-11">11</a></span>
+<span class="normal"><a href="#__codelineno-13-12">12</a></span>
+<span class="normal"><a href="#__codelineno-13-13">13</a></span>
+<span class="normal"><a href="#__codelineno-13-14">14</a></span>
+<span class="normal"><a href="#__codelineno-13-15">15</a></span>
+<span class="normal"><a href="#__codelineno-13-16">16</a></span>
+<span class="normal"><a href="#__codelineno-13-17">17</a></span>
+<span class="normal"><a href="#__codelineno-13-18">18</a></span>
+<span class="normal"><a href="#__codelineno-13-19">19</a></span>
+<span class="normal"><a href="#__codelineno-13-20">20</a></span>
+<span class="normal"><a href="#__codelineno-13-21">21</a></span>
+<span class="normal"><a href="#__codelineno-13-22">22</a></span>
+<span class="normal"><a href="#__codelineno-13-23">23</a></span>
+<span class="normal"><a href="#__codelineno-13-24">24</a></span>
+<span class="normal"><a href="#__codelineno-13-25">25</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.project.surf_project</span><span class="w"> </span><span class="kn">import</span> <span class="n">SurfProject</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.magnitudes.run_magnitudes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Automag</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.magnitudes.source_tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReadSource</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5"></a>
+<a id="__codelineno-13-6" name="__codelineno-13-6"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">&quot;./tutorial5&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8"></a>    <span class="n">output</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;source&quot;</span><span class="p">,</span> <span class="s2">&quot;mechanism&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9"></a>
+<a id="__codelineno-13-10" name="__codelineno-13-10"></a>    <span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;project&quot;</span><span class="p">,</span> <span class="s2">&quot;granada&quot;</span><span class="p">))</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11"></a>
+<a id="__codelineno-13-12" name="__codelineno-13-12"></a>    <span class="n">mg</span> <span class="o">=</span> <span class="n">Automag</span><span class="p">(</span><span class="n">sp</span><span class="p">,</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13"></a>                 <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;location&quot;</span><span class="p">,</span> <span class="s2">&quot;local_corr&quot;</span><span class="p">,</span> <span class="s2">&quot;loc&quot;</span><span class="p">),</span>        <span class="c1"># .hyp files</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14"></a>                 <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;metadata&quot;</span><span class="p">,</span> <span class="s2">&quot;ES_network.xml&quot;</span><span class="p">),</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15"></a>                 <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;configs&quot;</span><span class="p">,</span> <span class="s2">&quot;sspec_config.conf&quot;</span><span class="p">),</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16"></a>                 <span class="n">output</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">&quot;regional&quot;</span><span class="p">,</span>
+<a id="__codelineno-13-17" name="__codelineno-13-17"></a>                 <span class="n">earth_model_file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;configs&quot;</span><span class="p">,</span> <span class="s2">&quot;earth_model.txt&quot;</span><span class="p">),</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18"></a>                 <span class="n">mechanisms_file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;focmec&quot;</span><span class="p">,</span> <span class="s2">&quot;focmec_catalog_good.txt&quot;</span><span class="p">),</span>
+<a id="__codelineno-13-19" name="__codelineno-13-19"></a>                 <span class="n">mechanism_tolerance</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20"></a>    <span class="n">mg</span><span class="o">.</span><span class="n">estimate_source_parameters</span><span class="p">()</span>
+<a id="__codelineno-13-21" name="__codelineno-13-21"></a>
+<a id="__codelineno-13-22" name="__codelineno-13-22"></a>    <span class="c1"># One line per event</span>
+<a id="__codelineno-13-23" name="__codelineno-13-23"></a>    <span class="n">rs</span> <span class="o">=</span> <span class="n">ReadSource</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
+<a id="__codelineno-13-24" name="__codelineno-13-24"></a>    <span class="n">summary</span> <span class="o">=</span> <span class="n">rs</span><span class="o">.</span><span class="n">generate_source_summary</span><span class="p">()</span>
+<a id="__codelineno-13-25" name="__codelineno-13-25"></a>    <span class="n">rs</span><span class="o">.</span><span class="n">write_summary</span><span class="p">(</span><span class="n">summary</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="s2">&quot;source_summary.txt&quot;</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+<p><code>ReadSource(output).read_file(yaml_file)</code> returns the complete results of one event as a Python dictionary, with all the statistics and the values of every station.</p>
+<hr />
+<h2 id="step-9-the-bash-script">Step 9: The bash script</h2>
+<p>The whole event-analysis workflow, from the picks to the source parameters, in one <a href="https://projectisp.github.io/surfquaketutorial.github.io/bash_script/" rel="noopener noreferrer" target="_blank">bash script file</a>. Create <code>run_source.sh</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="ch">#!/bin/bash</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="c1"># Activate your conda environment</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">&quot;</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>conda<span class="w"> </span>activate<span class="w"> </span>surfquake<span class="w">  </span><span class="c1"># Replace with the name of your environment</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="nv">BASE</span><span class="o">=</span>./tutorial5
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="c1"># Tutorial 5: picks and polarities</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>surfquake<span class="w"> </span>project<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/data<span class="w"> </span>-s<span class="w"> </span><span class="nv">$BASE</span>/project<span class="w"> </span>-n<span class="w"> </span>granada
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>surfquake<span class="w"> </span>pick<span class="w"> </span>-f<span class="w"> </span><span class="nv">$BASE</span>/project/granada<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/picks<span class="w"> </span>-pt<span class="w"> </span><span class="m">0</span>.3<span class="w"> </span>-st<span class="w"> </span><span class="m">0</span>.3
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>surfquake<span class="w"> </span>polarity<span class="w"> </span>-f<span class="w"> </span><span class="nv">$BASE</span>/picks/nll_picks.txt<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BASE</span>/project/granada<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/picks/nll_picks_polarities.txt<span class="w"> </span>-t<span class="w"> </span><span class="m">0</span>.9
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="c1"># Tutorial 6: association and location</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>surfquake<span class="w"> </span>associate<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/ES_network.xml<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BASE</span>/picks<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/real_config.ini<span class="w"> </span>-w<span class="w"> </span><span class="nv">$BASE</span>/associate/work<span class="w"> </span>-s<span class="w"> </span><span class="nv">$BASE</span>/associate/output
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>surfquake<span class="w"> </span>locate<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/ES_network.xml<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/nll_config.ini<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/location/local_corr<span class="w"> </span>-g<span class="w"> </span>-s<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="c1"># Tutorial 8: focal mechanisms</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>surfquake<span class="w"> </span>focmec<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/location/local_corr/loc<span class="w"> </span>-a<span class="w"> </span><span class="m">1</span><span class="w"> </span>-m<span class="w"> </span><span class="m">20000</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/focmec
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="c1"># Tutorial 9: source parameters (edit focmec_catalog_good.txt from focmec_catalog.txt first)</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a>surfquake<span class="w"> </span><span class="nb">source</span><span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/ES_network.xml<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BASE</span>/project/granada<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/sspec_config.conf<span class="w"> </span>-l<span class="w"> </span><span class="nv">$BASE</span>/location/local_corr/loc<span class="w"> </span>-m<span class="w"> </span><span class="nv">$BASE</span>/configs/earth_model.txt<span class="w"> </span>-f<span class="w"> </span><span class="nv">$BASE</span>/focmec/focmec_catalog_good.txt<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/source/mechanism
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>chmod<span class="w"> </span>u+x<span class="w"> </span>run_source.sh
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>./run_source.sh
+</code></pre></div>
+<hr />
+<h2 id="discussion">Discussion</h2>
+<ul>
+<li>The <strong>displacement spectrum</strong> of the S waves has a flat plateau (the seismic moment), a <strong>corner frequency</strong> (the size of the rupture) and a decay controlled by the <strong>attenuation</strong> <span class="arithmatex">\(t^*\)</span>. SourceSpec fits the Brune model at every station and averages the results.</li>
+<li><code>surfquake source</code> uses the <code>.hyp</code> files of the location, the project and the metadata. An <strong>Earth model</strong> gives the velocities and the density at the depth of each source, and the <strong>focal mechanism catalog</strong> gives the radiation pattern station by station.</li>
+<li>The <strong>TNC</strong> algorithm is very fast and ideal to explore the data and tune the config. Use a global search (<code>GS</code>, <code>IS</code>) for the final results.</li>
+<li>The three Granada earthquakes have <span class="arithmatex">\(M_L\)</span> 4.0–4.2, in agreement with the catalogue, and <span class="arithmatex">\(M_w\)</span> 3.5–3.75, with ruptures of about 500 m of radius and stress drops of 0.6–1.5 MPa.</li>
+<li>With many well-distributed stations, the focal mechanism barely changes <span class="arithmatex">\(M_w\)</span>; it matters with few stations and for the radiated energy.</li>
+<li>Check the number of stations and the outliers before trusting an event: one or a few stations do not give reliable source parameters.</li>
+<li>Different methods and models give magnitudes that differ by a few tenths. That is the real uncertainty of a magnitude.</li>
+</ul>
+<hr />
+<h2 id="references">References</h2>
+<p>Boatwright, John, Gail L. Choy, and Linda C. Seekins. "Regional estimates of radiated seismic energy." Bulletin of the Seismological Society of America 92.4 (2002): 1241-1255.</p>
+<p>Brune, James N. "Tectonic stress and the spectra of seismic shear waves from earthquakes." Journal of Geophysical Research 75.26 (1970): 4997-5009.</p>
+<p>Madariaga, Raul. "Dynamics of an expanding circular fault." Bulletin of the Seismological Society of America 66.3 (1976): 639-666.</p>
+<p>Satriano, Claudio. "SourceSpec – Earthquake source parameters from P- or S-wave displacement spectra." Zenodo (2023). https://doi.org/10.5281/zenodo.3688587</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 <a href="https://robertocabieces.com"  target="_blank" rel="noopener">Roberto Cabieces</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/rcabdia/SurfQuake" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/ProgramSeismic" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
