@@ -167,7 +167,7 @@ Rename the file to `mti_template.ini` and edit it:
 
 ```
 [ORIGIN]
-ORIGIN_DATE = 01/26/2021 21:36:32.929264
+ORIGIN_DATE = 26/01/2021 21:36:32.929264
 LATITUDE = 37.180219
 LONGITUDE = -3.701078
 DEPTH_KM = 4.06
@@ -206,7 +206,7 @@ MIN_FREQ = 0.04
 RMS_THRESH = 5.0
 ```
 
-- **[ORIGIN]**: the section of the template is not used, because every event will get its own. It must still be valid.
+- **[ORIGIN]**: the section of the template is not used, because every event will get its own. It must still be valid. `ORIGIN_DATE` is always **day/month/year** (`26/01/2021 21:36:32.93`); the ISO format (`2021-01-26 21:36:32.93`) is also accepted.
 - **[STATIONS_AND_CHANNELS]**: one line per station, with its channels separated by commas or a regular expression. `.+` takes all the channels of the station in the project. For a station with more than one instrument, write the channels explicitly (Step 9).
 - **EARTH_MODEL_FILE**: the model of Step 3. Write the **full path**: the file is read from wherever you run the command.
 - **LOCATION_UNC** and **DEPTH_UNC** (m): the size of the grid of trial centroids around the hypocentre. surfquake adds the estimated rupture length to them, so with 3000 m the grid has a radius of about 4–5 km. The number of grid points is limited (a few hundred), so a larger grid has a coarser step.
@@ -251,21 +251,21 @@ surfquake buildmticonfig -c ./tutorial5/catalog/catalog_obj.pkl -t ./tutorial5/c
 - `-s`, `-e` the time window (day/month/year).
 - `-l`, `-a`, `-d`, `-k` the minimum and maximum latitude and longitude; `-w`, `-f` the minimum and maximum depth (km); `-g`, `-p` the minimum and maximum magnitude. Give all of them.
 
-The magnitude filter uses the **ML** of each event: with `-g 3.0` we keep the three big earthquakes (ML 4.0–4.2, Tutorial 9) and drop the weak events of 22:03 and 22:29. The folder `tutorial5/configs/mti` now contains one file per event, named after the origin time (month_day_year_hhmmss):
+The magnitude filter uses the **ML** of each event: with `-g 3.0` we keep the three big earthquakes (ML 4.0–4.2, Tutorial 9) and drop the weak events of 22:03 and 22:29. The folder `tutorial5/configs/mti` now contains one file per event, named after the origin time (day_month_year_hhmmss, the same name as its output folder in Step 6):
 
 ```
 --configs
     --mti
-        --01_26_2021_213632.ini
-        --01_26_2021_214418.ini
-        --01_26_2021_215455.ini
+        --26_01_2021_213632.ini
+        --26_01_2021_214418.ini
+        --26_01_2021_215455.ini
 ```
 
 and each one has the origin of Tutorial 6 and the **Mw** of Tutorial 9:
 
 ```
 [ORIGIN]
-origin_date = 01/26/2021 21:36:32.929264
+origin_date = 26/01/2021 21:36:32.929264
 latitude = 37.180219
 longitude = -3.701078
 depth_km = 4.058594
@@ -274,7 +274,7 @@ magnitude = 3.59
 ```
 
 !!! note
-    The dates of the config files are written **month/day/year**, while the filters of the command line are **day/month/year**. If you write a config file by hand, use the same month/day/year format, or the ISO format `2021-01-26 21:36:32.93`, to avoid any confusion between day and month.
+    All the dates of `mti` are **day/month/year**: the filters of the command line (`26/01/2021, 21:00:00.0`) and the `ORIGIN_DATE` of the config files (`26/01/2021 21:36:32.93`). `05/03/2021` is always 5 March. If you prefer, write the config dates in ISO format, `2021-01-26 21:36:32.93`. Old config files written month/day/year (`01/26/2021`) are still read, with a warning, when the date is impossible as day/month.
 
 !!! info
     The magnitude of the config file is the spectral Mw of Tutorial 9 (3.5–3.75). The reference configuration of the Granada example used the catalogue magnitudes (4.2–4.5): with a smaller magnitude the estimated rupture is shorter, so the grid of trial centroids is a bit smaller (Step 4).
