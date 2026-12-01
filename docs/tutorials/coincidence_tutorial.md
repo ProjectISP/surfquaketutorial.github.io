@@ -133,7 +133,7 @@ surfquake processing -p ./tutorial5/project/granada -c ./tutorial5/configs/cf_po
 
 The filter `-ch "?HZ"` keeps the 18 vertical channels: 17 stations with `HHZ` and UMV15 with `EHZ`. The command opens the interactive plot with one CF per station. To save the CFs instead, add `-o ./tutorial5/coincidence/cf_power_mod -a`.
 
-![Screenshot](img/T7_power_mod.png)
+![Screenshot](img/power_mod.png)
 <!-- IMAGE PLACEHOLDER: CF power_mod of the 18 vertical traces, 21:00-22:30. Ideally a zoom 21:35-21:57 showing the three big earthquakes. -->
 
 The three big earthquakes stand out at every station. This table gives the maximum of the CF (in sigma) in the 90 s after each earthquake, and the maximum in the rest of the 90 minutes, which includes the small aftershocks:
@@ -181,7 +181,7 @@ Copy `cf_power_mod.yaml` to `tutorial5/configs/cf_kurtosis.yaml` and change only
 surfquake processing -p ./tutorial5/project/granada -c ./tutorial5/configs/cf_kurtosis.yaml -ch "?HZ"
 ```
 
-![Screenshot](img/T7_kurtosis.png)
+![Screenshot](img/kurtosis.png)
 <!-- IMAGE PLACEHOLDER: CF kurtosis of the 18 vertical traces, same time window as T7_power_mod.png. -->
 
 | Station | 21:36 | 21:44 | 21:54 | Rest |
@@ -238,7 +238,7 @@ The new parameters:
 surfquake processing -p ./tutorial5/project/granada -c ./tutorial5/configs/cf_combined.yaml -ch "?HZ"
 ```
 
-![Screenshot](img/T7_combined.png)
+![Screenshot](img/combined.png)
 <!-- IMAGE PLACEHOLDER: combined CF (power_mod + kurtosis, stouffer) of the 18 vertical traces, same time window. Optionally, the three CFs of one station (e.g. E0802) one above the other. -->
 
 | Station | 21:36 | 21:44 | 21:54 | Rest |
@@ -348,7 +348,7 @@ One line per event: the time of the first trigger of the event, the number of st
 !!! warning
     `trigg` **appends** to `coincidence_sum.txt` and `coincidence_pick.txt`. If you run it again with the same output folder, delete them first or use a new folder.
 
-![Screenshot](img/T7_coincidence.png)
+![Screenshot](img/coincidence.png)
 <!-- IMAGE PLACEHOLDER: the figure saved by --plot (traces, combined CF and the red dotted lines of the 5 events). -->
 
 To compare the CFs, change `cf_type` in `coin_config.ini` to `power_mod` and then to `kurtosis`, and run `trigg` again with other output folders. These are the three results:

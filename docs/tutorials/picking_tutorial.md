@@ -365,7 +365,7 @@ surfquake quick -w "./tutorial5/data/ES.EQTA*" --plot_config ./tutorial5/configs
 
 Open the raw data, **without** a config file: as explained above, a filter can change the first motion. Zoom on the P onset of the vertical component: the trace moves up, and the pick shows `P, U`.
 
-![PolarCAP polarity at EQTA](img/T5_polarity.png)
+![PolarCAP polarity at EQTA](img/polarities.png)
 
 To correct a polarity, delete the pick with the mouse on it and the key `d`, and pick it again with the quick-pick keys:
 

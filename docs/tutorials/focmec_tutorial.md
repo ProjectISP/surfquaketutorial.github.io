@@ -217,11 +217,8 @@ GAP: 118.300
 Number of polarities: 8
 ```
 
-![Screenshot](img/T8_beachballs.png)
-<!-- IMAGE PLACEHOLDER: the four beachballs of plotmec -p (21:36, 21:44, 21:54, 22:03) side by side, with the polarities. -->
+![Screenshot](img/beachballs.png)
 
-![Screenshot](img/T8_all_solutions.png)
-<!-- IMAGE PLACEHOLDER (optional): plotmec -a -p for the earthquake of 21:36 run with -a 0 (only the 32 solutions without errors), to show the family of acceptable planes. -->
 
 The three earthquakes of magnitude 4 are **normal faults**: the P axis is steep (60–65° of plunge) and the T axis is shallow (0–24° of plunge). The crust is being stretched, in agreement with the extensional faults of the Granada basin.
 
