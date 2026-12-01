@@ -118,8 +118,7 @@ Second: [<span style="color:#5DADE2;">Earth Velocity models examples</span>](htt
   <section class="sq-category sq-category--tutorial" aria-label="Tutorial Book">
     <h3>Tutorial Book</h3>
     <div class="sq-items">
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/tutorials/tutorial1/">Basic Signal Processing</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/tutorials/tutorial2/">Time-Frequency Analysis</a>
+      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/tutorials/overview/">Overview</a>
     </div>
   </section>
   <section class="sq-category sq-category--signal" aria-label="Signal Processing">
