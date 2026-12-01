@@ -1211,6 +1211,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mti_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism (MTI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2562,7 +2590,7 @@ K(t) = \frac{\langle (x - \mu)^4 \rangle}{\sigma^4} - 3
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>surfquake<span class="w"> </span>processing<span class="w"> </span>-p<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/cf_power_mod.yaml<span class="w"> </span>-ch<span class="w"> </span><span class="s2">&quot;?HZ&quot;</span>
 </code></pre></div>
 <p>The filter <code>-ch "?HZ"</code> keeps the 18 vertical channels: 17 stations with <code>HHZ</code> and UMV15 with <code>EHZ</code>. The command opens the interactive plot with one CF per station. To save the CFs instead, add <code>-o ./tutorial5/coincidence/cf_power_mod -a</code>.</p>
-<p><img alt="Screenshot" src="img/T7_power_mod.png" /></p>
+<p><img alt="Screenshot" src="../img/power_mod.png" /></p>
 <!-- IMAGE PLACEHOLDER: CF power_mod of the 18 vertical traces, 21:00-22:30. Ideally a zoom 21:35-21:57 showing the three big earthquakes. -->
 
 <p>The three big earthquakes stand out at every station. This table gives the maximum of the CF (in sigma) in the 90 s after each earthquake, and the maximum in the rest of the 90 minutes, which includes the small aftershocks:</p>
@@ -2655,7 +2683,7 @@ K(t) = \frac{\langle (x - \mu)^4 \rangle}{\sigma^4} - 3
 </ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>surfquake<span class="w"> </span>processing<span class="w"> </span>-p<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/cf_kurtosis.yaml<span class="w"> </span>-ch<span class="w"> </span><span class="s2">&quot;?HZ&quot;</span>
 </code></pre></div>
-<p><img alt="Screenshot" src="img/T7_kurtosis.png" /></p>
+<p><img alt="Screenshot" src="../img/kurtosis.png" /></p>
 <!-- IMAGE PLACEHOLDER: CF kurtosis of the 18 vertical traces, same time window as T7_power_mod.png. -->
 
 <table>
@@ -2756,7 +2784,7 @@ K(t) = \frac{\langle (x - \mu)^4 \rangle}{\sigma^4} - 3
 </ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>surfquake<span class="w"> </span>processing<span class="w"> </span>-p<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/cf_combined.yaml<span class="w"> </span>-ch<span class="w"> </span><span class="s2">&quot;?HZ&quot;</span>
 </code></pre></div>
-<p><img alt="Screenshot" src="img/T7_combined.png" /></p>
+<p><img alt="Screenshot" src="../img/combined.png" /></p>
 <!-- IMAGE PLACEHOLDER: combined CF (power_mod + kurtosis, stouffer) of the 18 vertical traces, same time window. Optionally, the three CFs of one station (e.g. E0802) one above the other. -->
 
 <table>
@@ -2904,7 +2932,7 @@ K(t) = \frac{\langle (x - \mu)^4 \rangle}{\sigma^4} - 3
 <p class="admonition-title">Warning</p>
 <p><code>trigg</code> <strong>appends</strong> to <code>coincidence_sum.txt</code> and <code>coincidence_pick.txt</code>. If you run it again with the same output folder, delete them first or use a new folder.</p>
 </div>
-<p><img alt="Screenshot" src="img/T7_coincidence.png" /></p>
+<p><img alt="Screenshot" src="../img/coincidence.png" /></p>
 <!-- IMAGE PLACEHOLDER: the figure saved by --plot (traces, combined CF and the red dotted lines of the 5 events). -->
 
 <p>To compare the CFs, change <code>cf_type</code> in <code>coin_config.ini</code> to <code>power_mod</code> and then to <code>kurtosis</code>, and run <code>trigg</code> again with other output folders. These are the three results:</p>
