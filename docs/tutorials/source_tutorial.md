@@ -1,4 +1,4 @@
-# <span style="color:darkcyan;"> **Event Analysis: Source Parameters Tutorial 9** </span>
+# <span style="color:darkcyan;"> **Event Analysis: Source Parameters** </span>
 
 At the end of [Tutorial 8](focmec_tutorial.md) we had, for the Granada sequence of **26 January 2021**, the hypocentres of five earthquakes ([Tutorial 6](location_tutorial.md)) and a catalog of focal mechanisms. We know **where** and **how** the faults slipped. In this tutorial we answer **how big** the earthquakes were and **how** they broke: the seismic moment and the moment magnitude, the size of the rupture, the stress drop, the radiated energy and the attenuation along the paths. We use the command `source`, which runs **SourceSpec** ([Satriano, 2023](https://doi.org/10.5281/zenodo.3688587){: target="_blank" rel="noopener noreferrer" }) on the waveforms of every located event. We will:
 
@@ -230,11 +230,14 @@ Open `tutorial5/source/no_mechanism/20210126_213633/index.html` in a browser: it
 - An asterisk (`*`) marks an **outlier**: a value far from the others, which is not used in the average. ELOR gives a corner frequency of only 0.8 Hz and a radius of 1.5 km; it is rejected.
 - The near stations (EGOR, ELGU) give higher corner frequencies than the distant ones (EMIN, ELOR): at large distances the attenuation removes the high frequencies, and a poorly corrected attenuation can be confused with a lower corner frequency. This is the classic trade-off between $f_c$ and $t^*$.
 
-![Screenshot](img/T9_spectra.png)
-<!-- IMAGE PLACEHOLDER: ...ssp.00.png of 20210126_213633: displacement spectra of some stations with the noise spectrum and the Brune fit, showing Omega_0, fc and the f^-2 decay. -->
+![Source Spectra](img/source_traces.png)
 
-![Screenshot](img/T9_boxplot.png)
-<!-- IMAGE PLACEHOLDER: ...boxplot.png of 20210126_213633: spread of Mw, fc, t_star, ssd... over the stations, with the outliers. -->
+![Source Spectra](img/source_spectra.png)
+
+![Stack Spectra](img/stack_spectra.png)
+
+![Box Plot](img/boxplot.png)
+
 
 !!! info
     The summary uses the **weighted mean** of the stations (`reference_statistics = weighted_mean`), where the stations with smaller uncertainties have more weight. For the 21:36 earthquake, the simple mean of $M_w$ is 3.72 and the weighted mean 3.59. Both are stored in the `.ssp.yaml` file, together with the percentiles.
