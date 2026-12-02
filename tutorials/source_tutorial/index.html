@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#event-analysis-source-parameters-tutorial-9" class="md-skip">
+        <a href="#event-analysis-source-parameters" class="md-skip">
           Skip to content
         </a>
       
@@ -2500,7 +2500,7 @@
 
 
 
-<h1 id="event-analysis-source-parameters-tutorial-9"><span style="color:darkcyan;"> <strong>Event Analysis: Source Parameters Tutorial 9</strong> </span></h1>
+<h1 id="event-analysis-source-parameters"><span style="color:darkcyan;"> <strong>Event Analysis: Source Parameters</strong> </span></h1>
 <p>At the end of <a href="../focmec_tutorial/">Tutorial 8</a> we had, for the Granada sequence of <strong>26 January 2021</strong>, the hypocentres of five earthquakes (<a href="../location_tutorial/">Tutorial 6</a>) and a catalog of focal mechanisms. We know <strong>where</strong> and <strong>how</strong> the faults slipped. In this tutorial we answer <strong>how big</strong> the earthquakes were and <strong>how</strong> they broke: the seismic moment and the moment magnitude, the size of the rupture, the stress drop, the radiated energy and the attenuation along the paths. We use the command <code>source</code>, which runs <strong>SourceSpec</strong> (<a href="https://doi.org/10.5281/zenodo.3688587" rel="noopener noreferrer" target="_blank">Satriano, 2023</a>) on the waveforms of every located event. We will:</p>
 <ol>
 <li>Understand how the <strong>displacement spectrum</strong> of the S waves gives the source parameters.</li>
@@ -2765,12 +2765,10 @@ M_0 = \frac{4 \pi \rho \beta^3 \, r \, \Omega_0}{F \, R_{\theta\phi}}, \qquad M_
 <li>An asterisk (<code>*</code>) marks an <strong>outlier</strong>: a value far from the others, which is not used in the average. ELOR gives a corner frequency of only 0.8 Hz and a radius of 1.5 km; it is rejected.</li>
 <li>The near stations (EGOR, ELGU) give higher corner frequencies than the distant ones (EMIN, ELOR): at large distances the attenuation removes the high frequencies, and a poorly corrected attenuation can be confused with a lower corner frequency. This is the classic trade-off between <span class="arithmatex">\(f_c\)</span> and <span class="arithmatex">\(t^*\)</span>.</li>
 </ul>
-<p><img alt="Screenshot" src="img/T9_spectra.png" /></p>
-<!-- IMAGE PLACEHOLDER: ...ssp.00.png of 20210126_213633: displacement spectra of some stations with the noise spectrum and the Brune fit, showing Omega_0, fc and the f^-2 decay. -->
-
-<p><img alt="Screenshot" src="img/T9_boxplot.png" /></p>
-<!-- IMAGE PLACEHOLDER: ...boxplot.png of 20210126_213633: spread of Mw, fc, t_star, ssd... over the stations, with the outliers. -->
-
+<p><img alt="Source Spectra" src="../img/source_traces.png" /></p>
+<p><img alt="Source Spectra" src="../img/source_spectra.png" /></p>
+<p><img alt="Stack Spectra" src="../img/stack_spectra.png" /></p>
+<p><img alt="Box Plot" src="../img/boxplot.png" /></p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p>The summary uses the <strong>weighted mean</strong> of the stations (<code>reference_statistics = weighted_mean</code>), where the stations with smaller uncertainties have more weight. For the 21:36 earthquake, the simple mean of <span class="arithmatex">\(M_w\)</span> is 3.72 and the weighted mean 3.59. Both are stored in the <code>.ssp.yaml</code> file, together with the percentiles.</p>
