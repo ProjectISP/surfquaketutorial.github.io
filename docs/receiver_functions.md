@@ -10,33 +10,6 @@ Receiver functions isolate the P-to-S conversions and reverberations generated b
 
 The module follows the same scheme as the Ambient Noise module: one command per stage, each one driven by a JSON configuration file that can be generated with `--generate`, and HDF5 files to pass the results from one stage to the next.
 
-```
-References
-
-Receiver functions:
-
-Langston, Charles A. "Structure under Mount Rainier, Washington, inferred from teleseismic body waves." Journal of Geophysical Research: Solid Earth 84.B9 (1979): 4749-4762.
-
-Water-level deconvolution:
-
-Clayton, Robert W., and Ralph A. Wiggins. "Source shape estimation and deconvolution of teleseismic bodywaves." Geophysical Journal of the Royal Astronomical Society 47.1 (1976): 151-177.
-
-Iterative time-domain deconvolution:
-
-Ligorría, Juan Pablo, and Charles J. Ammon. "Iterative deconvolution and receiver-function estimation." Bulletin of the Seismological Society of America 89.5 (1999): 1395-1400.
-
-Eulenfeld, Tom. "rf: Receiver function calculation in seismology." Journal of Open Source Software 5.48 (2020): 1808.
-
-H-k stacking:
-
-Zhu, Lupei, and Hiroo Kanamori. "Moho depth variation in southern California from teleseismic receiver functions." Journal of Geophysical Research: Solid Earth 105.B2 (2000): 2969-2980.
-
-Eaton, David W., Savka Dineva, and Robert Mereu. "Crustal thickness and VP/VS variations in the Grenville orogen (Ontario, Canada) from analysis of teleseismic receiver functions." Tectonophysics 420.1-2 (2006): 223-238.
-
-Common Conversion Point stacking:
-
-Dueker, Kenneth G., and Anne F. Sheehan. "Mantle discontinuity structure from midpoint stacks of converted P to S waves across the Yellowstone hotspot track." Journal of Geophysical Research: Solid Earth 102.B4 (1997): 8313-8327.
-```
 
 ---
 
@@ -708,3 +681,36 @@ Positive amplitudes (blue) are velocity increases with depth, like the Moho.
 - Large and coherent transverse receiver functions that change polarity with the back-azimuth point to dipping interfaces or anisotropy.
 - H and Vp trade off: check the stability of H with a few values of *vp* before interpreting small differences between stations.
 - The receiver functions of an OBS need the orientation of the horizontal components in the inventory. SurfQuake rotates the components 1/2 to N/E with it before the receiver functions are computed.
+
+---
+
+# <span style="color:darkcyan;">**References**</span>
+
+```
+1. Receiver functions:
+
+    Langston, Charles A. "Structure under Mount Rainier, Washington, inferred from teleseismic body waves." Journal of Geophysical Research: Solid Earth 84.B9 (1979): 4749-4762.
+
+
+2. Water-level deconvolution:
+
+    Clayton, Robert W., and Ralph A. Wiggins. "Source shape estimation and deconvolution of teleseismic bodywaves." Geophysical Journal of the Royal Astronomical Society 47.1 (1976): 151-177.
+
+3. Iterative time-domain deconvolution:
+
+    Ligorría, Juan Pablo, and Charles J. Ammon. "Iterative deconvolution and receiver-function estimation." Bulletin of the Seismological Society of America 89.5 (1999): 1395-1400.
+
+    Eulenfeld, Tom. "rf: Receiver function calculation in seismology." Journal of Open Source Software 5.48 (2020): 1808.
+
+4. H-k stacking:
+
+    Zhu, Lupei, and Hiroo Kanamori. "Moho depth variation in southern California from teleseismic receiver functions." Journal of Geophysical Research: Solid Earth 105.B2 (2000): 2969-2980.
+
+    Eaton, David W., Savka Dineva, and Robert Mereu. "Crustal thickness and VP/VS variations in the Grenville orogen (Ontario, Canada) from analysis of teleseismic receiver functions." Tectonophysics 420.1-2 (2006): 223-238.
+
+5. Common Conversion Point stacking:
+
+    Dueker, Kenneth G., and Anne F. Sheehan. "Mantle discontinuity structure from midpoint stacks of converted P to S waves across the Yellowstone hotspot track." Journal of Geophysical Research: Solid Earth 102.B4 (1997): 8313-8327.
+```
+
+---
