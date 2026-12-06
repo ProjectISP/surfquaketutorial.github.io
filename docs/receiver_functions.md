@@ -7,9 +7,9 @@ Receiver functions isolate the P-to-S conversions and reverberations generated b
 3. Record sections and back-azimuth / distance stacks with moveout correction
 4. H-k stacking: crustal thickness (H) and Vp/Vs ratio (k) beneath each station
 5. Common Conversion Point (CCP) stacking: 3D volume, vertical profiles and depth slices
+6. Global map of the events and stations, centred on the network, with the back-azimuth coverage
 
 The module follows the same scheme as the Ambient Noise module: one command per stage, each one driven by a JSON configuration file that can be generated with `--generate`, and HDF5 files to pass the results from one stage to the next.
-
 
 ---
 
@@ -26,6 +26,8 @@ The module follows the same scheme as the Ambient Noise module: one command per 
      rf_plot       rf_hk          rf_ccp
   (sections,    (H, Vp/Vs per   (CCP volume,
    stacks)       station, map)   profiles, slices)
+
+ rf_map: global map of events and stations (any time: StationXML + QuakeML, optionally rfs.h5)
 ```
 
 The usual way of working is:
@@ -670,6 +672,116 @@ Positive amplitudes (blue) are velocity increases with depth, like the Moho.
 ```
 
 <!-- Figure: CCP profile across the stations (ccp_figures/ccp_profile_A.png) -->
+
+---
+
+# <span style="color:darkcyan;">**RF Map CLI**</span>
+
+This command draws the classic global map used to present receiver-function datasets: by default an azimuthal equidistant projection centred on the centroid of the stations. In this projection the distance from the network is the radius and the back-azimuth is the direction, so the event coverage is read directly. The figure shows:
+
+1. The continents and the sea in different colours
+2. The stations and all the events of the catalog
+3. The distance range used for receiver functions (shaded ring) and distance circles
+4. The hypocentres sized by magnitude; the events used are coloured by depth (or magnitude) and the others drawn in grey
+5. A rose diagram with the back-azimuth coverage of the events used
+
+Other projections centred on the network are available: orthographic (a globe view, which shows only the events closer than 90°) and the global projections Robinson, Mollweide and Plate Carrée, where the limits of the distance range are drawn as orange lines.
+
+The events used are those inside the distance range and above the minimum magnitude. If you give the `rfs.h5` file of `rf_compute` (*rf_file*), they are the events with at least one accepted receiver function, so the map shows the real coverage of your final dataset.
+
+The map is drawn with Cartopy, using the Natural Earth data (downloaded automatically the first time). If Cartopy or the data are not available, the azimuthal equidistant map is drawn as a polar plot without continents.
+
+## Usage
+
+```bash
+>> surfquake rf_map -c [config.json]
+```
+
+## Generate template configuration
+
+```bash
+>> surfquake rf_map --generate config_rf_map.json
+```
+
+## Interactive help
+
+```bash
+>> surfquake rf_map -h
+```
+
+## Example configuration
+
+```json
+{
+    "inventory_file": "./meta/inventory.xml",
+    "catalog_file": "./catalog/catalog.xml",
+    "output_file": "./output/rf_event_map.png",
+    "rf_file": "./output/rfs.h5",
+    "networks": "*",
+    "stations": "*",
+    "min_distance": 30.0,
+    "max_distance": 90.0,
+    "min_magnitude": 5.5,
+    "color_by": "depth",
+    "projection": "azimuthal_equidistant",
+    "land_color": "#e8dcc4",
+    "ocean_color": "#cfe3f3",
+    "resolution": "110m",
+    "distance_circles": [30, 60, 90, 120, 150],
+    "baz_rose": true,
+    "baz_bin": 10.0,
+    "title": null,
+    "show": false
+}
+```
+
+---
+*inventory_file* (str), [REQUIRED] StationXML of the stations. The centre of the map is the centroid of the selected stations.
+
+*catalog_file* (str), [REQUIRED] QuakeML catalog, for example the one used by `rf_cut`.
+
+*output_file* (str), [REQUIRED] figure file; the format is given by the extension (png, pdf, svg...).
+
+*rf_file* (str or null), `rfs.h5` file of `rf_compute`. If given, the events used are those with at least one accepted receiver function.
+
+*networks*, *stations* (str), filters of the inventory, comma separated, wildcards allowed.
+
+*min_distance*, *max_distance* (float), distance range in degrees, shaded on the map. Without *rf_file*, it also selects the events used.
+
+*min_magnitude* (float), without *rf_file*, events below this magnitude are drawn in grey.
+
+*color_by* (str: depth or magnitude), colour of the events used. The size of the symbols is always proportional to the magnitude, with a size key in the legend.
+
+*projection* (str: azimuthal_equidistant, orthographic, robinson, mollweide or platecarree), map projection, centred on the network. The orthographic projection only shows the hemisphere within 90° of the network.
+
+*land_color*, *ocean_color* (str), colours of the continents and the sea (any Matplotlib colour).
+
+*resolution* (str: 110m, 50m or 10m), resolution of the Natural Earth coastlines. 110m is enough for a global map.
+
+*distance_circles* (list), distance circles in degrees.
+
+*baz_rose* (bool), draw the back-azimuth rose diagram.
+
+*baz_bin* (float), width in degrees of the rose bins.
+
+*title* (str or null), title of the figure. If null, the number of events and the centre of the map.
+
+*show* (bool), open the figure interactively.
+
+## Examples CLI
+
+```bash
+# Generate template config
+>> surfquake rf_map --generate config_rf_map.json
+
+# Map of the catalog before cutting (events selected by distance and magnitude)
+>> surfquake rf_map -c config_rf_map.json
+
+# Map of the final dataset: set "rf_file" to rfs.h5 and run it again
+>> surfquake rf_map -c config_rf_map.json
+```
+
+<!-- Figure: global map of events and stations with back-azimuth rose (rf_event_map.png) -->
 
 ---
 
