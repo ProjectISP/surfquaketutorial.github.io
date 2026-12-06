@@ -249,6 +249,87 @@ Analysis:
 
 ---
 
+### DOP Filter
+
+The **Degree Of Polarization (DOP) filter** (Schimmel & Gallart, 2004) enhances the polarized signals of each three-component sensor and attenuates the noise. The three components are transformed to the time-frequency domain (S-transform), the polarization of the dominant signal is measured at every time and frequency, and the transform is weighted by the DOP and inverted back to time:
+
+$$
+S_{filt}(t, f) = S(t, f) \cdot DOP(t, f)^{power}
+$$
+
+The DOP goes from 0 (random motion) to 1 (the motion keeps the same polarization inside a short time window), so polarized arrivals are kept and the unpolarized noise is removed. The **same weight** is applied to the three components, so the polarization of what survives is preserved. It is the same polarization analysis used to measure the [Rayleigh-wave ellipticity](https://projectisp.github.io/surfquaketutorial.github.io/ellipticity/){: target="_blank" rel="noopener noreferrer" }.
+
+The kind of polarization that is kept is chosen with `mode`:
+
+| `mode` | Keeps | Typical use |
+| --- | --- | --- |
+| `elliptical` (default) | Any stable elliptical motion, in any plane. | General enhancement of surface waves and polarized noise. |
+| `rayleigh` | Elliptical motion in a **vertical** plane (the DOP-E criterion, with the `zdeg` / `wdeg` filters). | Rayleigh waves; removes Love waves and body waves. |
+| `linear` | Motion along a stable axis. | Body waves (P, S). |
+
+Components: each sensor needs a complete Z-N-E set (or Z-1-2, Z-Y-X); with metadata (`-i`) the sensors are oriented with the inventory first, otherwise 1/2 and Y/X are renamed to N/E. Already rotated **Z-R-T** and **L-Q-T** sets are filtered as they are and keep their channel codes (`rayleigh` on L-Q-T needs the inclination in the header). Each set is cut to its common time window. Traces that are not part of a complete set pass unchanged (`keep_others`).
+
+| Parameter | Description |
+| --- | --- |
+| `fmin`, `fmax` | Frequency band [Hz] (required). The **output is band-limited** to `fmin`-`fmax` (with a cosine taper at the edges). |
+| `mode` | `elliptical` (default), `rayleigh` or `linear`. |
+| `power` | Weight = DOP<sup>power</sup> (default 1). Larger = harder filter (e.g. 2-4). |
+| `dop_min` | Weight 0 where DOP < `dop_min` (default 0 = off). |
+| `nfreq`, `flog` | Number of centre frequencies where the DOP is measured (default 50) and log10 spacing (`flog: True`, needs `fmin` > 0). The weight is interpolated between them. |
+| `cycle` | Periods in the 2-sigma width of the S-transform window (default 3). |
+| `wlen` | DOP time window. `'auto'` (default): `wfac` x the S-transform window at every frequency, $wlen(f) = wfac \cdot cycle / (f \cdot dt)$ samples. An integer: fixed window in samples (legacy DOP-E, e.g. 7). |
+| `wfac` | Fraction of the S-transform window used by `'auto'` (default 0.5 = 1.5 periods with `cycle` 3). Larger = stricter test, less time resolution. |
+| `wlenf` | Legacy window $wlen = wlenf \cdot f_{max} / f$ samples (default 0 = off; if > 0 it overrides `wlen`). |
+| `pow` | Power of the projection in the DOP (default 4). |
+| `nflen` | `2*nflen+1` frequency bins averaged (default 2). |
+| `ave` | `True`: average the spectral matrix instead of the spectra. |
+| `ell` | Weight 0 where the linearity is ≥ `ell` (default 1.0 = off). |
+| `zdeg`, `wdeg` | `rayleigh` only: maximum angle [°] of the plane of motion from the vertical, and rejection of ellipses with a tilted major axis (default 15; ≥ 90 disables). |
+| `BB` | `rayleigh` only: vertical scale factor of DOP-E (default 10). Only used to measure the polarization: the output keeps its true amplitudes. |
+| `inverse` | `local` (default): time-local inverse S-transform (Schimmel & Gallart, 2005), the weight at a time acts only at that time. `stockwell`: classic inverse. |
+| `taper` | Fraction of the band tapered at each edge (default 0.1). |
+| `use_inventory` | `True` (default): orient the sensors with the metadata when it is given. |
+| `keep_others` | `True` (default): traces that are not part of a complete set pass unchanged; `False`: they are dropped. |
+
+Rayleigh waves of a teleseism (20-100 s):
+
+```yaml
+Analysis:
+  process_1:
+    name: 'dop_filter'
+    fmin: 0.01
+    fmax: 0.05
+    mode: 'rayleigh'
+    nfreq: 30
+    flog: True
+    cycle: 3.0
+    wlen: 'auto'
+    wfac: 0.5
+    power: 2.0
+```
+
+Body waves of a local event:
+
+```yaml
+Analysis:
+  process_1:
+    name: 'dop_filter'
+    fmin: 1.0
+    fmax: 10.0
+    mode: 'linear'
+    nfreq: 30
+    flog: True
+    power: 2.0
+    dop_min: 0.3
+```
+
+!!! tip "Cost and good practice"
+    The filter solves a 3x3 eigen-problem per sample and centre frequency, so the cost grows with the number of samples and `nfreq`. Cut the data around the signal (`cut`) and resample (`resample`) to a few times `fmax` before the filter. Remove the mean and the trend first; the response only needs to be removed when the components have different responses. The parameters used are saved in the header of each trace (`stats.dop_filter`).
+
+    `wlen`, `nfreq` and `nflen` must be integers in the YAML (`7`, not `7.0`); `wlen` can also be `'auto'`.
+
+---
+
 ## C. Operations against a reference trace
 
 These methods take one trace of the stream as a reference (the *master* trace) and process every trace of the stream against it: **n traces in, n traces out**. The reference trace is processed with itself (autocorrelation, autodeconvolution).
