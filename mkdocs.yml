@@ -22,6 +22,7 @@ nav:
       - Focal Mechanism (FP): tutorials/focmec_tutorial.md
       - Source Parameters: tutorials/source_tutorial.md
       - Focal Mechanism (MTI): tutorials/mti_tutorial.md
+      - Receiver Functions: tutorials/rf_tutorial.md
   - Signal Processing:
       - Overview: processing_overview.md
       - Trace Header: trace_header_documentation.md
