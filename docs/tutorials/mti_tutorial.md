@@ -416,14 +416,16 @@ The three earthquakes are **normal faults**, with planes striking E–W to NW–
 
 Open `tutorial5/mti/26_01_2021_213632/index.html` in a browser: the report shows the solution and all the figures. The most important one is the comparison of the waveforms.
 
-![Screenshot](img/T10_seismo.png)
+![Screenshot](img/centroid.png)
 <!-- IMAGE PLACEHOLDER: seismo_sharey.png of 26_01_2021_213632: observed (black) and synthetic (red) seismograms, Z/N/E of the 10 stations, 0.04-0.08 Hz, same vertical scale for all stations. -->
 
-![Screenshot](img/T10_uncertainty.png)
+![Screenshot](img/uncertainty_mech-0-Mw.png)
 <!-- IMAGE PLACEHOLDER: uncertainty.png of 26_01_2021_213632: beachball of the solution with the nodal planes sampled from the posterior distribution, and the histograms of DC, CLVD and Mw. -->
 
-![Screenshot](img/T10_map_sum.png)
+![Screenshot](img/map_sum_W-E.png)
 <!-- IMAGE PLACEHOLDER: map_sum_top.png of 26_01_2021_213632: beachballs over the horizontal grid of trial centroids, coloured by VR, showing the best solution on the NE corner of the grid. -->
+
+![Screenshot](img/seismo_cova.png)
 
 - In `seismo_sharey.png` all the stations have the same vertical scale: the near stations (EQTA, EGOR, ELGU) dominate the fit. `seismo_cova.png` shows the data after the noise weighting, which is what the inversion really fits.
 - `uncertainty.png` shows mechanisms drawn from the posterior probability. If they all look alike, the mechanism is well constrained.
