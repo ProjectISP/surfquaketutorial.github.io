@@ -2387,6 +2387,7 @@
 <li>Record sections and back-azimuth / distance stacks with moveout correction</li>
 <li>H-k stacking: crustal thickness (H) and Vp/Vs ratio (k) beneath each station</li>
 <li>Common Conversion Point (CCP) stacking: 3D volume, vertical profiles and depth slices</li>
+<li>Global map of the events and stations, centred on the network, with the back-azimuth coverage</li>
 </ol>
 <p>The module follows the same scheme as the Ambient Noise module: one command per stage, each one driven by a JSON configuration file that can be generated with <code>--generate</code>, and HDF5 files to pass the results from one stage to the next.</p>
 <hr />
@@ -2401,6 +2402,8 @@
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>     rf_plot       rf_hk          rf_ccp
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  (sections,    (H, Vp/Vs per   (CCP volume,
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>   stacks)       station, map)   profiles, slices)
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a> rf_map: global map of events and stations (any time: StationXML + QuakeML, optionally rfs.h5)
 </code></pre></div>
 <p>The usual way of working is:</p>
 <ol>
@@ -2859,6 +2862,80 @@
 <!-- Figure: CCP profile across the stations (ccp_figures/ccp_profile_A.png) -->
 
 <hr />
+<h1 id="rf-map-cli"><span style="color:darkcyan;"><strong>RF Map CLI</strong></span></h1>
+<p>This command draws the classic global map used to present receiver-function datasets: by default an azimuthal equidistant projection centred on the centroid of the stations. In this projection the distance from the network is the radius and the back-azimuth is the direction, so the event coverage is read directly. The figure shows:</p>
+<ol>
+<li>The continents and the sea in different colours</li>
+<li>The stations and all the events of the catalog</li>
+<li>The distance range used for receiver functions (shaded ring) and distance circles</li>
+<li>The hypocentres sized by magnitude; the events used are coloured by depth (or magnitude) and the others drawn in grey</li>
+<li>A rose diagram with the back-azimuth coverage of the events used</li>
+</ol>
+<p>Other projections centred on the network are available: orthographic (a globe view, which shows only the events closer than 90°) and the global projections Robinson, Mollweide and Plate Carrée, where the limits of the distance range are drawn as orange lines.</p>
+<p>The events used are those inside the distance range and above the minimum magnitude. If you give the <code>rfs.h5</code> file of <code>rf_compute</code> (<em>rf_file</em>), they are the events with at least one accepted receiver function, so the map shows the real coverage of your final dataset.</p>
+<p>The map is drawn with Cartopy, using the Natural Earth data (downloaded automatically the first time). If Cartopy or the data are not available, the azimuthal equidistant map is drawn as a polar plot without continents.</p>
+<h2 id="usage_5">Usage</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>rf_map<span class="w"> </span>-c<span class="w"> </span><span class="o">[</span>config.json<span class="o">]</span>
+</code></pre></div>
+<h2 id="generate-template-configuration_5">Generate template configuration</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>rf_map<span class="w"> </span>--generate<span class="w"> </span>config_rf_map.json
+</code></pre></div>
+<h2 id="interactive-help_5">Interactive help</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>rf_map<span class="w"> </span>-h
+</code></pre></div>
+<h2 id="example-configuration_5">Example configuration</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="p">{</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="nt">&quot;inventory_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./meta/inventory.xml&quot;</span><span class="p">,</span>
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="nt">&quot;catalog_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./catalog/catalog.xml&quot;</span><span class="p">,</span>
+<a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="w">    </span><span class="nt">&quot;output_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./output/rf_event_map.png&quot;</span><span class="p">,</span>
+<a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="w">    </span><span class="nt">&quot;rf_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./output/rfs.h5&quot;</span><span class="p">,</span>
+<a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a><span class="w">    </span><span class="nt">&quot;networks&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="p">,</span>
+<a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a><span class="w">    </span><span class="nt">&quot;stations&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="p">,</span>
+<a id="__codelineno-34-8" name="__codelineno-34-8" href="#__codelineno-34-8"></a><span class="w">    </span><span class="nt">&quot;min_distance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span>
+<a id="__codelineno-34-9" name="__codelineno-34-9" href="#__codelineno-34-9"></a><span class="w">    </span><span class="nt">&quot;max_distance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">90.0</span><span class="p">,</span>
+<a id="__codelineno-34-10" name="__codelineno-34-10" href="#__codelineno-34-10"></a><span class="w">    </span><span class="nt">&quot;min_magnitude&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">5.5</span><span class="p">,</span>
+<a id="__codelineno-34-11" name="__codelineno-34-11" href="#__codelineno-34-11"></a><span class="w">    </span><span class="nt">&quot;color_by&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;depth&quot;</span><span class="p">,</span>
+<a id="__codelineno-34-12" name="__codelineno-34-12" href="#__codelineno-34-12"></a><span class="w">    </span><span class="nt">&quot;projection&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;azimuthal_equidistant&quot;</span><span class="p">,</span>
+<a id="__codelineno-34-13" name="__codelineno-34-13" href="#__codelineno-34-13"></a><span class="w">    </span><span class="nt">&quot;land_color&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#e8dcc4&quot;</span><span class="p">,</span>
+<a id="__codelineno-34-14" name="__codelineno-34-14" href="#__codelineno-34-14"></a><span class="w">    </span><span class="nt">&quot;ocean_color&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#cfe3f3&quot;</span><span class="p">,</span>
+<a id="__codelineno-34-15" name="__codelineno-34-15" href="#__codelineno-34-15"></a><span class="w">    </span><span class="nt">&quot;resolution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;110m&quot;</span><span class="p">,</span>
+<a id="__codelineno-34-16" name="__codelineno-34-16" href="#__codelineno-34-16"></a><span class="w">    </span><span class="nt">&quot;distance_circles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">150</span><span class="p">],</span>
+<a id="__codelineno-34-17" name="__codelineno-34-17" href="#__codelineno-34-17"></a><span class="w">    </span><span class="nt">&quot;baz_rose&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-34-18" name="__codelineno-34-18" href="#__codelineno-34-18"></a><span class="w">    </span><span class="nt">&quot;baz_bin&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span>
+<a id="__codelineno-34-19" name="__codelineno-34-19" href="#__codelineno-34-19"></a><span class="w">    </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-34-20" name="__codelineno-34-20" href="#__codelineno-34-20"></a><span class="w">    </span><span class="nt">&quot;show&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<a id="__codelineno-34-21" name="__codelineno-34-21" href="#__codelineno-34-21"></a><span class="p">}</span>
+</code></pre></div>
+<hr />
+<p><em>inventory_file</em> (str), [REQUIRED] StationXML of the stations. The centre of the map is the centroid of the selected stations.</p>
+<p><em>catalog_file</em> (str), [REQUIRED] QuakeML catalog, for example the one used by <code>rf_cut</code>.</p>
+<p><em>output_file</em> (str), [REQUIRED] figure file; the format is given by the extension (png, pdf, svg...).</p>
+<p><em>rf_file</em> (str or null), <code>rfs.h5</code> file of <code>rf_compute</code>. If given, the events used are those with at least one accepted receiver function.</p>
+<p><em>networks</em>, <em>stations</em> (str), filters of the inventory, comma separated, wildcards allowed.</p>
+<p><em>min_distance</em>, <em>max_distance</em> (float), distance range in degrees, shaded on the map. Without <em>rf_file</em>, it also selects the events used.</p>
+<p><em>min_magnitude</em> (float), without <em>rf_file</em>, events below this magnitude are drawn in grey.</p>
+<p><em>color_by</em> (str: depth or magnitude), colour of the events used. The size of the symbols is always proportional to the magnitude, with a size key in the legend.</p>
+<p><em>projection</em> (str: azimuthal_equidistant, orthographic, robinson, mollweide or platecarree), map projection, centred on the network. The orthographic projection only shows the hemisphere within 90° of the network.</p>
+<p><em>land_color</em>, <em>ocean_color</em> (str), colours of the continents and the sea (any Matplotlib colour).</p>
+<p><em>resolution</em> (str: 110m, 50m or 10m), resolution of the Natural Earth coastlines. 110m is enough for a global map.</p>
+<p><em>distance_circles</em> (list), distance circles in degrees.</p>
+<p><em>baz_rose</em> (bool), draw the back-azimuth rose diagram.</p>
+<p><em>baz_bin</em> (float), width in degrees of the rose bins.</p>
+<p><em>title</em> (str or null), title of the figure. If null, the number of events and the centre of the map.</p>
+<p><em>show</em> (bool), open the figure interactively.</p>
+<h2 id="examples-cli_5">Examples CLI</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="c1"># Generate template config</span>
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>rf_map<span class="w"> </span>--generate<span class="w"> </span>config_rf_map.json
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>
+<a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="c1"># Map of the catalog before cutting (events selected by distance and magnitude)</span>
+<a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>rf_map<span class="w"> </span>-c<span class="w"> </span>config_rf_map.json
+<a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a>
+<a id="__codelineno-35-7" name="__codelineno-35-7" href="#__codelineno-35-7"></a><span class="c1"># Map of the final dataset: set &quot;rf_file&quot; to rfs.h5 and run it again</span>
+<a id="__codelineno-35-8" name="__codelineno-35-8" href="#__codelineno-35-8"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>rf_map<span class="w"> </span>-c<span class="w"> </span>config_rf_map.json
+</code></pre></div>
+<!-- Figure: global map of events and stations with back-azimuth rose (rf_event_map.png) -->
+
+<hr />
 <h1 id="practical-tips"><span style="color:darkcyan;"><strong>Practical Tips</strong></span></h1>
 <ul>
 <li>Receiver functions need many events from different back-azimuths. One or two years of a permanent station usually give enough events of magnitude above 5.5 between 30° and 90°.</li>
@@ -2870,30 +2947,30 @@
 </ul>
 <hr />
 <h1 id="references"><span style="color:darkcyan;"><strong>References</strong></span></h1>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a>1. Receiver functions:
-<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>
-<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>    Langston, Charles A. &quot;Structure under Mount Rainier, Washington, inferred from teleseismic body waves.&quot; Journal of Geophysical Research: Solid Earth 84.B9 (1979): 4749-4762.
-<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>
-<a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>
-<a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>2. Water-level deconvolution:
-<a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a>
-<a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a>    Clayton, Robert W., and Ralph A. Wiggins. &quot;Source shape estimation and deconvolution of teleseismic bodywaves.&quot; Geophysical Journal of the Royal Astronomical Society 47.1 (1976): 151-177.
-<a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a>
-<a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a>3. Iterative time-domain deconvolution:
-<a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a>
-<a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a>    Ligorría, Juan Pablo, and Charles J. Ammon. &quot;Iterative deconvolution and receiver-function estimation.&quot; Bulletin of the Seismological Society of America 89.5 (1999): 1395-1400.
-<a id="__codelineno-31-13" name="__codelineno-31-13" href="#__codelineno-31-13"></a>
-<a id="__codelineno-31-14" name="__codelineno-31-14" href="#__codelineno-31-14"></a>    Eulenfeld, Tom. &quot;rf: Receiver function calculation in seismology.&quot; Journal of Open Source Software 5.48 (2020): 1808.
-<a id="__codelineno-31-15" name="__codelineno-31-15" href="#__codelineno-31-15"></a>
-<a id="__codelineno-31-16" name="__codelineno-31-16" href="#__codelineno-31-16"></a>4. H-k stacking:
-<a id="__codelineno-31-17" name="__codelineno-31-17" href="#__codelineno-31-17"></a>
-<a id="__codelineno-31-18" name="__codelineno-31-18" href="#__codelineno-31-18"></a>    Zhu, Lupei, and Hiroo Kanamori. &quot;Moho depth variation in southern California from teleseismic receiver functions.&quot; Journal of Geophysical Research: Solid Earth 105.B2 (2000): 2969-2980.
-<a id="__codelineno-31-19" name="__codelineno-31-19" href="#__codelineno-31-19"></a>
-<a id="__codelineno-31-20" name="__codelineno-31-20" href="#__codelineno-31-20"></a>    Eaton, David W., Savka Dineva, and Robert Mereu. &quot;Crustal thickness and VP/VS variations in the Grenville orogen (Ontario, Canada) from analysis of teleseismic receiver functions.&quot; Tectonophysics 420.1-2 (2006): 223-238.
-<a id="__codelineno-31-21" name="__codelineno-31-21" href="#__codelineno-31-21"></a>
-<a id="__codelineno-31-22" name="__codelineno-31-22" href="#__codelineno-31-22"></a>5. Common Conversion Point stacking:
-<a id="__codelineno-31-23" name="__codelineno-31-23" href="#__codelineno-31-23"></a>
-<a id="__codelineno-31-24" name="__codelineno-31-24" href="#__codelineno-31-24"></a>    Dueker, Kenneth G., and Anne F. Sheehan. &quot;Mantle discontinuity structure from midpoint stacks of converted P to S waves across the Yellowstone hotspot track.&quot; Journal of Geophysical Research: Solid Earth 102.B4 (1997): 8313-8327.
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a>1. Receiver functions:
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a>    Langston, Charles A. &quot;Structure under Mount Rainier, Washington, inferred from teleseismic body waves.&quot; Journal of Geophysical Research: Solid Earth 84.B9 (1979): 4749-4762.
+<a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a>
+<a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a>
+<a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a>2. Water-level deconvolution:
+<a id="__codelineno-36-7" name="__codelineno-36-7" href="#__codelineno-36-7"></a>
+<a id="__codelineno-36-8" name="__codelineno-36-8" href="#__codelineno-36-8"></a>    Clayton, Robert W., and Ralph A. Wiggins. &quot;Source shape estimation and deconvolution of teleseismic bodywaves.&quot; Geophysical Journal of the Royal Astronomical Society 47.1 (1976): 151-177.
+<a id="__codelineno-36-9" name="__codelineno-36-9" href="#__codelineno-36-9"></a>
+<a id="__codelineno-36-10" name="__codelineno-36-10" href="#__codelineno-36-10"></a>3. Iterative time-domain deconvolution:
+<a id="__codelineno-36-11" name="__codelineno-36-11" href="#__codelineno-36-11"></a>
+<a id="__codelineno-36-12" name="__codelineno-36-12" href="#__codelineno-36-12"></a>    Ligorría, Juan Pablo, and Charles J. Ammon. &quot;Iterative deconvolution and receiver-function estimation.&quot; Bulletin of the Seismological Society of America 89.5 (1999): 1395-1400.
+<a id="__codelineno-36-13" name="__codelineno-36-13" href="#__codelineno-36-13"></a>
+<a id="__codelineno-36-14" name="__codelineno-36-14" href="#__codelineno-36-14"></a>    Eulenfeld, Tom. &quot;rf: Receiver function calculation in seismology.&quot; Journal of Open Source Software 5.48 (2020): 1808.
+<a id="__codelineno-36-15" name="__codelineno-36-15" href="#__codelineno-36-15"></a>
+<a id="__codelineno-36-16" name="__codelineno-36-16" href="#__codelineno-36-16"></a>4. H-k stacking:
+<a id="__codelineno-36-17" name="__codelineno-36-17" href="#__codelineno-36-17"></a>
+<a id="__codelineno-36-18" name="__codelineno-36-18" href="#__codelineno-36-18"></a>    Zhu, Lupei, and Hiroo Kanamori. &quot;Moho depth variation in southern California from teleseismic receiver functions.&quot; Journal of Geophysical Research: Solid Earth 105.B2 (2000): 2969-2980.
+<a id="__codelineno-36-19" name="__codelineno-36-19" href="#__codelineno-36-19"></a>
+<a id="__codelineno-36-20" name="__codelineno-36-20" href="#__codelineno-36-20"></a>    Eaton, David W., Savka Dineva, and Robert Mereu. &quot;Crustal thickness and VP/VS variations in the Grenville orogen (Ontario, Canada) from analysis of teleseismic receiver functions.&quot; Tectonophysics 420.1-2 (2006): 223-238.
+<a id="__codelineno-36-21" name="__codelineno-36-21" href="#__codelineno-36-21"></a>
+<a id="__codelineno-36-22" name="__codelineno-36-22" href="#__codelineno-36-22"></a>5. Common Conversion Point stacking:
+<a id="__codelineno-36-23" name="__codelineno-36-23" href="#__codelineno-36-23"></a>
+<a id="__codelineno-36-24" name="__codelineno-36-24" href="#__codelineno-36-24"></a>    Dueker, Kenneth G., and Anne F. Sheehan. &quot;Mantle discontinuity structure from midpoint stacks of converted P to S waves across the Yellowstone hotspot track.&quot; Journal of Geophysical Research: Solid Earth 102.B4 (1997): 8313-8327.
 </code></pre></div>
 <hr />
 
