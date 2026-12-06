@@ -1,0 +1,3363 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.com/rcabdia/SurfQuake/tutorials/rf_tutorial/">
+      
+      
+        <link rel="prev" href="../mti_tutorial/">
+      
+      
+        <link rel="next" href="../../processing_overview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Receiver Functions - SurfQuake</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/surfquake_toolboxes.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#crustal-structure-receiver-functions-tutorial-11" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="SurfQuake" class="md-header__button md-logo" aria-label="SurfQuake" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SurfQuake
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Receiver Functions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Installation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../seismic_data_files/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../overview/" class="md-tabs__link">
+          
+  
+  
+  Tutorial Book
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../processing_overview/" class="md-tabs__link">
+          
+  
+  
+  Signal Processing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../picker/" class="md-tabs__link">
+          
+  
+  
+  Event Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ppsd_DB/" class="md-tabs__link">
+          
+  
+  
+  Noise Processing
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../receiver_functions/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Receiver Functions
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../create_metadata/" class="md-tabs__link">
+          
+  
+  
+  Utilities
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SurfQuake" class="md-nav__button md-logo" aria-label="SurfQuake" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    SurfQuake
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../seismic_data_files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Book
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial Book
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1_part2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial1_part3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polarization_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polarization & Rotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-Frequency Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beamforming_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beamfoming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xcorr_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CrossCorrelation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../picking_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Picking & First Polarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coincidence_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coincidence Trigger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../location_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assoc & Locate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../focmec_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism (FP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mti_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism (MTI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receiver Functions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receiver Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-what-is-a-receiver-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: What is a receiver function?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-download-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Download the data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-create-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Create a project
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-the-map-of-the-events-and-the-stations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: The map of the events and the stations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-cut-the-teleseismic-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Cut the teleseismic records
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-compute-the-receiver-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Compute the receiver functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-record-sections-stacks-and-the-reject-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Record sections, stacks and the reject file
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 7: Record sections, stacks and the reject file">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rejecting-receiver-functions-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rejecting receiver functions by hand
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-8-crustal-thickness-and-vpvs-with-h-k-stacking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8: Crustal thickness and Vp/Vs with H-k stacking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-9-imaging-the-profile-with-ccp-stacking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 9: Imaging the profile with CCP stacking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-10-receiver-functions-from-python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 10: Receiver functions from Python
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-11-the-bash-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 11: The bash script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discussion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discussion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signal Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signal Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trace_header_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trace Header
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explore_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Traces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_stream_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Stream
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../particle_motion_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particle Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spectral_analysis_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-Frequency Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../beamforming_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beamforming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characteristic_functions_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Characteristic Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plotting_interaction_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting Interaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../synthetic_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate Test Signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    My Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bash_script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash Script Interaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase Picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../xcorr_picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Xcorr Picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Associator
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event Associator
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../associate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering Associate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coincidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coincidence Trigger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../locate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Location
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Focal Mechanism
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../focmec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Motion Polarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moment Tensor Inversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Noise Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Noise Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PPSD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PPSD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ppsd_DB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DataBase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ppsd_plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting & Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ambient_noise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambient Noise Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dispersion_curves_processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispersion Curves Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ellipticity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rayleigh-wave Ellipticity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../receiver_functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receiver Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../create_metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manage_catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manage Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="crustal-structure-receiver-functions-tutorial-11"><span style="color:darkcyan;"> <strong>Crustal Structure: Receiver Functions Tutorial 11</strong> </span></h1>
+<p>The event-analysis tutorials studied <strong>local</strong> earthquakes: where they are and how they broke. In this tutorial we turn the point of view around and use <strong>distant</strong> earthquakes to look at the Earth <strong>beneath the stations</strong>. When a teleseismic P wave crosses a sharp velocity contrast under a station, such as the Moho, part of its energy is converted into an S wave. The <strong>receiver function</strong> isolates these conversions, and their delay after the direct P tells us at which depth the contrast is.</p>
+<p>We will use the passive seismic profile <strong>TRANSCORBE</strong>, a line of broadband stations deployed by the University of Granada across the Eastern Betics and the Iberian Massif, and we will:</p>
+<ol>
+<li>Understand what a <strong>receiver function</strong> is.</li>
+<li><strong>Download</strong> the waveforms, the metadata and a teleseismic catalog.</li>
+<li>Create a <strong>project</strong>.</li>
+<li>Draw the <strong>map</strong> of the events and the stations.</li>
+<li><strong>Cut</strong> the teleseismic records around the P wave.</li>
+<li><strong>Compute</strong> the receiver functions, with automatic quality control.</li>
+<li>Review them in <strong>record sections</strong> and <strong>stacks</strong>, and reject the bad ones.</li>
+<li>Estimate the <strong>crustal thickness and Vp/Vs</strong> under each station with <strong>H-k stacking</strong>.</li>
+<li>Image the profile with <strong>Common Conversion Point (CCP)</strong> stacking.</li>
+<li>Run everything from <strong>Python</strong> and from a <strong>bash script</strong>.</li>
+</ol>
+<p>The working folder is <code>Rfs_Example</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>--Rfs_Example
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    --get_data.py                  (download script)
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    --inventory_9H.xml             (created by get_data.py)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    --catalog_9H.xml               (created by get_data.py)
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    --data_9H                      (created by get_data.py)
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    --configs
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        --cfg_map.json
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        --cfg_cut.json
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        --cfg_compute.json
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        --cfg_plot.json
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>        --cfg_hk.json
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>        --cfg_ccp.json
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    --project                      (created by surfquake)
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>        --rf.pkl
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    --events_map                   (created by surfquake)
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    --cut                          (created by surfquake)
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    --rfs                          (created by surfquake)
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>        --rf_figures
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    --hk                           (created by surfquake)
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    --ccp_stacking                 (created by surfquake)
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>All the commands are run from the folder that contains <code>Rfs_Example</code>. The receiver-function commands (<code>rf_cut</code>, <code>rf_compute</code>, <code>rf_plot</code>, <code>rf_hk</code>, <code>rf_ccp</code> and <code>rf_map</code>) are documented in <a href="https://projectisp.github.io/surfquaketutorial.github.io/receiver_functions/" rel="noopener noreferrer" target="_blank">Receiver Functions</a>. All of them read a <strong>JSON</strong> config file, and all of them can write a template of it with <code>--generate</code>.</p>
+</div>
+<hr />
+<h2 id="step-1-what-is-a-receiver-function">Step 1: What is a receiver function?</h2>
+<p>A teleseismic P wave (from an earthquake 30°–90° away) arrives at the station from below, almost vertically. Under the station it crosses the Moho, where the velocity jumps from crustal to mantle values. There, part of the P energy is <strong>converted into an S wave</strong> (the <strong>Ps</strong> phase). The S wave is slower, so it arrives a few seconds after the direct P. Because the ray is nearly vertical, the direct P is strongest on the vertical component, while the converted S moves the ground mostly in the horizontal plane, along the <strong>radial</strong> direction (the direction from the earthquake to the station).</p>
+<p>Inside the crust the waves also bounce between the free surface and the Moho, producing the <strong>multiples</strong> PpPs and PpSs+PsPs, which arrive later.</p>
+<p><img alt="Screenshot" src="../img/rf_rays.png" /></p>
+<!-- IMAGE PLACEHOLDER: sketch of the ray paths of P, Ps, PpPs and PpSs+PsPs in a single layer over a half-space, and a receiver function with the three phases marked. -->
+
+<p>The vertical record contains the earthquake source, the path through the mantle and the response of the instrument, and the radial record contains the same plus the conversions under the station. <strong>Deconvolving</strong> the vertical component from the radial one removes everything they share and leaves only the structure under the station (<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JB084iB09p04749" rel="noopener noreferrer" target="_blank">Langston, 1979</a>):</p>
+<div class="arithmatex">\[
+RF(t) = R(t) \ast^{-1} Z(t)
+\]</div>
+<p>In the receiver function, the direct P is a positive pulse at <span class="arithmatex">\(t = 0\)</span> and the Ps conversion of a velocity increase with depth (like the Moho) is another positive pulse after it. For a layer of thickness <span class="arithmatex">\(H\)</span>, P velocity <span class="arithmatex">\(V_p\)</span> and ratio <span class="arithmatex">\(k = V_p/V_s\)</span>, the delays of the three phases depend on the <strong>ray parameter</strong> <span class="arithmatex">\(p\)</span> of the incoming wave:</p>
+<div class="arithmatex">\[
+t_{Ps} = H\left(\sqrt{\tfrac{k^2}{V_p^2} - p^2} - \sqrt{\tfrac{1}{V_p^2} - p^2}\right), \quad
+t_{PpPs} = H\left(\sqrt{\tfrac{k^2}{V_p^2} - p^2} + \sqrt{\tfrac{1}{V_p^2} - p^2}\right), \quad
+t_{PpSs+PsPs} = 2H\sqrt{\tfrac{k^2}{V_p^2} - p^2}
+\]</div>
+<p>For a 30 km crust, Ps arrives about 4 s after the direct P and the multiples about 12–16 s after it. One receiver function is noisy, so the method always uses <strong>many earthquakes</strong> from different directions and distances, and stacks them.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>surfquake computes receiver functions with the <strong>iterative time-domain deconvolution</strong> (<a href="https://pubs.geoscienceworld.org/ssa/bssa/article/89/5/1395/120454" rel="noopener noreferrer" target="_blank">Ligorría and Ammon, 1999</a>) or the <strong>water-level</strong> deconvolution. The receiver-function module is a port of the toolbox of ISP.</p>
+</div>
+<hr />
+<h2 id="step-2-download-the-data">Step 2: Download the data</h2>
+<p>TRANSCORBE (network code <strong>9H</strong>) was deployed by the University of Granada and the GFZ Potsdam from June 2013 to May 2015: a 170 km long line of broadband and short-period stations, every 3–4 km, crossing the Eastern Betics and the Iberian Massif (<a href="https://doi.org/10.14470/4U7568470291" rel="noopener noreferrer" target="_blank">Morales et al., 2013</a>). The data are open (CC BY 4.0) at the GEOFON data centre.</p>
+<p>We do not need the continuous data. We only download a short window around the P wave of each teleseismic earthquake, and only <strong>one station of every three</strong> (one every ~10 km), which is enough for this tutorial. Create the file <code>Rfs_Example/get_data.py</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-1-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-1-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-1-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-1-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-1-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-1-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-1-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-1-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-1-10">10</a></span>
+<span class="normal"><a href="#__codelineno-1-11">11</a></span>
+<span class="normal"><a href="#__codelineno-1-12">12</a></span>
+<span class="normal"><a href="#__codelineno-1-13">13</a></span>
+<span class="normal"><a href="#__codelineno-1-14">14</a></span>
+<span class="normal"><a href="#__codelineno-1-15">15</a></span>
+<span class="normal"><a href="#__codelineno-1-16">16</a></span>
+<span class="normal"><a href="#__codelineno-1-17">17</a></span>
+<span class="normal"><a href="#__codelineno-1-18">18</a></span>
+<span class="normal"><a href="#__codelineno-1-19">19</a></span>
+<span class="normal"><a href="#__codelineno-1-20">20</a></span>
+<span class="normal"><a href="#__codelineno-1-21">21</a></span>
+<span class="normal"><a href="#__codelineno-1-22">22</a></span>
+<span class="normal"><a href="#__codelineno-1-23">23</a></span>
+<span class="normal"><a href="#__codelineno-1-24">24</a></span>
+<span class="normal"><a href="#__codelineno-1-25">25</a></span>
+<span class="normal"><a href="#__codelineno-1-26">26</a></span>
+<span class="normal"><a href="#__codelineno-1-27">27</a></span>
+<span class="normal"><a href="#__codelineno-1-28">28</a></span>
+<span class="normal"><a href="#__codelineno-1-29">29</a></span>
+<span class="normal"><a href="#__codelineno-1-30">30</a></span>
+<span class="normal"><a href="#__codelineno-1-31">31</a></span>
+<span class="normal"><a href="#__codelineno-1-32">32</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">obspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTCDateTime</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">obspy.clients.fdsn</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">obspy.geodetics</span><span class="w"> </span><span class="kn">import</span> <span class="n">locations2degrees</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">obspy.taup</span><span class="w"> </span><span class="kn">import</span> <span class="n">TauPyModel</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="n">gfz</span><span class="p">,</span> <span class="n">usgs</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;GFZ&quot;</span><span class="p">),</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;USGS&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="n">inv</span> <span class="o">=</span> <span class="n">gfz</span><span class="o">.</span><span class="n">get_stations</span><span class="p">(</span><span class="n">network</span><span class="o">=</span><span class="s2">&quot;9H&quot;</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="s2">&quot;HH?&quot;</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">&quot;response&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="n">inv</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;inventory_9H.xml&quot;</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;STATIONXML&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10"></a>
+<a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="n">stas</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span> <span class="k">for</span> <span class="n">net</span> <span class="ow">in</span> <span class="n">inv</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">net</span><span class="p">]</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="n">stas</span> <span class="o">=</span> <span class="n">stas</span><span class="p">[::</span><span class="mi">3</span><span class="p">]</span>                      <span class="c1"># one station of every three (~10 km); remove this line to use all of them</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="n">lat0</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">latitude</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">stas</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">stas</span><span class="p">)</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="n">lon0</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">longitude</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">stas</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">stas</span><span class="p">)</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15"></a>
+<a id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="n">cat</span> <span class="o">=</span> <span class="n">usgs</span><span class="o">.</span><span class="n">get_events</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="n">UTCDateTime</span><span class="p">(</span><span class="s2">&quot;2013-06-01&quot;</span><span class="p">),</span> <span class="n">endtime</span><span class="o">=</span><span class="n">UTCDateTime</span><span class="p">(</span><span class="s2">&quot;2015-06-01&quot;</span><span class="p">),</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17"></a>                      <span class="n">minmagnitude</span><span class="o">=</span><span class="mf">5.5</span><span class="p">,</span> <span class="n">latitude</span><span class="o">=</span><span class="n">lat0</span><span class="p">,</span> <span class="n">longitude</span><span class="o">=</span><span class="n">lon0</span><span class="p">,</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18"></a>                      <span class="n">minradius</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">maxradius</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="n">cat</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;catalog_9H.xml&quot;</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;QUAKEML&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20"></a>
+<a id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="n">model</span> <span class="o">=</span> <span class="n">TauPyModel</span><span class="p">(</span><span class="s2">&quot;iasp91&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22"></a><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="s2">&quot;data_9H&quot;</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23"></a><span class="k">for</span> <span class="n">ev</span> <span class="ow">in</span> <span class="n">cat</span><span class="p">:</span>
+<a id="__codelineno-1-24" name="__codelineno-1-24"></a>    <span class="n">o</span> <span class="o">=</span> <span class="n">ev</span><span class="o">.</span><span class="n">preferred_origin</span><span class="p">()</span> <span class="ow">or</span> <span class="n">ev</span><span class="o">.</span><span class="n">origins</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25"></a>    <span class="n">dist</span> <span class="o">=</span> <span class="n">locations2degrees</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">latitude</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">longitude</span><span class="p">,</span> <span class="n">lat0</span><span class="p">,</span> <span class="n">lon0</span><span class="p">)</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26"></a>    <span class="n">tp</span> <span class="o">=</span> <span class="n">o</span><span class="o">.</span><span class="n">time</span> <span class="o">+</span> <span class="n">model</span><span class="o">.</span><span class="n">get_travel_times</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">depth</span> <span class="o">/</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">dist</span><span class="p">,</span> <span class="p">[</span><span class="s2">&quot;P&quot;</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">time</span>
+<a id="__codelineno-1-27" name="__codelineno-1-27"></a>    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">stas</span><span class="p">:</span>
+<a id="__codelineno-1-28" name="__codelineno-1-28"></a>        <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29"></a>            <span class="n">st</span> <span class="o">=</span> <span class="n">gfz</span><span class="o">.</span><span class="n">get_waveforms</span><span class="p">(</span><span class="s2">&quot;9H&quot;</span><span class="p">,</span> <span class="n">s</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="s2">&quot;*&quot;</span><span class="p">,</span> <span class="s2">&quot;HH?&quot;</span><span class="p">,</span> <span class="n">tp</span> <span class="o">-</span> <span class="mi">180</span><span class="p">,</span> <span class="n">tp</span> <span class="o">+</span> <span class="mi">250</span><span class="p">)</span>
+<a id="__codelineno-1-30" name="__codelineno-1-30"></a>            <span class="n">st</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;data_9H/9H.</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">o</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y%m</span><span class="si">%d</span><span class="s1">T%H%M%S&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">.mseed&quot;</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;MSEED&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-31" name="__codelineno-1-31"></a>        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+<a id="__codelineno-1-32" name="__codelineno-1-32"></a>            <span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">code</span><span class="p">,</span> <span class="n">o</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>Rfs_Example
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python<span class="w"> </span>get_data.py
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">cd</span><span class="w"> </span>..
+</code></pre></div>
+<p>The script:</p>
+<ol>
+<li>Downloads the metadata of the network, <strong>with the instrument response</strong>, from GEOFON (<code>inventory_9H.xml</code>).</li>
+<li>Downloads from the USGS the catalog of the earthquakes of <strong>magnitude 5.5 or larger</strong> between <strong>30° and 90°</strong> from the centre of the profile, during the deployment (<code>catalog_9H.xml</code>).</li>
+<li>For every earthquake, computes the theoretical P arrival at the centre of the profile and downloads the window from 180 s before to 250 s after it, for every selected station (<code>data_9H</code>).</li>
+</ol>
+<p>The profile is only 170 km long, so the P wave reaches all the stations within a few tens of seconds of each other, and the window is wide enough for all of them. Some stations were not recording during some earthquakes: the script prints the error and continues.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Remove the line <code>stas = stas[::3]</code> to download the whole profile. The CCP image of Step 9 will be denser, at the cost of three times more data.</p>
+</div>
+<hr />
+<h2 id="step-3-create-a-project">Step 3: Create a project</h2>
+<p>As in the previous tutorials, the first step is to index the files in a <strong>project</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>surfquake<span class="w"> </span>project<span class="w"> </span>-d<span class="w"> </span>./Rfs_Example/data_9H<span class="w"> </span>-s<span class="w"> </span>./Rfs_Example/project<span class="w"> </span>-n<span class="w"> </span>rf.pkl
+</code></pre></div>
+<ul>
+<li><code>-d</code>: folder with the waveform files.</li>
+<li><code>-s</code>: folder where the project is saved.</li>
+<li><code>-n</code>: name of the project (the file name).</li>
+</ul>
+<p>The project is saved as <code>./Rfs_Example/project/rf.pkl</code>. <code>rf_cut</code> uses it to find, for every earthquake and station, the files that contain the P wave.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code>rf_cut</code> also accepts directly a folder of waveform files; then it builds the project on the fly. Saving the project first is faster when you cut the data several times with different parameters.</p>
+</div>
+<hr />
+<h2 id="step-4-the-map-of-the-events-and-the-stations">Step 4: The map of the events and the stations</h2>
+<p>Before computing anything, it is worth looking at the <strong>coverage</strong>: where the earthquakes are seen from the stations. Generate the template and edit it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>surfquake<span class="w"> </span>rf_map<span class="w"> </span>--generate<span class="w"> </span>./Rfs_Example/configs/cfg_map.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">&quot;inventory_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/inventory_9H.xml&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">&quot;catalog_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/catalog_9H.xml&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">&quot;output_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/events_map/rf_event_map.png&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">&quot;rf_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="nt">&quot;networks&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">&quot;stations&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="nt">&quot;min_distance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="nt">&quot;max_distance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">90.0</span><span class="p">,</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="nt">&quot;min_magnitude&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">5.5</span><span class="p">,</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="nt">&quot;color_by&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;depth&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="nt">&quot;projection&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;azimuthal_equidistant&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="nt">&quot;land_color&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#e8dcc4&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span><span class="nt">&quot;ocean_color&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;#cfe3f3&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="nt">&quot;resolution&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;110m&quot;</span><span class="p">,</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="nt">&quot;distance_circles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">150</span><span class="p">],</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">    </span><span class="nt">&quot;baz_rose&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">    </span><span class="nt">&quot;baz_bin&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">    </span><span class="nt">&quot;title&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="nt">&quot;show&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>surfquake<span class="w"> </span>rf_map<span class="w"> </span>-c<span class="w"> </span>./Rfs_Example/configs/cfg_map.json
+</code></pre></div>
+<p>The map uses an <strong>azimuthal equidistant projection</strong> centred on the centroid of the stations: the distance from the centre is the epicentral distance, and the direction is the <strong>back-azimuth</strong>, the direction from which the waves arrive. The shaded ring is the distance range used for receiver functions (30°–90°), the hypocentres are coloured by depth and sized by magnitude, and the rose diagram on the right counts the earthquakes in back-azimuth bins of 10°.</p>
+<p><img alt="Screenshot" src="../img/rf_event_map.png" /></p>
+<!-- IMAGE PLACEHOLDER: rf_event_map.png, azimuthal equidistant map of the 9H catalog with the back-azimuth rose. -->
+
+<p>The coverage is <strong>never uniform</strong>: large earthquakes happen mostly along the plate boundaries, so some back-azimuths have many earthquakes and others almost none. Look at the rose diagram. This matters: a receiver function sees the structure on the side of the station where the waves come from, so the directions without earthquakes are directions we cannot image.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Try <code>"projection": "orthographic"</code> for a globe view centred on the profile, or <code>"robinson"</code> for a global map. After Step 6, set <code>"rf_file"</code> to <code>./Rfs_Example/rfs/rfs.h5</code>: then only the earthquakes with at least one accepted receiver function are coloured, and the rose shows the coverage of the <strong>final</strong> dataset.</p>
+</div>
+<hr />
+<h2 id="step-5-cut-the-teleseismic-records">Step 5: Cut the teleseismic records</h2>
+<p><code>rf_cut</code> prepares, for every earthquake and every station, a clean three-component window around the P wave:</p>
+<ol>
+<li>Computes the P arrival time, the incidence angle and the ray parameter with TauP.</li>
+<li>Reads the waveforms from the project and merges them.</li>
+<li>Rejects windows with gaps or incomplete data.</li>
+<li>Removes the instrument response.</li>
+<li>Rotates the components to Z, N, E with the orientation in the metadata (needed for components 1/2, as in ocean-bottom seismometers).</li>
+<li>Resamples the data.</li>
+<li>Measures the <strong>signal-to-noise ratio</strong> (SNR) on the vertical component and rejects the noisy windows.</li>
+<li>Writes the Z, N, E windows to an HDF5 file.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>surfquake<span class="w"> </span>rf_cut<span class="w"> </span>--generate<span class="w"> </span>./Rfs_Example/configs/cfg_cut.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="nt">&quot;data&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/project/rf.pkl&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="nt">&quot;inventory_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/inventory_9H.xml&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="nt">&quot;catalog_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/catalog_9H.xml&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="nt">&quot;fdsn&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">        </span><span class="nt">&quot;client&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">        </span><span class="nt">&quot;starttime&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2020-01-01T00:00:00&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">        </span><span class="nt">&quot;endtime&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2021-01-01T00:00:00&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">        </span><span class="nt">&quot;min_magnitude&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">5.5</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">    </span><span class="nt">&quot;output_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/cut/rf_events.h5&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">    </span><span class="nt">&quot;networks&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w">    </span><span class="nt">&quot;stations&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;*&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w">    </span><span class="nt">&quot;channel_priority&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;HH&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;BH&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;EH&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;SH&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;HN&quot;</span><span class="p">],</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w">    </span><span class="nt">&quot;phase&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;P&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="w">    </span><span class="nt">&quot;earth_model&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;iasp91&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="w">    </span><span class="nt">&quot;min_distance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="w">    </span><span class="nt">&quot;max_distance&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">90.0</span><span class="p">,</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="w">    </span><span class="nt">&quot;min_magnitude&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">5.5</span><span class="p">,</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="w">    </span><span class="nt">&quot;max_magnitude&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="w">    </span><span class="nt">&quot;min_depth&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="w">    </span><span class="nt">&quot;max_depth&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">800.0</span><span class="p">,</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a><span class="w">    </span><span class="nt">&quot;time_before&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span>
+<a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a><span class="w">    </span><span class="nt">&quot;time_after&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">90.0</span><span class="p">,</span>
+<a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a><span class="w">    </span><span class="nt">&quot;noise_window&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">60.0</span><span class="p">,</span>
+<a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a><span class="w">    </span><span class="nt">&quot;noise_gap_before_phase&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span>
+<a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a><span class="w">    </span><span class="nt">&quot;snr_signal_window&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">20.0</span><span class="p">,</span>
+<a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a><span class="w">    </span><span class="nt">&quot;snr_freqmin&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span>
+<a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a><span class="w">    </span><span class="nt">&quot;snr_freqmax&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
+<a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a><span class="w">    </span><span class="nt">&quot;min_snr&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
+<a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a><span class="w">    </span><span class="nt">&quot;remove_response&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a><span class="w">    </span><span class="nt">&quot;units&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;VEL&quot;</span><span class="p">,</span>
+<a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a><span class="w">    </span><span class="nt">&quot;pre_filt&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-8-34" name="__codelineno-8-34" href="#__codelineno-8-34"></a><span class="w">    </span><span class="nt">&quot;water_level&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">90.0</span><span class="p">,</span>
+<a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a><span class="w">    </span><span class="nt">&quot;sampling_rate&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">20.0</span>
+<a id="__codelineno-8-36" name="__codelineno-8-36" href="#__codelineno-8-36"></a><span class="p">}</span>
+</code></pre></div>
+<p>The most important parameters:</p>
+<ul>
+<li><strong>catalog_file</strong>: the QuakeML catalog. Since we give one, the <code>fdsn</code> block is not used (<code>client</code> is null).</li>
+<li><strong>earth_model</strong>: the model for the travel times. <code>iasp91</code> is fine for teleseismic P waves.</li>
+<li><strong>min_distance, max_distance = 30°, 90°</strong>: closer than 30° the P waves are complicated by the triplications of the upper mantle; beyond 90° they diffract along the core.</li>
+<li><strong>time_before, time_after = 30 s, 90 s</strong>: the window around the P wave. <code>time_after</code> must contain the multiples of the Moho, so 60 s is the minimum.</li>
+<li><strong>noise_window, noise_gap_before_phase, snr_signal_window</strong>: the SNR is the RMS of the vertical component in the 20 s after the P wave divided by the RMS of a 60 s noise window that ends 10 s before the P wave, both filtered between <code>snr_freqmin</code> and <code>snr_freqmax</code>.</li>
+<li><strong>min_snr = 2</strong>: windows with a lower SNR are not written.</li>
+<li><strong>remove_response = true</strong>, <strong>units = VEL</strong>, <strong>water_level = 90</strong>: the instrument response is removed and the data converted to velocity. <code>pre_filt = null</code> uses a pre-filter adapted to each sampling rate.</li>
+<li><strong>sampling_rate = 20 Hz</strong>: receiver functions only use frequencies below 1–2 Hz, so 20 Hz is plenty and makes the next steps faster.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>surfquake<span class="w"> </span>rf_cut<span class="w"> </span>-c<span class="w"> </span>./Rfs_Example/configs/cfg_cut.json
+</code></pre></div>
+<p>The terminal prints every earthquake and, for every station, <code>OK</code> with the distance, back-azimuth and SNR, or the reason why the window was skipped (no data, gaps, low SNR...).</p>
+<p>The output, <code>rf_events.h5</code>, has one group per station (<code>9H.TR03</code>, <code>9H.TR08</code>...) and one dataset per earthquake, named by its origin time (for example <code>20140401T234647</code>). This <strong>event id</strong> is the name we use later to reject receiver functions by hand.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you run <code>rf_cut</code> again on the same output file, the windows that are cut again are replaced and the others are kept.</p>
+</div>
+<hr />
+<h2 id="step-6-compute-the-receiver-functions">Step 6: Compute the receiver functions</h2>
+<p><code>rf_compute</code> rotates every window to Z, R, T (vertical, radial and transverse) using the back-azimuth, deconvolves the radial and the transverse components by the vertical one, and checks the quality of every receiver function.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>surfquake<span class="w"> </span>rf_compute<span class="w"> </span>--generate<span class="w"> </span>./Rfs_Example/configs/cfg_compute.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">{</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="nt">&quot;input_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/cut/rf_events.h5&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="nt">&quot;output_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/rfs/rfs.h5&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="nt">&quot;stations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="nt">&quot;rotation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ZRT&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="nt">&quot;components&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">    </span><span class="nt">&quot;method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;iterative&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">    </span><span class="nt">&quot;gauss&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">    </span><span class="nt">&quot;w0&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">    </span><span class="nt">&quot;time_shift&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">    </span><span class="nt">&quot;water_level&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">    </span><span class="nt">&quot;max_iterations&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">    </span><span class="nt">&quot;min_error_change&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.001</span><span class="p">,</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">    </span><span class="nt">&quot;normalize&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;max&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">    </span><span class="nt">&quot;taper&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="w">    </span><span class="nt">&quot;prefilter&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="w">        </span><span class="nt">&quot;freqmin&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a><span class="w">        </span><span class="nt">&quot;freqmax&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a><span class="w">        </span><span class="nt">&quot;corners&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-11-21" name="__codelineno-11-21" href="#__codelineno-11-21"></a><span class="w">    </span><span class="nt">&quot;qc&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-22" name="__codelineno-11-22" href="#__codelineno-11-22"></a><span class="w">        </span><span class="nt">&quot;min_snr&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
+<a id="__codelineno-11-23" name="__codelineno-11-23" href="#__codelineno-11-23"></a><span class="w">        </span><span class="nt">&quot;check_p_peak&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-11-24" name="__codelineno-11-24" href="#__codelineno-11-24"></a><span class="w">        </span><span class="nt">&quot;p_peak_window&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
+<a id="__codelineno-11-25" name="__codelineno-11-25" href="#__codelineno-11-25"></a><span class="w">        </span><span class="nt">&quot;max_later_amp&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<a id="__codelineno-11-26" name="__codelineno-11-26" href="#__codelineno-11-26"></a><span class="w">        </span><span class="nt">&quot;min_fit&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">50.0</span>
+<a id="__codelineno-11-27" name="__codelineno-11-27" href="#__codelineno-11-27"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-11-28" name="__codelineno-11-28" href="#__codelineno-11-28"></a><span class="w">    </span><span class="nt">&quot;reject_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-11-29" name="__codelineno-11-29" href="#__codelineno-11-29"></a><span class="w">    </span><span class="nt">&quot;plot&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-11-30" name="__codelineno-11-30" href="#__codelineno-11-30"></a><span class="w">    </span><span class="nt">&quot;plot_dir&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
+<a id="__codelineno-11-31" name="__codelineno-11-31" href="#__codelineno-11-31"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>rotation = ZRT</strong>, <strong>components = null</strong>: the radial (R) and transverse (T) receiver functions are computed. The radial one is the main one; the transverse one is used to check the results.</li>
+<li><strong>method = iterative</strong>: the iterative time-domain deconvolution builds the receiver function as a sum of Gaussian pulses, adding one pulse at a time where it best explains the radial component, until the fit stops improving (<code>min_error_change</code>) or after <code>max_iterations</code> pulses. It is more stable than the water-level method with noisy data.</li>
+<li><strong>gauss = 1.0 Hz</strong>: the width of the Gaussian pulses. Higher values give sharper pulses and more detail, but also more noise. (The classic parameter <em>a</em> = 2.5 of other programs corresponds to <code>gauss</code> = 0.56 Hz.)</li>
+<li><strong>time_shift = 5 s</strong>: the receiver function starts 5 s before the direct P.</li>
+<li><strong>normalize = max</strong>: every receiver function is divided by the maximum of its radial component, so they can be compared.</li>
+</ul>
+<p>The automatic quality control (<code>qc</code>) rejects a receiver function when:</p>
+<ul>
+<li>its SNR is below <strong>min_snr</strong>;</li>
+<li>the largest pulse within <strong>p_peak_window</strong> = 2 s of <span class="arithmatex">\(t = 0\)</span> (the direct P) is <strong>negative</strong> (<code>check_p_peak</code>);</li>
+<li>a later pulse is larger than the direct P (<strong>max_later_amp</strong> = 1.0);</li>
+<li>the iterative deconvolution explains less than <strong>min_fit</strong> = 50% of the radial component.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>surfquake<span class="w"> </span>rf_compute<span class="w"> </span>-c<span class="w"> </span>./Rfs_Example/configs/cfg_compute.json
+</code></pre></div>
+<p>The terminal prints, for every station, how many receiver functions were computed and how many were accepted. The rejected ones are <strong>not deleted</strong>: they stay in <code>rfs.h5</code> with the flag <code>accepted = false</code> and the reason in <code>reject_reason</code>. At the end, one figure per station is written to <code>./Rfs_Example/rfs/rf_figures</code>.</p>
+<p>In our run, 375 of the 798 receiver functions of the 13 stations were accepted. The station with the best record, TR41 at the northern end of the profile, kept 68 of 85, while TR03, at the southern end, kept only 9 of 56. Why so many rejections? You can list the reasons with a few lines of Python:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-13-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-13-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-13-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-13-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-13-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-13-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-13-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-13-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-13-10">10</a></span>
+<span class="normal"><a href="#__codelineno-13-11">11</a></span>
+<span class="normal"><a href="#__codelineno-13-12">12</a></span>
+<span class="normal"><a href="#__codelineno-13-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">h5py</span><span class="o">,</span><span class="w"> </span><span class="nn">collections</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2"></a>
+<a id="__codelineno-13-3" name="__codelineno-13-3"></a><span class="n">reasons</span> <span class="o">=</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">()</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4"></a><span class="k">with</span> <span class="n">h5py</span><span class="o">.</span><span class="n">File</span><span class="p">(</span><span class="s2">&quot;./Rfs_Example/rfs/rfs.h5&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">h5</span><span class="p">:</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5"></a>    <span class="k">for</span> <span class="n">sta</span> <span class="ow">in</span> <span class="n">h5</span><span class="p">:</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6"></a>        <span class="k">for</span> <span class="n">ev</span> <span class="ow">in</span> <span class="n">h5</span><span class="p">[</span><span class="n">sta</span><span class="p">]:</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7"></a>            <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">h5</span><span class="p">[</span><span class="n">sta</span><span class="p">][</span><span class="n">ev</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">&quot;reject_reason&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;; &quot;</span><span class="p">):</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8"></a>                <span class="k">if</span> <span class="n">r</span><span class="p">:</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9"></a>                    <span class="n">words</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10"></a>                    <span class="c1"># &quot;fit 42% &lt; 50%&quot; -&gt; &quot;fit&quot;; &quot;later arrivals 1.3 x direct P&quot; -&gt; &quot;later arrivals&quot;</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11"></a>                    <span class="n">key</span> <span class="o">=</span> <span class="n">words</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">words</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;fit&quot;</span><span class="p">,</span> <span class="s2">&quot;snr&quot;</span><span class="p">)</span> <span class="k">else</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12"></a>                    <span class="n">reasons</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">reasons</span><span class="o">.</span><span class="n">most_common</span><span class="p">())</span>
+</code></pre></div></td></tr></table></div>
+<p>The most common reason, by far, is <strong>later arrivals larger than the direct P</strong> (321 cases), followed by a <strong>poor fit</strong> of the iterative deconvolution (192) and a <strong>negative direct P</strong> (160). A receiver function can fail more than one check. At TR03, TR15 and TR18, the median ratio between the largest later pulse and the direct P is above 1: this is typical of stations on sediments, where strong reverberations in the soft shallow layers follow the P wave. For those stations the default <code>max_later_amp = 1.0</code> is too strict. We come back to this in Step 7.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>If the receiver functions show a delayed, small or negative direct P at most stations, check the metadata first: a wrong orientation of the horizontal components or a wrong polarity of the vertical one produces exactly these symptoms.</p>
+</div>
+<hr />
+<h2 id="step-7-record-sections-stacks-and-the-reject-file">Step 7: Record sections, stacks and the reject file</h2>
+<p><code>rf_compute</code> already wrote one figure per station. <code>rf_plot</code> draws the same figures with other options:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>surfquake<span class="w"> </span>rf_plot<span class="w"> </span>--generate<span class="w"> </span>./Rfs_Example/configs/cfg_plot.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">{</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="nt">&quot;input_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/rfs/rfs.h5&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="nt">&quot;output_dir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/rfs/rf_figures&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="nt">&quot;stations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="nt">&quot;sort_by&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;baz&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">    </span><span class="nt">&quot;bin_size&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">    </span><span class="nt">&quot;overlap&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">    </span><span class="nt">&quot;moveout&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">    </span><span class="nt">&quot;ref_slowness&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">6.4</span><span class="p">,</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">    </span><span class="nt">&quot;vp&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">6.3</span><span class="p">,</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">    </span><span class="nt">&quot;vpvs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.73</span><span class="p">,</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">    </span><span class="nt">&quot;tmin&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">-5.0</span><span class="p">,</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="w">    </span><span class="nt">&quot;tmax&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="w">    </span><span class="nt">&quot;show_rejected&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="w">    </span><span class="nt">&quot;scale&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="w">    </span><span class="nt">&quot;format&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;png&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="w">    </span><span class="nt">&quot;show&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>surfquake<span class="w"> </span>rf_plot<span class="w"> </span>-c<span class="w"> </span>./Rfs_Example/configs/cfg_plot.json
+</code></pre></div>
+<p>Every figure has three panels:</p>
+<ol>
+<li><strong>Left</strong>: all the radial receiver functions, sorted by back-azimuth (<code>sort_by = baz</code>). The accepted ones are filled (blue positive, red negative); the rejected ones are drawn in grey.</li>
+<li><strong>Centre</strong>: the transverse receiver functions, with the same scale as the radial ones.</li>
+<li><strong>Right</strong>: the <strong>stacks</strong> of the accepted receiver functions in back-azimuth bins of 10° (<code>bin_size</code>), with the number of receiver functions of each bin, and on top the stack of all of them.</li>
+</ol>
+<p>Before stacking, the receiver functions are corrected for <strong>moveout</strong> (<code>moveout = true</code>): the delay of Ps grows slightly with the ray parameter (with the distance of the earthquake), so every receiver function is stretched to the delays it would have with a reference ray parameter of 6.4 s/° (<code>ref_slowness</code>), using a crust with <code>vp</code> = 6.3 km/s and <code>vpvs</code> = 1.73.</p>
+<p><img alt="Screenshot" src="../img/rf_section_TR41.png" /></p>
+<!-- IMAGE PLACEHOLDER: rf_9H.TR41.png, record section of TR41 sorted by back-azimuth, transverse RFs and back-azimuth stacks. -->
+
+<p>How to read it:</p>
+<ul>
+<li>The <strong>direct P</strong> is the positive pulse at <span class="arithmatex">\(t = 0\)</span>.</li>
+<li>The <strong>Moho Ps</strong> is a positive pulse, coherent from one receiver function to the next, a few seconds later. Look for it in the full stack on top of the right panel.</li>
+<li>The <strong>multiples</strong> PpPs (positive) and PpSs+PsPs (negative) arrive about 3 and 4 times later than Ps. They are weaker and often hidden in the noise.</li>
+<li>If the structure under the station is flat and isotropic, the transverse receiver functions are small. Large transverse pulses that change polarity with the back-azimuth indicate <strong>dipping interfaces</strong> or <strong>anisotropy</strong>.</li>
+</ul>
+<p>To sort the receiver functions by distance instead, change these keys in <code>cfg_plot.json</code> and run it again:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nt">&quot;output_dir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/rfs/rf_figures_distance&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="nt">&quot;sort_by&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;distance&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="nt">&quot;bin_size&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="nt">&quot;overlap&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">2.5</span>
+</code></pre></div>
+<p>With <code>overlap = 2.5</code>, every 5° bin is widened by 2.5° at each side, so consecutive bins share receiver functions and the stacks are smoother.</p>
+<h3 id="rejecting-receiver-functions-by-hand">Rejecting receiver functions by hand</h3>
+<p>The automatic control never catches everything. When you find a receiver function that is clearly wrong (a glitch, another earthquake inside the window...), write it in a text file, <code>./Rfs_Example/configs/reject.txt</code>, with its station and event id. The event ids below are only examples of the format: take the real ones from your figures or from <code>rfs.h5</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a># one receiver function
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>9H.TR26 20140401T234647
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a># a whole station
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>9H.TR32
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a># one earthquake at every station
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>20131025T171019
+</code></pre></div>
+<p>Then set <code>"reject_file": "./Rfs_Example/configs/reject.txt"</code> in <code>cfg_compute.json</code> and run <code>rf_compute</code> again. It takes a few seconds: the waveforms are not read again.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For the stations on sediments (TR03, TR15, TR18), try <code>"max_later_amp": 1.5</code> (or <code>null</code> to disable this check), <code>"gauss": 0.5</code> and a pre-filter <code>"prefilter": {"freqmin": 0.05, "freqmax": 1.0, "corners": 2}</code>. Lower frequencies are less sensitive to the reverberations of the shallow layers. Compare the figures before and after.</p>
+</div>
+<hr />
+<h2 id="step-8-crustal-thickness-and-vpvs-with-h-k-stacking">Step 8: Crustal thickness and Vp/Vs with H-k stacking</h2>
+<p>The delays of Ps, PpPs and PpSs+PsPs (Step 1) depend on the crustal thickness <span class="arithmatex">\(H\)</span> and on <span class="arithmatex">\(k = V_p/V_s\)</span>. The <strong>H-k stacking</strong> (<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/1999JB900322" rel="noopener noreferrer" target="_blank">Zhu and Kanamori, 2000</a>) tries every pair <span class="arithmatex">\((H, k)\)</span> of a grid: for each pair it computes the three delays of every receiver function and sums the amplitudes at those delays,</p>
+<div class="arithmatex">\[
+s(H,k) = w_1\, r(t_{Ps}) + w_2\, r(t_{PpPs}) - w_3\, r(t_{PpSs+PsPs})
+\]</div>
+<p>(the last phase is negative, so its amplitude is subtracted). The pair that maximizes <span class="arithmatex">\(s\)</span> is the solution. Using the three phases removes most of the trade-off between <span class="arithmatex">\(H\)</span> and <span class="arithmatex">\(k\)</span> that a single Ps delay would have. surfquake also weights each term by its <strong>semblance</strong> (<a href="https://www.sciencedirect.com/science/article/pii/S0040195106001478" rel="noopener noreferrer" target="_blank">Eaton et al., 2006</a>), which down-weights the delays where the receiver functions disagree.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>surfquake<span class="w"> </span>rf_hk<span class="w"> </span>--generate<span class="w"> </span>./Rfs_Example/configs/cfg_hk.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="p">{</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="nt">&quot;input_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/rfs/rfs.h5&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span><span class="nt">&quot;output_dir&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/hk&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">    </span><span class="nt">&quot;stations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">    </span><span class="nt">&quot;vp&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">6.3</span><span class="p">,</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">    </span><span class="nt">&quot;H_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">20.0</span><span class="p">,</span><span class="w"> </span><span class="mf">60.0</span><span class="p">],</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">    </span><span class="nt">&quot;k_range&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.6</span><span class="p">,</span><span class="w"> </span><span class="mf">1.9</span><span class="p">],</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">    </span><span class="nt">&quot;H_points&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="w">    </span><span class="nt">&quot;k_points&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="w">    </span><span class="nt">&quot;weights&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w"> </span><span class="mf">0.25</span><span class="p">],</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">    </span><span class="nt">&quot;semblance_weighting&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="w">    </span><span class="nt">&quot;n_bootstrap&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="w">    </span><span class="nt">&quot;min_rfs&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="w">    </span><span class="nt">&quot;plot&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="w">    </span><span class="nt">&quot;map&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>vp = 6.3 km/s</strong>: the average P velocity of the crust. It is fixed, and <span class="arithmatex">\(H\)</span> depends on it: a faster crust gives a thicker <span class="arithmatex">\(H\)</span>. <span class="arithmatex">\(k\)</span> depends much less on it.</li>
+<li><strong>H_range, k_range</strong>: the grid, from 20 to 60 km and from 1.6 to 1.9, with 200 × 200 points.</li>
+<li><strong>weights = [0.5, 0.25, 0.25]</strong>: the weights <span class="arithmatex">\(w_1, w_2, w_3\)</span> of Ps, PpPs and PpSs+PsPs.</li>
+<li><strong>n_bootstrap = 200</strong>: the stack is repeated 200 times with random resamples of the receiver functions; the standard deviation of the 200 solutions is the uncertainty.</li>
+<li><strong>min_rfs = 3</strong>: stations with fewer accepted receiver functions are skipped.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>surfquake<span class="w"> </span>rf_hk<span class="w"> </span>-c<span class="w"> </span>./Rfs_Example/configs/cfg_hk.json
+</code></pre></div>
+<p>The terminal prints <span class="arithmatex">\(H\)</span> and <span class="arithmatex">\(k\)</span> with their uncertainties for every station, and the folder <code>hk</code> contains:</p>
+<ul>
+<li><code>hk_results.csv</code>: the table of results (station, coordinates, number of receiver functions, <span class="arithmatex">\(H\)</span>, <span class="arithmatex">\(k\)</span>, the limits of the uncertainty region and the bootstrap standard deviations).</li>
+<li><code>hk_9H.TRxx.png</code>: one figure per station.</li>
+<li><code>hk_map.png</code>: a map of the crustal thickness.</li>
+</ul>
+<p><img alt="Screenshot" src="../img/rf_hk_TR41.png" /></p>
+<!-- IMAGE PLACEHOLDER: hk_9H.TR41.png, RFs with predicted Ps/PpPs/PpSs lines and the H-k surface. -->
+
+<p>On the left of each figure, the receiver functions are drawn with the delays predicted by the solution: Ps (green), PpPs (magenta) and PpSs+PsPs (cyan). If the solution is good, the lines follow the pulses of the receiver functions. On the right, the H-k surface shows the maximum (cross), the uncertainty region (white contour) and the bootstrap solutions (black dots).</p>
+<p>How to judge a result:</p>
+<ul>
+<li>A <strong>single, compact maximum</strong> and a small bootstrap cloud: a reliable result.</li>
+<li>An <strong>elongated maximum</strong>, along a line in the H-k plane: the multiples are weak, and <span class="arithmatex">\(H\)</span> and <span class="arithmatex">\(k\)</span> trade off. <span class="arithmatex">\(H\)</span> may still be reasonable, but <span class="arithmatex">\(k\)</span> is not constrained.</li>
+<li>Several maxima, or a maximum at the <strong>edge of the grid</strong>: the station needs more or better receiver functions, or the crust is not a simple layer (sediments, a gradual Moho, a dipping Moho). Do not interpret it.</li>
+</ul>
+<p><img alt="Screenshot" src="../img/rf_hk_map.png" /></p>
+<!-- IMAGE PLACEHOLDER: hk_map.png, crustal thickness along the profile. -->
+
+<!-- Optional: add here a table with H and Vp/Vs of each station copied from hk_results.csv. -->
+
+<hr />
+<h2 id="step-9-imaging-the-profile-with-ccp-stacking">Step 9: Imaging the profile with CCP stacking</h2>
+<p>H-k stacking gives one number per station. Along a dense profile like TRANSCORBE we can do better: <strong>Common Conversion Point</strong> (CCP) stacking (<a href="https://agupubs.onlinelibrary.wiley.com/doi/10.1029/97JB00084" rel="noopener noreferrer" target="_blank">Dueker and Sheehan, 1997</a>) converts every receiver function from time to <strong>depth</strong> along its ray, and places each amplitude at the point where the conversion happened. Every point of a 3D grid then averages the receiver functions of all the rays that cross it.</p>
+<ol>
+<li>For every receiver function, the ray is followed downwards in a 1D model (<code>earth_model</code>), step by step. At each depth, surfquake computes the Ps delay and the horizontal distance from the station to the conversion point, in the direction of the earthquake.</li>
+<li>The amplitude of the receiver function at that delay is assigned to the conversion point and spread over the grid nodes inside the <strong>Fresnel zone</strong>, of radius <span class="arithmatex">\(r = \sqrt{z\, V_s\, T}\)</span>, which grows with depth.</li>
+<li>Every node averages its contributions, with Gaussian weights (<code>weighted mean</code>).</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>surfquake<span class="w"> </span>rf_ccp<span class="w"> </span>--generate<span class="w"> </span>./Rfs_Example/configs/cfg_ccp.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="p">{</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="nt">&quot;input_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/rfs/rfs.h5&quot;</span><span class="p">,</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span><span class="nt">&quot;output_file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;./Rfs_Example/ccp_stacking/ccp_stack.h5&quot;</span><span class="p">,</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">    </span><span class="nt">&quot;stations&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">    </span><span class="nt">&quot;earth_model&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;iasp91&quot;</span><span class="p">,</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">    </span><span class="nt">&quot;region&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">    </span><span class="nt">&quot;margin_deg&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="w">    </span><span class="nt">&quot;dlon&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="w">    </span><span class="nt">&quot;dlat&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="w">    </span><span class="nt">&quot;dz&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="w">    </span><span class="nt">&quot;max_depth&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">70.0</span><span class="p">,</span>
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="w">    </span><span class="nt">&quot;stacking&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;weighted mean&quot;</span><span class="p">,</span>
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="w">    </span><span class="nt">&quot;fresnel_period&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="w">    </span><span class="nt">&quot;min_hits&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a><span class="w">    </span><span class="nt">&quot;profiles&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-23-16" name="__codelineno-23-16" href="#__codelineno-23-16"></a><span class="w">        </span><span class="p">{</span>
+<a id="__codelineno-23-17" name="__codelineno-23-17" href="#__codelineno-23-17"></a><span class="w">            </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;TRANSCORBE&quot;</span><span class="p">,</span>
+<a id="__codelineno-23-18" name="__codelineno-23-18" href="#__codelineno-23-18"></a><span class="w">            </span><span class="nt">&quot;start&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-1.4</span><span class="p">,</span><span class="w"> </span><span class="mf">37.53</span><span class="p">],</span>
+<a id="__codelineno-23-19" name="__codelineno-23-19" href="#__codelineno-23-19"></a><span class="w">            </span><span class="nt">&quot;end&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">-2.95</span><span class="p">,</span><span class="w"> </span><span class="mf">38.32</span><span class="p">],</span>
+<a id="__codelineno-23-20" name="__codelineno-23-20" href="#__codelineno-23-20"></a><span class="w">            </span><span class="nt">&quot;npts&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span>
+<a id="__codelineno-23-21" name="__codelineno-23-21" href="#__codelineno-23-21"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-23-22" name="__codelineno-23-22" href="#__codelineno-23-22"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-23-23" name="__codelineno-23-23" href="#__codelineno-23-23"></a><span class="w">    </span><span class="nt">&quot;depth_slices&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">35</span><span class="p">],</span>
+<a id="__codelineno-23-24" name="__codelineno-23-24" href="#__codelineno-23-24"></a><span class="w">    </span><span class="nt">&quot;plot&quot;</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<a id="__codelineno-23-25" name="__codelineno-23-25" href="#__codelineno-23-25"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>earth_model = iasp91</strong>: the velocities used to convert time into depth. With a local crustal model the depths are more accurate.</li>
+<li><strong>region = null</strong>, <strong>margin_deg = 0.5</strong>: the grid covers the stations plus 0.5° on each side.</li>
+<li><strong>dlon, dlat = 0.02°</strong> (about 2 km) and <strong>dz = 0.5 km</strong>: the grid spacing. The stations of our profile are about 10 km apart, so 2 km is enough.</li>
+<li><strong>max_depth = 70 km</strong>: enough for the Moho.</li>
+<li><strong>fresnel_period = 1 s</strong>: the period <span class="arithmatex">\(T\)</span> of the Fresnel zone. Longer periods give smoother images.</li>
+<li><strong>min_hits = 10</strong>: nodes crossed by fewer than 10 rays are left blank. Without this, the edges of the image, crossed by only one or two rays, show strong amplitudes that mean nothing.</li>
+<li><strong>profiles</strong>: the vertical sections to plot. Our profile goes from the south-eastern end (TR03, at −1.52°, 37.59°) to the north-western end (TR41, at −2.83°, 38.26°), a little longer at both ends. The coordinates are <strong>[longitude, latitude]</strong>.</li>
+<li><strong>depth_slices</strong>: horizontal slices at 30 and 35 km.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>surfquake<span class="w"> </span>rf_ccp<span class="w"> </span>-c<span class="w"> </span>./Rfs_Example/configs/cfg_ccp.json
+</code></pre></div>
+<p>The volume is saved in <code>ccp_stack.h5</code> and the figures in <code>ccp_stacking/ccp_figures</code>.</p>
+<p><img alt="Screenshot" src="../img/rf_ccp_profile.png" /></p>
+<!-- IMAGE PLACEHOLDER: ccp_profile_TRANSCORBE.png, CCP section along the profile, stations marked on top. -->
+
+<p>Blue (positive) means a velocity <strong>increase</strong> with depth, like the Moho; red (negative) a decrease. The stations are marked on top. Near the surface every station shows a blue cone: it is the direct P, mapped to the first kilometres. Below it, look for a positive band that is <strong>continuous from one station to the next</strong>: that is the Moho. Isolated blobs, seen by a few rays only, should not be interpreted.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The coordinates of the profiles are <strong>[longitude, latitude]</strong>. If a profile does not cross the grid, <code>rf_ccp</code> prints a warning with the limits of the grid, and the figure is blank.</p>
+</div>
+<p>The CCP volume does not need to be computed again to draw other profiles or slices. Change <code>profiles</code> or <code>depth_slices</code> and run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>surfquake<span class="w"> </span>rf_ccp<span class="w"> </span>-c<span class="w"> </span>./Rfs_Example/configs/cfg_ccp.json<span class="w"> </span>--plot_only
+</code></pre></div>
+<p><img alt="Screenshot" src="../img/rf_ccp_slice.png" /></p>
+<!-- IMAGE PLACEHOLDER: ccp_depth_30km.png, depth slice at 30 km. -->
+
+<hr />
+<h2 id="step-10-receiver-functions-from-python">Step 10: Receiver functions from Python</h2>
+<p>The same can be done from a Python script, using the library and the same JSON config files. Create a file named <code>run_rf.py</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-26-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-26-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-26-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-26-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-26-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-26-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-26-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-26-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-26-10">10</a></span>
+<span class="normal"><a href="#__codelineno-26-11">11</a></span>
+<span class="normal"><a href="#__codelineno-26-12">12</a></span>
+<span class="normal"><a href="#__codelineno-26-13">13</a></span>
+<span class="normal"><a href="#__codelineno-26-14">14</a></span>
+<span class="normal"><a href="#__codelineno-26-15">15</a></span>
+<span class="normal"><a href="#__codelineno-26-16">16</a></span>
+<span class="normal"><a href="#__codelineno-26-17">17</a></span>
+<span class="normal"><a href="#__codelineno-26-18">18</a></span>
+<span class="normal"><a href="#__codelineno-26-19">19</a></span>
+<span class="normal"><a href="#__codelineno-26-20">20</a></span>
+<span class="normal"><a href="#__codelineno-26-21">21</a></span>
+<span class="normal"><a href="#__codelineno-26-22">22</a></span>
+<span class="normal"><a href="#__codelineno-26-23">23</a></span>
+<span class="normal"><a href="#__codelineno-26-24">24</a></span>
+<span class="normal"><a href="#__codelineno-26-25">25</a></span>
+<span class="normal"><a href="#__codelineno-26-26">26</a></span>
+<span class="normal"><a href="#__codelineno-26-27">27</a></span>
+<span class="normal"><a href="#__codelineno-26-28">28</a></span>
+<span class="normal"><a href="#__codelineno-26-29">29</a></span>
+<span class="normal"><a href="#__codelineno-26-30">30</a></span>
+<span class="normal"><a href="#__codelineno-26-31">31</a></span>
+<span class="normal"><a href="#__codelineno-26-32">32</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.receiver_functions.cut</span><span class="w"> </span><span class="kn">import</span> <span class="n">RFCutter</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.receiver_functions.rf_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">RFComputer</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.receiver_functions.rf_plot</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_from_config</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.receiver_functions.hk</span><span class="w"> </span><span class="kn">import</span> <span class="n">HKRunner</span><span class="p">,</span> <span class="n">read_hk_results</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.receiver_functions.ccp</span><span class="w"> </span><span class="kn">import</span> <span class="n">CCPRunner</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.receiver_functions.rf_map</span><span class="w"> </span><span class="kn">import</span> <span class="n">plot_event_map</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.receiver_functions.rf_utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_rf_file</span>
+<a id="__codelineno-26-9" name="__codelineno-26-9"></a>
+<a id="__codelineno-26-10" name="__codelineno-26-10"></a><span class="n">configs</span> <span class="o">=</span> <span class="s2">&quot;./Rfs_Example/configs&quot;</span>
+<a id="__codelineno-26-11" name="__codelineno-26-11"></a>
+<a id="__codelineno-26-12" name="__codelineno-26-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<a id="__codelineno-26-13" name="__codelineno-26-13"></a>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">configs</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<a id="__codelineno-26-14" name="__codelineno-26-14"></a>        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<a id="__codelineno-26-15" name="__codelineno-26-15"></a>
+<a id="__codelineno-26-16" name="__codelineno-26-16"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<a id="__codelineno-26-17" name="__codelineno-26-17"></a>
+<a id="__codelineno-26-18" name="__codelineno-26-18"></a>    <span class="n">plot_event_map</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;cfg_map.json&quot;</span><span class="p">))</span>          <span class="c1"># map of events and stations</span>
+<a id="__codelineno-26-19" name="__codelineno-26-19"></a>    <span class="n">RFCutter</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;cfg_cut.json&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>          <span class="c1"># cut the windows</span>
+<a id="__codelineno-26-20" name="__codelineno-26-20"></a>    <span class="n">RFComputer</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;cfg_compute.json&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>    <span class="c1"># receiver functions + QC</span>
+<a id="__codelineno-26-21" name="__codelineno-26-21"></a>    <span class="n">plot_from_config</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;cfg_plot.json&quot;</span><span class="p">))</span>       <span class="c1"># record sections and stacks</span>
+<a id="__codelineno-26-22" name="__codelineno-26-22"></a>
+<a id="__codelineno-26-23" name="__codelineno-26-23"></a>    <span class="c1"># The receiver functions can be read directly</span>
+<a id="__codelineno-26-24" name="__codelineno-26-24"></a>    <span class="n">info</span><span class="p">,</span> <span class="n">stations</span> <span class="o">=</span> <span class="n">read_rf_file</span><span class="p">(</span><span class="s2">&quot;./Rfs_Example/rfs/rfs.h5&quot;</span><span class="p">,</span> <span class="n">accepted_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-26-25" name="__codelineno-26-25"></a>    <span class="k">for</span> <span class="n">sta</span><span class="p">,</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">stations</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-26-26" name="__codelineno-26-26"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">sta</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s2">&quot;rfs&quot;</span><span class="p">]),</span> <span class="s2">&quot;accepted receiver functions&quot;</span><span class="p">)</span>
+<a id="__codelineno-26-27" name="__codelineno-26-27"></a>
+<a id="__codelineno-26-28" name="__codelineno-26-28"></a>    <span class="n">csv_file</span> <span class="o">=</span> <span class="n">HKRunner</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;cfg_hk.json&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>        <span class="c1"># H-k stacking</span>
+<a id="__codelineno-26-29" name="__codelineno-26-29"></a>    <span class="k">for</span> <span class="n">sta</span><span class="p">,</span> <span class="n">res</span> <span class="ow">in</span> <span class="n">read_hk_results</span><span class="p">(</span><span class="n">csv_file</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<a id="__codelineno-26-30" name="__codelineno-26-30"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">sta</span><span class="si">}</span><span class="s2">: H = </span><span class="si">{</span><span class="n">res</span><span class="p">[</span><span class="s1">&#39;H&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> km, Vp/Vs = </span><span class="si">{</span><span class="n">res</span><span class="p">[</span><span class="s1">&#39;k&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-26-31" name="__codelineno-26-31"></a>
+<a id="__codelineno-26-32" name="__codelineno-26-32"></a>    <span class="n">CCPRunner</span><span class="p">(</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;cfg_ccp.json&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>                 <span class="c1"># CCP stacking</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>python<span class="w"> </span>run_rf.py
+</code></pre></div>
+<p>Every <code>RFRecord</code> returned by <code>read_rf_file</code> has the receiver functions (<code>rf</code>, <code>data</code>), their time axis (<code>time</code>) and the attributes of the earthquake (<code>baz</code>, <code>distance</code>, <code>ray_param</code>, <code>attrs</code>), so you can make your own figures or analyses.</p>
+<hr />
+<h2 id="step-11-the-bash-script">Step 11: The bash script</h2>
+<p>Finally, the whole workflow in a <a href="https://projectisp.github.io/surfquaketutorial.github.io/bash_script/" rel="noopener noreferrer" target="_blank">bash script file</a>. Create a file named <code>run_rf.sh</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="ch">#!/bin/bash</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="c1"># Activate your conda environment</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">&quot;</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>conda<span class="w"> </span>activate<span class="w"> </span>surfquake<span class="w">  </span><span class="c1"># Replace with the name of your environment</span>
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>
+<a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="nv">BASE</span><span class="o">=</span>./Rfs_Example
+<a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>
+<a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>surfquake<span class="w"> </span>project<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/data_9H<span class="w"> </span>-s<span class="w"> </span><span class="nv">$BASE</span>/project<span class="w"> </span>-n<span class="w"> </span>rf.pkl
+<a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a>surfquake<span class="w"> </span>rf_map<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/cfg_map.json
+<a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a>surfquake<span class="w"> </span>rf_cut<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/cfg_cut.json
+<a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a>surfquake<span class="w"> </span>rf_compute<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/cfg_compute.json
+<a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a>surfquake<span class="w"> </span>rf_plot<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/cfg_plot.json
+<a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a>surfquake<span class="w"> </span>rf_hk<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/cfg_hk.json
+<a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a>surfquake<span class="w"> </span>rf_ccp<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/cfg_ccp.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>chmod<span class="w"> </span>u+x<span class="w"> </span>run_rf.sh
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>./run_rf.sh
+</code></pre></div>
+<hr />
+<h2 id="discussion">Discussion</h2>
+<ul>
+<li>A <strong>receiver function</strong> is the deconvolution of the vertical component from the radial component of a teleseismic P wave. It removes the source and the path, and keeps the <strong>P-to-S conversions</strong> and the <strong>reverberations</strong> under the station.</li>
+<li>The Moho appears as a positive <strong>Ps</strong> pulse a few seconds after the direct P, followed by the multiples <strong>PpPs</strong> (positive) and <strong>PpSs+PsPs</strong> (negative).</li>
+<li>Receiver functions need <strong>many earthquakes</strong> (magnitude ≥ 5.5, 30°–90°), from as many <strong>back-azimuths</strong> as possible. Check the coverage with <code>rf_map</code> before interpreting the results.</li>
+<li><code>rf_cut</code> prepares clean windows (response removal, rotation to ZNE, resampling, SNR); <code>rf_compute</code> deconvolves and applies an <strong>automatic quality control</strong>, which never deletes anything: rejected receiver functions are kept with their reason.</li>
+<li>Always <strong>look at the record sections</strong>. Stations on <strong>sediments</strong> show strong reverberations after the direct P that the default quality control rejects; relax <code>max_later_amp</code> and use lower frequencies for them. Reject the remaining bad receiver functions with the <strong>reject file</strong>.</li>
+<li>The <strong>transverse</strong> receiver functions are a check: if they are large and coherent, the structure is not flat or not isotropic, and a 1D interpretation (H-k) is not valid.</li>
+<li><strong>H-k stacking</strong> gives the crustal thickness and Vp/Vs under each station. It depends on the assumed <strong>Vp</strong>, and it is reliable only with clear multiples: judge the shape of the maximum and the bootstrap cloud.</li>
+<li><strong>CCP stacking</strong> turns a dense line of stations into an image of the crust. Blank the nodes crossed by few rays (<code>min_hits</code>) and only interpret structures that are <strong>continuous between stations</strong>.</li>
+<li>The depths of the CCP image depend on the velocity model: use a local crustal model when one is available.</li>
+</ul>
+<hr />
+<h2 id="references">References</h2>
+<p>Dueker, Kenneth G., and Anne F. Sheehan. "Mantle discontinuity structure from midpoint stacks of converted P to S waves across the Yellowstone hotspot track." Journal of Geophysical Research: Solid Earth 102.B4 (1997): 8313-8327.</p>
+<p>Eaton, David W., Savka Dineva, and Robert Mereu. "Crustal thickness and VP/VS variations in the Grenville orogen (Ontario, Canada) from analysis of teleseismic receiver functions." Tectonophysics 420.1-2 (2006): 223-238.</p>
+<p>Langston, Charles A. "Structure under Mount Rainier, Washington, inferred from teleseismic body waves." Journal of Geophysical Research: Solid Earth 84.B9 (1979): 4749-4762.</p>
+<p>Ligorría, Juan Pablo, and Charles J. Ammon. "Iterative deconvolution and receiver-function estimation." Bulletin of the Seismological Society of America 89.5 (1999): 1395-1400.</p>
+<p>Morales, José, et al. "Passive seismic profile across the Easter Betic and Iberian Massif (TRANSCORBE)." GFZ Data Services (2013). https://doi.org/10.14470/4U7568470291</p>
+<p>Zhu, Lupei, and Hiroo Kanamori. "Moho depth variation in southern California from teleseismic receiver functions." Journal of Geophysical Research: Solid Earth 105.B2 (2000): 2969-2980.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 <a href="https://robertocabieces.com"  target="_blank" rel="noopener">Roberto Cabieces</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/rcabdia/SurfQuake" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/ProgramSeismic" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
