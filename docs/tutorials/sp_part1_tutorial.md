@@ -1,4 +1,4 @@
-# <span style="color:darkcyan;"> **Basic Signal Processing Tutorial 1** </span>
+# <span style="color:darkcyan;"> **Basic Signal Processing 1** </span>
 
 In this tutorial, we will learn how to work with the commands: `make_config`, `explore`, `info` and `quick` to process your seismic waveforms.
 
@@ -62,7 +62,7 @@ In this example we use the wildcard `*`, which means all files. No worries, only
 
 Other useful wildcards are `*Z*` (all vertical components) or `*VALC*` (only station VALC). Keep in mind that wildcards work on the **file names**, not on the file headers.
 
-![Seismic Waveform](img/explore.png)
+![Seismic Waveform](img/sp1_explore.png)
 
 ---
 
@@ -133,7 +133,7 @@ surfquake quick -w "./tutorial1/data/*" -c "./tutorial1/configs/typical_config.y
     surfquake quick -w "./file1,./file2,./file3"
 
 
-![Seismic Waveform](img/waveform1.png)
+![Seismic Waveform](img/sp1_waveform.png)
 
 Navigate and process your data interactively. The keyboard shortcuts are printed in the terminal:
 

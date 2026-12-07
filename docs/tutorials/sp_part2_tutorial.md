@@ -1,6 +1,6 @@
-# <span style="color:darkcyan;"> **Basic Signal Processing Tutorial 2: Events and Record Sections** </span>
+# <span style="color:darkcyan;"> **Basic Signal Processing 2: Events and Record Sections** </span>
 
-In the [first part](tutorial1.md) we processed whole files with `quick`. In seismology, however, we usually want to look at **earthquakes**: a short window of every station around the arrival of the waves of a known event. In this tutorial, we will learn how to work with the commands `project` and `processing` to:
+In the [first part](sp_part1_tutorial.md) we processed whole files with `quick`. In seismology, however, we usually want to look at **earthquakes**: a short window of every station around the arrival of the waves of a known event. In this tutorial, we will learn how to work with the commands `project` and `processing` to:
 
 1. Organise the data in a **project**.
 2. Describe the earthquakes in an **event file**.
@@ -110,7 +110,7 @@ For **each event** and **each station**, surfquake:
 
 The plot opens with the 30 traces (10 stations × 3 components) of the first event, each one starting 10 s before its first arrival:
 
-![Event traces](img/T1b_standard.png)
+![Event traces](img/sp2_standard.png)
 
 You can pick, process and analyse the traces as in Part 1. When you close the figure window, the terminal asks:
 
@@ -152,7 +152,7 @@ To make the figure clearer, we use only the vertical components (`-ch HHZ`) and 
 surfquake processing -p ./tutorial1/project/andorra -i ./tutorial1/metadata/inv_all.xml -e ./tutorial1/events/events.txt -c ./tutorial1/configs/typical_config.yaml -cs 5 -ce 25 -ch HHZ --phases p,s,P,S --plot_config ./tutorial1/configs/plotting_config.yaml
 ```
 
-![Record section](img/T1b_record_dates.png)
+![Record section](img/sp2_record_dates.png)
 
 What you should see for the first event (magnitude 3.5):
 
@@ -163,7 +163,7 @@ What you should see for the first event (magnitude 3.5):
 
 Now change `record_option: dates` to `record_option: seconds` and run it again. Each trace is now plotted against the seconds from its **own** start, and since every trace was cut 5 s before its own first arrival, all the P waves are **aligned** at 5 s: the moveout disappears, and the waveforms can be compared directly.
 
-![Record section aligned on P](img/T1b_record_seconds.png)
+![Record section aligned on P](img/sp2_record_seconds.png)
 
 !!! tip
     Use `scale_factor` in the plotting configuration to make the traces larger or smaller, and `sort_by: backazimuth` to order the stations by direction instead of distance.

@@ -19,7 +19,7 @@ Each tool can be used in three ways:
 2. **In a config file**, to compute and save the results of many traces automatically.
 3. **Plotting** the saved results with `surfquake specplot`, or reading them in **Python** for your own analysis.
 
-A step-by-step example is the [Time-Frequency Tutorial](tutorials/tutorial2.md).
+A step-by-step example is the [Time-Frequency Tutorial](tutorials/sp_part2_tutorial.md).
 
 ---
 

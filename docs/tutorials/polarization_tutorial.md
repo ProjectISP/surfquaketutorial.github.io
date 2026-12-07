@@ -9,7 +9,7 @@ A seismometer records the ground motion in three fixed directions: **Z** (up), *
 5. Rotate all the stations of an event **automatically** with a config file.
 6. Use polarization to **check the stations**: which measurements can be trusted, and which sensors are not oriented to the north.
 
-We will use the same data as in [Tutorial 1 (Part 2)](tutorial1_part2.md): 10 stations around Andorra during the seismic sequence of 1 February 2022. We will analyse the largest earthquake, of magnitude **ML 3.5**, at **02:03:00.3 UTC**, 42.500° N, 1.462° E and 5.3 km deep. We will follow this structure:
+We will use the same data as in [Signal Processing 2](sp_part2_tutorial.md): 10 stations around Andorra during the seismic sequence of 1 February 2022. We will analyse the largest earthquake, of magnitude **ML 3.5**, at **02:03:00.3 UTC**, 42.500° N, 1.462° E and 5.3 km deep. We will follow this structure:
 
 - *Seismic files:* tutorial1/data
 - *Metadata:* tutorial1/metadata
@@ -128,7 +128,7 @@ surfquake processing -p ./tutorial1/project/andorra -i ./tutorial1/metadata/inv_
 ```
 
 - `-s GENF`: only the station GENF.
-- `--phases p,s,P,S`: the phases computed for the header. For local earthquakes, include `p` and `s` (see [Tutorial 1, Part 2](tutorial1_part2.md)).
+- `--phases p,s,P,S`: the phases computed for the header. For local earthquakes, include `p` and `s` (see [Tutorial 1, Part 2](sp_part2_tutorial.md)).
 - `-cs 5 -ce 20`: the cut, in seconds before and after the first theoretical arrival.
 
 The config file `typical_config.yaml` removes the trend, tapers and filters the traces between 0.5 and 8.5 Hz.

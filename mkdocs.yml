@@ -9,11 +9,11 @@ nav:
       - Project: project.md
   - Tutorial Book:
       - Overview: tutorials/overview.md
-      - Basic Signal Processing 1: tutorials/tutorial1.md
-      - Basic Signal Processing 2: tutorials/tutorial1_part2.md
-      - Basic Signal Processing 3: tutorials/tutorial1_part3.md
+      - Basic Signal Processing 1: tutorials/sp_part1_tutorial.md
+      - Basic Signal Processing 2: tutorials/sp_part2_tutorial.md
+      - Basic Signal Processing 3: tutorials/sp_part3_tutorial.md
       - Polarization & Rotation: tutorials/polarization_tutorial.md
-      - Time-Frequency Analysis: tutorials/tutorial2.md
+      - Time-Frequency Analysis: tutorials/time_frequency_tutorial.md
       - Beamfoming: tutorials/beamforming_tutorial.md
       - CrossCorrelation: tutorials/xcorr_tutorial.md
       - Picking & First Polarity: tutorials/picking_tutorial.md

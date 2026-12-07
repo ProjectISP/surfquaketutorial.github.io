@@ -38,7 +38,7 @@ surfquake -h
 
 ## Generate Config Files
 
-As in the [Basic Signal Processing tutorial](tutorial1.md), let's prepare the necessary files. This time we also need the template for the spectral analysis.
+As in the [Basic Signal Processing tutorial](sp_part1_tutorial.md), let's prepare the necessary files. This time we also need the template for the spectral analysis.
 
 ```bash
 surfquake make_config -h
@@ -90,7 +90,7 @@ cwt 0 cm 6 0.5 10 -80 --dates
 - `spectrogram 0 5.0 50 --method fft --dates`: spectrogram of the first trace, with windows of 5 s and 50 % overlap, and dates on the x axis.
 - `cwt 0 cm 6 0.5 10 -80 --dates`: CWT of the first trace with a complex Morlet wavelet (`cm`) of 6 cycles, between 0.5 and 10 Hz, clipping the colour scale at -80 dB.
 
-![Seismic Waveform](img/T2_1.png)
+![Seismic Waveform](img/tf_1.png)
 
 Before going back to picking mode, let's save the spectrogram. The command `save_tf` needs the product, the trace index (or `all`) and the output folder:
 

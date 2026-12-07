@@ -39,7 +39,7 @@ In this tutorial we will follow this structure:
 
 For this tutorial you need to download the [seismic data here](https://github.com/rcabdia/test_surfquake/tree/main/Granada/inputs/waveforms_cut){: target="_blank" rel="noopener noreferrer" } (52 files, about 30 MB). The [metadata](https://github.com/rcabdia/test_surfquake/tree/main/Granada/inputs/metadata){: target="_blank" rel="noopener noreferrer" } is **not needed** to pick, because PhaseNet only looks at the waveforms, but download it too: you will need it in the next steps of the workflow (association and location).
 
-The config files are the same as in [Tutorial 1](tutorial1.md). All the commands of this tutorial are run from the folder that contains `tutorial5`.
+The config files are the same as in [Tutorial 1](sp_part1_tutorial.md). All the commands of this tutorial are run from the folder that contains `tutorial5`.
 
 !!! note
     PhaseNet is a neural network: running it takes some time and memory. With this small dataset it takes from a few seconds to a few minutes, depending on your computer. If you have a GPU configured for TensorFlow, surfquake uses it automatically.
@@ -72,7 +72,7 @@ Three things are important to know about how surfquake runs PhaseNet:
 
 ## Step 2: Create a project
 
-As in [Tutorial 1 (Part 2)](tutorial1_part2.md), the first step is to index the files in a **project**.
+As in [SIGNAL processing tutorial 1 & 2](sp_part2_tutorial.md), the first step is to index the files in a **project**.
 
 Please review the following documentation:
 

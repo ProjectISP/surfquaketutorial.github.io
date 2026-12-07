@@ -4,7 +4,7 @@ Welcome to the **Signal Processing Module** of SurfQuake — a scalable command-
 
 Whether you're analyzing earthquake catalogs, preparing continuous data for ambient noise or array analysis, or building datasets for machine learning models, this module lets you define, control, and automate your signal processing workflow with precision: the same config file processes one trace or ten years of data.
 
-📘 Learn more in our [**Signal Processing Tutorial**](https://projectisp.github.io/ISP_tutorial.github.io/sp_filtering/){: target="_blank" rel="noopener noreferrer" } and in the [Tutorial Book](tutorials/tutorial1.md).
+📘 Learn more in our [**Signal Processing Tutorial**](https://projectisp.github.io/ISP_tutorial.github.io/sp_filtering/){: target="_blank" rel="noopener noreferrer" } and in the [Tutorial Book](tutorials/sp_part1_tutorial.md).
 
 Remember that you can use real data files and metadata to learn how to use surfquake processing commands with [<span style="color:#5DADE2;">Case of study</span>](https://github.com/rcabdia/test_surfquake){: target="_blank" rel="noopener noreferrer" }.
 
