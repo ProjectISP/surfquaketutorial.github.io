@@ -2,7 +2,10 @@
 # <span style="color:darkcyan;">**Event Location**</span>
 
 !!! info Reference
-    The Event Location toolbox uses [<span style="color:#5DADE2;">Non Lin Loc, Lomax et ., 2009</span>](http://alomax.free.fr/nlloc/) to locate seismic events.
+    The Event Location toolbox uses [<span style="color:#5DADE2;">NonLinLoc (Lomax et al., 2009)</span>](http://alomax.free.fr/nlloc/){: target="_blank" rel="noopener noreferrer" } to locate seismic events: a non-linear, global-search method that computes the probability of every possible hypocentre.
+
+!!! tip "Tutorial"
+    A complete example with real data, from the picks to the locations, is in the [Association and Location Tutorial](https://projectisp.github.io/surfquaketutorial.github.io/tutorials/location_tutorial/){: target="_blank" rel="noopener noreferrer" }.
 
 ---
 
@@ -10,30 +13,59 @@
 
 ```
     Key Arguments:
-        -i, --inventory_file      [REQUIRED] Station metadata (XML, RESP)
-        -c, --config_file         [REQUIRED] Path to NonLinLoc .ini configuration
-        -o, --output_dir          [REQUIRED] Directory where location results will be saved
-        -g, --generate_tt         [REQUIRED] Generate travel time files before location
-        -s, --apply_station_corr  [OPTIONAL] Apply station corrections
-        -n, --iterations          [OPTIONAL] Number of global search iterations 
-                                  (int, number of iterations if stations corrections is set)
+        -i, --inventory_file_path   [REQUIRED] Station metadata (StationXML, dataless)
+        -c, --config_file_path      [REQUIRED] Path to the NonLinLoc .ini configuration
+        -o, --out_dir_path          [REQUIRED] Output folder for the location results
+        -g, --generate_grid         [OPTIONAL] Compute the velocity and travel-time grids before locating
+                                               (needed the first time, and after changing the grid,
+                                               the model or DISTANCE_LIMIT)
+        -s, --stations_corrections  [OPTIONAL] Iterate the locations applying station corrections
+        -n, --number_iterations     [OPTIONAL] Number of iterations with station corrections (int, default 5)
 ```
 
 ```bash
 # Interactive help
 >> surfquake locate -h
->> surfquake locate -i /surfquake_test/metadata/inv_all.xml -c /surfquake_test/config_files/nll_config.ini -o /surfquake_test/test_nll_final -g -s
+
+# First run: compute the grids and locate
+>> surfquake locate -i ./metadata/inventory.xml -c ./configs/nll_config.ini -o ./location -g
+
+# Locate again with 5 iterations of station corrections
+>> surfquake locate -i ./metadata/inventory.xml -c ./configs/nll_config.ini -o ./location -g -s -n 5
 ```
+
+The output folder contains:
+
+```
+--location
+    --catalog.txt     one line per event, sorted by origin time
+    --loc             NonLinLoc files of every event (*.hyp, *.hdr, *.scat) and last.stat_totcorr
+    --model           velocity grids
+    --time            travel-time and take-off angle grids of every station
+    --stations        stations used
+    --temp            NonLinLoc control files (useful to check the parameters)
+```
+
+!!! warning
+    The folder `loc` is emptied at the beginning of every run. Use a different output folder for each test that you want to keep.
+
+The columns of `catalog.txt` (separated by `;`) are: origin time, RMS (s), latitude, longitude, depth (km), depth uncertainty (km, 90%), maximum and minimum horizontal errors (km), azimuth of the error ellipse, number of phases, azimuthal gap (°), and maximum and minimum distance to the stations (°).
 
 ---
 
 ## <span style="color:darkcyan;">**Further Details**</span>
-First we include here, previous knowlege about files you need to set to run event locations.
 
+These are the files that you need to prepare before locating.
 
 ### The Picking File
 
-The picking file [<span style="color:#5DADE2;">NonLinLoc Phase file format nll_input.txt</span>](http://alomax.free.fr/nlloc/) is automatically generated when the associator. However, you can make it by your own. Here, it's attached how is the file describing one event. For more events just you need to write the picking info separated by a blank row. The location algorythm will locate all events with picking information inside the file
+The picking file must be in the [<span style="color:#5DADE2;">NonLinLoc Phase file format</span>](http://alomax.free.fr/nlloc/){: target="_blank" rel="noopener noreferrer" }. surfquake writes it automatically:
+
+- `nll_input.txt`, from the associator (`surfquake associate`);
+- `coincidence_pick.txt`, from the coincidence trigger (`surfquake trigg --picking_file`);
+- the file of your manual picks, from the interactive plot.
+
+You can also write it yourself. Each event is a block of picks, and the events are separated by a blank line. All the events of the file are located. This is one event:
 
 ```
 Station_name    Instrument  Component   P_phase_onset   P_phase_descriptor  First_Motion    Date    Hourmin Seconds GAU Err Coda_duration   Amplitude   Period
@@ -55,19 +87,22 @@ CARF    ?   ?   ?   P   ?   20220126    0200    22.230  GAU 2.50E-03    -1.00E+0
 CARF    ?   ?   ?   S   ?   20220126    0200    29.370  GAU 7.50E-03    -1.00E+00   2870000000.0    -1.00E+00
 ```
 
+- **Err** (after `GAU`) is the uncertainty of the pick in seconds. NonLinLoc uses it to weight the picks.
+- **First_Motion** is the polarity of the P wave (`U`, `D` or `?`). It is not used for the location, but it is copied to the `.hyp` files, where the focal mechanism toolbox (`surfquake focmec`) reads it.
+
 ### Earth Model Settings
 
-We have created a repository with an example of [<span style="color:#5DADE2">1D and 3D model</span>](https://github.com/rcabdia/ProjectISP_3Dmodels) that describes the SW Iberian Peninsula using a [<span style="color:#5DADE2">Grandin et ., 2007</span>](https://academic.oup.com/gji/article/171/2/807/658273) to rapidly visualize the model [<span style="color:#5DADE2">Cabieces et al 2020</span>](https://link.springer.com/article/10.1007/s00024-020-02475-3#Sec15) 
+We have created a repository with an example of a [<span style="color:#5DADE2">1D and a 3D model</span>](https://github.com/rcabdia/ProjectISP_3Dmodels){: target="_blank" rel="noopener noreferrer" } of the SW Iberian Peninsula, based on [<span style="color:#5DADE2">Grandin et al., 2007</span>](https://academic.oup.com/gji/article/171/2/807/658273){: target="_blank" rel="noopener noreferrer" }. See also [<span style="color:#5DADE2">Cabieces et al., 2020</span>](https://link.springer.com/article/10.1007/s00024-020-02475-3#Sec15){: target="_blank" rel="noopener noreferrer" } to visualize the model.
 
-The **model 1D**: In the root path to your model, in this case at /Volumes/LaCie/surfquake_test/test_nll_final/model1D create two files called modelP and modelS. The files will be exactly the same but called differnlt. The are easily described as follows:
+**1D model.** In the folder set in `PATH_TO_1D_MODEL`, create two files called `modelP` and `modelS`. Both files have exactly the same content: NonLinLoc takes Vp from `modelP` and Vs from `modelS`. Each line is a layer:
 
 LAYER depth VpTop VpGrad VsTop VsGrad rhoTop rhoGrad
 
-- **depth** (float) depth to top of layer (use negative values for layers above z=0)
-- **VpTop VsTop rhoTop** P velocity, and S velocity in km/s and density in kg/m**3 at the top of the layer.
-- **VpGrad VsGrad rhoGrad** Linear P velocity and S velocity gradients in km/s/km and density gradient in kg/m**3/km increasing directly downwards from the top of the layer.
+- **depth** (float): depth to the top of the layer, in km (use negative values for layers above sea level).
+- **VpTop VsTop rhoTop**: P and S velocity (km/s) and density (kg/m³) at the top of the layer.
+- **VpGrad VsGrad rhoGrad**: linear gradients of the P and S velocity (km/s/km) and of the density (kg/m³/km), increasing downwards from the top of the layer.
 
-Summarizing for the hungry users. Copy and paste this lines into your files called modelP and modelS and place it into the root folder previouly set as PATH_TO_1D_MODEL in the config file or for GUI users in the root folder you select as earth model.
+For the hungry users: copy these lines into `modelP` and `modelS`.
 
 ```
 LAYER   0.0  6.1 0.0    3.49  0.0  2.7 0.0
@@ -84,9 +119,9 @@ LAYER   109.38   8.0488  0.000120   4.4962  0.000353
 LAYER   120.00   8.0500  0.002775   4.5000  0.000200
 ```
 
-The **model 3D**:
+With a 1D model, surfquake computes the travel times of every station on a 2D grid (distance and depth). Its length is set automatically, long enough to reach the whole location grid from every station within `DISTANCE_LIMIT`.
 
-Every depth layer must be placed in files called, for example
+**3D model.** In the folder set in `PATH_TO_3D_MODEL`, every depth layer is a file. For example, for the layer at 5 km depth:
 
 <pre>
     <code>
@@ -95,9 +130,7 @@ For the S wave --> layer.S.mod5.mod
     </code>
 </pre>
 
-Which means that inside this file there is the grid with the value of the Vp or Vs, for the layer at depth 5km.
-
-The layer must be a matrix with the values in the rows from top to bottom S -> N, and from left to right E -> W. That's mean following the next example that the file corresponding to a depth layer 5km "layer.P.mod5.mod" could be like this:
+There must be one file per node in depth, starting at `DEPTH_KM` and every `DZ` km. Each file is a matrix with the Vp (or Vs) of every node of the layer: `Y` rows and `X` columns. The first row is the **southern** edge of the grid (rows go S → N), and the first column is the **western** edge (columns go W → E). For example, the file of the layer at 5 km, `layer.P.mod5.mod`, could be:
 
 <pre>
     <code>
@@ -108,8 +141,7 @@ The layer must be a matrix with the values in the rows from top to bottom S -> N
     </code>
 </pre>
 
-This matrix means that, for example corresponds to geographic points long,lat (separated in cells of, dx dy of 0.5 x 0.5 degrees.
-
+where, with cells of 0.5° × 0.5°, the values correspond to these geographic points (longitude, latitude):
 
 <pre>
     <code>
@@ -120,28 +152,48 @@ This matrix means that, for example corresponds to geographic points long,lat (s
     </code>
 </pre>
 
-**Warning** grid cells must be [dx = dy = dz] for a correct interpretation.
+!!! warning
+    The cells of a 3D model must be cubes, `DX = DY = DZ`, for a correct interpretation.
+
+---
 
 ## <span style="color:darkcyan;">**Grid Definition**</span>
 
 ![Screenshot](img/grid_definition.png)
 
-One the most important parts is the geographic framework settings. In the figure is displayed an example of stations distrubition (orange triangles and blue squares) inside the region of study(shaded square) with probable epicenters (red circle). Simply, the user must set the grid coordinates origin, the resolution dx, dy and dz, plus the number of points in the grid X, Y, Z. Remind that the configuration follow the left hand rule so positive W->E, S->N, Top -> Bottom in depth.
+The most important part of the configuration is the geographic frame. The figure shows the configuration of the [Location Tutorial](https://projectisp.github.io/surfquaketutorial.github.io/tutorials/location_tutorial/){: target="_blank" rel="noopener noreferrer" } (Granada, 2021): the stations of the network (triangles), the location grid (shaded rectangle), the epicentres (red circles), the area used by `DISTANCE_LIMIT` (dashed circle) and, below, a depth section of the same grid.
+
+**Horizontal grid** (`GEO_TRANSFORMATION = SIMPLE`, for 1D and 3D models):
+
+- `LATITUDE` and `LONGITUDE` are the coordinates of the **south-west corner** of the grid, $(X_0, Y_0)$.
+- `X`, `Y` and `Z` are the **number of nodes** along each axis, and `DX`, `DY` and `DZ` the distance between nodes, in km. The size of the grid is $X_L = DX\,(X-1)$ from west to east and $Y_L = DY\,(Y-1)$ from south to north.
+- The **centre of the grid** is at $(X_0 + X_L/2,\ Y_0 + Y_L/2)$. Place the grid so that the earthquakes you want to locate are well inside it.
+- The axes are positive W → E, S → N and downwards in depth.
+
+**Stations.** Only the stations closer than `DISTANCE_LIMIT` (km) to the **centre** of the grid are used. They can be inside or outside the grid. Use this parameter to keep the stations where your velocity model works: for local earthquakes and a simple 1D model, the stations at a few hundred kilometres often have large residuals (see Step 7 of the Location Tutorial).
+
+**Depth.** The grid starts at `DEPTH_KM` and goes down to $DEPTH\_KM + DZ\,(Z-1)$. Depths are measured from sea level, so `DEPTH_KM` must be **negative** if there are stations above sea level (for example, `-3.0` for stations up to 3000 m of altitude).
+
+**Search area.** NonLinLoc searches the hypocentre in a grid slightly smaller than the one you define: it starts about $0.01 \cdot X \cdot DX + 1$ km inside each edge (dashed rectangle in the figure). An earthquake at the very edge of the frame cannot be located correctly. An event stuck at the border of the search area is always a warning: enlarge the grid or check the picks and the model.
+
+**GLOBAL.** With `GEO_TRANSFORMATION = GLOBAL`, surfquake uses the global model ak135 for regional and teleseismic events. `LATITUDE`, `LONGITUDE`, the grid and the 1D model are not used, and all the stations of the inventory are used.
+
+---
 
 ## <span style="color:darkcyan;">**Config File**</span>
 
-In the next section CLI and Library the user can configurate the event location tool from a config file type file.ini, an example of the typical configuration for locate local/regional events using a 1D-model as follows:
+The event location tool is configured with a `.ini` file. This is a typical configuration to locate local or regional events with a 1D model.
 
 ### Create a template config file
 ```
 Key Arguments:
-            -c, --config_type    [REQUIRED]         Config type 
-            -o, --output_folder  [REQUIRED]         Output_folder for saving configuration
+            -c, --config_type    [REQUIRED]         Config type
+            -o, --output_folder  [REQUIRED]         Output folder for saving the configuration
 ```
 
-```bash           
+```bash
 >> surfquake make_config -c nll_config -o ./configs
-``` 
+```
 
 ### Config file description
 ```
@@ -157,8 +209,8 @@ DY = 1
 DZ = 1
 GEO_TRANSFORMATION = SIMPLE
 GRID_TYPE = SLOW_LEN
-PATH_TO_PICKS = /Volumes/LaCie/surfquake_test/test_real_final/nll_input.txt
-PATH_TO_1D_MODEL = /Volumes/LaCie/surfquake_test/test_nll_final/model1D
+PATH_TO_PICKS = /full/path/to/nll_input.txt
+PATH_TO_1D_MODEL = /full/path/to/model1D
 PATH_TO_3D_MODEL = NONE
 MODEL = 1D
 P_WAVE_TYPE = TRUE
@@ -174,35 +226,34 @@ SEARCH = OCT-TREE
 METHOD = GAU_ANALYTIC
 ```
 
-- GRID_CONFIGURATION:
-    - LATITUDE: Latitude reference of the grid (not used in GLOBAL grids)
-    - LONGITUDE: Longitude reference of the grid (not used in GLOBAL grids)
-    - DEPTH_KM: Depth reference of the grid. Please use egative values to use stations with altitude above 0 m.
-    - Grid Dimension in the `X`, `Y` and `Z` number of points and `DX`,`DY`,`DZ` the size in each dimension. For example the size in the X/East axis, X = DX*(X-1)
-    - GEO_TRANSFORMATION: `SIMPLE` or `GLOBAL`.
-    - GRID_TYPE: SLOW_LEN (Default)
-    - P_WAVE_TYPE & S_WAVE_TYPE (bool): To create the velocity grid create.
-    - MODEL: 1D or 3D
-    - PATH_TO_1D_MODEL & PATH_TO_3D_MODEL: Set the path to your 1D or 3D model folder.
-    - PATH_TO_PICKS: Set the path to the pick file. Picking file <span style="color:#5DADE2">nll_input.txt</span> output from associator toolbox contains all phase info o run the event locations. This picks can also be generated from pick the seismogram (i.e surfquake quick -w "./my_trace.mseed") 
-- TRAVEL_TIMES_CONFIGURATION:
-    - Select type of grid GRID1D or GRID3D and the corresponding wave P & S or S
-    - Distance Limit: The maximum distance from the center of the grid  - station,  to compute the travel-time
-- LOCATION_PARAMETERS:
-    - SEARCH: Algorythm to be used in the search of the location solution. Just available **OCT-TREE** that corresponds to the Octree algorythm.
-    - METHOD:
+- **GRID_CONFIGURATION**:
+    - `LATITUDE`, `LONGITUDE`: south-west corner of the grid (not used with `GLOBAL`). See [Grid Definition](#grid-definition).
+    - `DEPTH_KM`: depth of the top of the grid, in km. Use negative values if there are stations above sea level.
+    - `X`, `Y`, `Z`: number of nodes along each axis. `DX`, `DY`, `DZ`: distance between nodes, in km. The size of the grid along the W–E axis is `DX*(X-1)`.
+    - `GEO_TRANSFORMATION`: `SIMPLE` (local and regional grid in km) or `GLOBAL` (ak135 global model).
+    - `GRID_TYPE`: `SLOW_LEN` (default).
+    - `PATH_TO_PICKS`: the picking file, for example `nll_input.txt` from the associator.
+    - `PATH_TO_1D_MODEL`, `PATH_TO_3D_MODEL`: the folder of your 1D or 3D model.
+    - `MODEL`: `1D` or `3D`.
+    - `P_WAVE_TYPE`, `S_WAVE_TYPE` (bool): compute the grids for P and for S waves.
+- **TRAVEL_TIMES_CONFIGURATION**:
+    - `DISTANCE_LIMIT`: maximum distance (km) between a station and the **centre of the grid**. Farther stations are not used.
+    - `GRID`: `1D` (2D travel-time grids, for 1D models) or `3D` (3D travel-time grids, for 3D models).
+- **LOCATION_PARAMETERS**:
+    - `SEARCH`: search algorithm. Only **OCT-TREE** is available (oct-tree importance sampling).
+    - `METHOD`: likelihood function.
+        - **GAU_ANALYTIC**: the inversion approach of Tarantola and Valette (1982), with an L2-RMS likelihood function. This is the recommended option.
+        - **EDT_OT_WT**: Equal Differential Time likelihood, with the EDT-sum probabilities weighted by the variance of the origin-time estimates over all the pairs of readings. This reduces the probability at points with inconsistent origin times and gives more compact location PDFs. It is less sensitive to outlier picks.
 
-        - **GAU_ANALYTIC** the inversion approach of Tarantola and Valette (1982) with L2-RMS likelihood function. 
-        - **EDT** Equal Differential Time likelihood function cast into the inversion approach of Tarantola and Valette (1982) 
-        - **EDT_OT_WT** Weights EDT-sum probabilities by the variance of origin-time estimates over all pairs of readings. This reduces the probability (PDF values) at points with inconsistent OT estimates, and leads to more compact location PDF's. 
-        - **EDT_OT_WT_ML** version of EDT_OT_WT with EDT origin-time weighting applied using a grid-search, maximum-likelihood estimate of the origin time. Less efficient than EDT_OT_WT which uses simple statistical estimate of the origin time.
+!!! warning
+    Write **full paths** in `PATH_TO_PICKS`, `PATH_TO_1D_MODEL` and `PATH_TO_3D_MODEL`. NonLinLoc runs inside the output folder, so a relative path would point to the wrong place.
 
 ---
 
 ## <span style="color:darkcyan;">**Event Location from Library**</span>
 ### Classes
 
-[`NllManager`](https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/earthquake_location/run_nll.py)
+[`NllManager`](https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/earthquake_location/run_nll.py){: target="_blank" rel="noopener noreferrer" }
 
 ```python
 class NllManager:
@@ -212,21 +263,23 @@ class NllManager:
         Manage NonLinLoc program to locate seismic events.
         :param nll_config: Path to nll_config.ini file or to NLLConfig object.
         :param metadata_path: Path to metadata file.
-        :param working_dirctory: Root path to folder to establish the working and output structure.
+        :param working_directory: Root path to folder to establish the working and output structure.
         """
-        self.__get_nll_config(nll_config)
-        self.__location_output = working_directory
-        self.__create_dirs()
-        self.__dataless_dir = metadata_path
-        self.__metadata_manager = None
-
 ```
 
 ### Methods
 
-[`vel_to_grid`](https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/earthquake_location/run_nll.py)
+[`clean_output_folder`](https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/earthquake_location/run_nll.py){: target="_blank" rel="noopener noreferrer" }
 ```python
+# instance method
+def clean_output_folder(self):
+    """
+    Empties the folder loc (the locations of a previous run).
+    """
+```
 
+[`vel_to_grid`](https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/earthquake_location/run_nll.py){: target="_blank" rel="noopener noreferrer" }
+```python
 # instance method
 def vel_to_grid(self):
     """
@@ -236,12 +289,13 @@ def vel_to_grid(self):
     """
 ```
 
-[`grid_to_time`](https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/earthquake_location/run_nll.py)
+[`grid_to_time`](https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/earthquake_location/run_nll.py){: target="_blank" rel="noopener noreferrer" }
 ```python
 # instance method
 def grid_to_time(self):
     """
     # Method to generate the travel-time tables file #
+    Selects the stations closer than DISTANCE_LIMIT to the centre of the grid.
     :return: Extracts the travel-times per wave type as
     [layer.P.STA.angle.buf, layer.P.STA.time.buf, layer.P.STA.time.hdr]
     inside ./working_dir/time
@@ -249,15 +303,23 @@ def grid_to_time(self):
     """
 ```
 
-[`run_nlloc`](https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/earthquake_location/run_nll.py)
+[`run_nlloc`](https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/earthquake_location/run_nll.py){: target="_blank" rel="noopener noreferrer" }
 ```python
 # instance method
-def run_nlloc(self):
+def run_nlloc(self, num_iter=1):
     """
     # Method to run the event locations from the picking file and config_file.ini #
+    From the second iteration (num_iter > 1), the station corrections of the previous
+    iteration (loc/last.stat_totcorr) are applied.
     :return: locations files *hyp inside ./working_dir/loc
     template file at ./work_dir/temp/run_temp.txt
     """
+```
+
+[`Nllcatalog`](https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/earthquake_location/run_nll.py){: target="_blank" rel="noopener noreferrer" }
+```python
+nll_catalog = Nllcatalog(working_directory)
+nll_catalog.run_catalog(working_directory)   # writes working_directory/catalog.txt
 ```
 
 ### Example using library
@@ -266,19 +328,34 @@ import os
 from surfquakecore.earthquake_location.run_nll import Nllcatalog, NllManager
 
 if __name__ == "__main__":
-    cwd = os.path.dirname(__file__)
+    cwd = os.path.dirname(os.path.abspath(__file__))
     # Basic input: working_directory, inventory file path and config_file input
     working_directory = os.path.join(cwd, "earthquake_locate")
     inventory_path = os.path.join(working_directory, "inventories", "inv_surfquakecore.xml")
-    path_to_configfiles = os.path.join(working_directory, "config/nll_config.ini")
+    path_to_configfiles = os.path.join(working_directory, "config", "nll_config.ini")
+
     nll_manager = NllManager(path_to_configfiles, inventory_path, working_directory)
-    nll_manager.vel_to_grid()
-    nll_manager.grid_to_time()
-    for iter in range(0, 10):
-        print('Locating ', iter)
-        nll_manager.run_nlloc()
+    nll_manager.clean_output_folder()
+    nll_manager.vel_to_grid()      # velocity grids
+    nll_manager.grid_to_time()     # travel-time grids
+
+    # 5 iterations: the first one without station corrections,
+    # the next ones with the corrections of the previous iteration
+    for i in range(5):
+        print("Location iteration", i + 1)
+        nll_manager.run_nlloc(num_iter=i + 1)
+
+    # Summary of all the events
     nll_catalog = Nllcatalog(working_directory)
     nll_catalog.run_catalog(working_directory)
 ```
 
+To locate without station corrections, call `nll_manager.run_nlloc()` only once.
+
 ---
+
+## <span style="color:darkcyan;">**References**</span>
+
+Lomax, Anthony, Alberto Michelini, and Andrew Curtis. "Earthquake location, direct, global-search methods." Encyclopedia of Complexity and Systems Science. Springer, New York (2009): 2449-2473.
+
+Tarantola, Albert, and Bernard Valette. "Inverse problems = quest for information." Journal of Geophysics 50.1 (1982): 159-170.

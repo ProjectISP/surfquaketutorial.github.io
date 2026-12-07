@@ -315,8 +315,7 @@ METHOD = GAU_ANALYTIC
 !!! warning
     Write **full paths** in `PATH_TO_PICKS` and `PATH_TO_1D_MODEL`. NonLinLoc runs inside the output folder, so a relative path would point to the wrong place.
 
-![Screenshot](img/T6_grid.png)
-<!-- IMAGE PLACEHOLDER: map with the 19 stations (triangles), the location grid (180 x 180 km, SW corner at 36.38 N, 4.70 W), its centre (37.19 N, 3.70 W) and two circles of 150 and 300 km around the centre. -->
+![Screenshot](img/grid_definition.png)
 
 What do these values mean?
 
