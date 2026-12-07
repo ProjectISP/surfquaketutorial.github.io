@@ -255,7 +255,9 @@ for the water-level method, where $c$ is the water level and $G$ a Gaussian low-
     },
     "reject_file": null,
     "plot": true,
-    "plot_dir": null
+    "plot_dir": null,
+    "save_individual": true,
+    "save_individual_dir": null
 }
 ```
 
@@ -310,6 +312,10 @@ for the water-level method, where $c$ is the water level and $G$ a Gaussian low-
 
 *plot_dir* (str or null), folder of the figures. If null, `rf_figures/` next to *output_file*.
 
+*save_individual* (bool), also write every **accepted** receiver function as individual H5 files, one file per component, that can be read by `quick` and `processing` (see below). Default true.
+
+*save_individual_dir* (str or null), folder of the individual files. If null, `rfs_individual/` next to *output_file*.
+
 ---
 
 ## Reject file
@@ -342,6 +348,36 @@ rfs.h5
 ```
 
 The time of each sample is $t_i = -t_{shift} + i\,\Delta t$, so the direct P is at t = 0. The direct P and the Ps conversions are positive on R and on Q.
+
+## Individual receiver-function files
+
+With *save_individual* (default), every accepted receiver function is also written as standard ObsPy traces in H5 format, **one file per component**, in one subfolder per station:
+
+```
+rfs_individual/
+  /NET.STA
+      NET.STA.LOC.HHR.EVENT_ID.h5      radial (or Q) receiver function
+      NET.STA.LOC.HHT.EVENT_ID.h5      transverse receiver function
+```
+
+The channel is the band code of the data plus the component (R, T, or Q, T with the LQT rotation). Each trace starts *time_shift* seconds before the direct P (starttime = P arrival − *time_shift*), and carries the same `geodetic` header that `processing` writes, so every file knows the earthquake it comes from:
+
+```python
+tr.stats.geodetic = {
+    'otime': origin time (timestamp),
+    'geodetic': [distance_km, azimuth, back_azimuth, incidence_angle],
+    'event': [latitude, longitude, depth_km],
+    'arrivals': [{'phase': 'P', 'time': P arrival (timestamp), 'ray_param': s/deg, 'incident_angle': deg}]
+}
+```
+
+These files can be processed and plotted like any other waveform, for example as a record section sorted by distance with `quick` (use `record_option: seconds` in the plot configuration, so the direct P of all the receiver functions is aligned at *time_shift* seconds):
+
+```bash
+>> surfquake quick -w "./rfs/rfs_individual/NET.STA/*HHR*.h5" --plot_config plot_record.yaml
+```
+
+Every run of `rf_compute` replaces the individual files of the stations it processes, so the folder always contains the accepted receiver functions of the last run.
 
 ## Examples CLI
 

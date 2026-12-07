@@ -174,15 +174,15 @@ surfquake rf_map --generate ./Rfs_Example/configs/cfg_map.json
     "max_distance": 90.0,
     "min_magnitude": 5.5,
     "color_by": "depth",
-    "projection": "azimuthal_equidistant",
+    "projection": "robinson",
     "land_color": "#e8dcc4",
     "ocean_color": "#cfe3f3",
     "resolution": "110m",
-    "distance_circles": [30, 60, 90, 120, 150],
+    "distance_circles": [30, 90],
     "baz_rose": true,
     "baz_bin": 10.0,
     "title": null,
-    "show": false
+    "show": true
 }
 ```
 
@@ -320,7 +320,9 @@ surfquake rf_compute --generate ./Rfs_Example/configs/cfg_compute.json
     },
     "reject_file": null,
     "plot": true,
-    "plot_dir": null
+    "plot_dir": null,
+    "save_individual": true,
+    "save_individual_dir": null
 }
 ```
 
@@ -341,7 +343,13 @@ The automatic quality control (`qc`) rejects a receiver function when:
 surfquake rf_compute -c ./Rfs_Example/configs/cfg_compute.json
 ```
 
-The terminal prints, for every station, how many receiver functions were computed and how many were accepted. The rejected ones are **not deleted**: they stay in `rfs.h5` with the flag `accepted = false` and the reason in `reject_reason`. At the end, one figure per station is written to `./Rfs_Example/rfs/rf_figures`.
+The terminal prints, for every station, how many receiver functions were computed and how many were accepted. The rejected ones are **not deleted**: they stay in `rfs.h5` with the flag `accepted = false` and the reason in `reject_reason`. At the end, one figure per station is written to `./Rfs_Example/rfs/rf_figures`, and every accepted receiver function is also saved as individual H5 files, one per component, in `./Rfs_Example/rfs/rfs_individual` (`save_individual`). Each file carries the `geodetic` header of its earthquake (distance, back-azimuth, event and P arrival), so you can open them with `quick`, for example as a record section sorted by distance:
+
+```bash
+surfquake quick -w "./Rfs_Example/rfs/rfs_individual/9H.TR41/*HHR*.h5" --plot_config ./Rfs_Example/configs/plot_record.yaml
+```
+
+with `plot_type: record` and `record_option: seconds` in `plot_record.yaml`: every trace starts `time_shift` (5 s) before the direct P, so all the direct P arrivals are aligned at 5 s.
 
 In our run, 375 of the 798 receiver functions of the 13 stations were accepted. The station with the best record, TR41 at the northern end of the profile, kept 68 of 85, while TR03, at the southern end, kept only 9 of 56. Why so many rejections? You can list the reasons with a few lines of Python:
 
