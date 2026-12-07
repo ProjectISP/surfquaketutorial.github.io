@@ -106,83 +106,75 @@ Second: [<span style="color:#5DADE2;">Earth Velocity models examples</span>](htt
 
 
 ## <span style="color:darkcyan;"> **ToolBoxes** </span>
-<div class="sq-map">
-  <section class="sq-category sq-category--start" aria-label="Getting Started">
-    <h3>Getting Started</h3>
-    <div class="sq-items">
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/seismic_data_files/">Seismic Files</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/metadata/">Metadata</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/project/">Project</a>
-    </div>
-  </section>
-  <section class="sq-category sq-category--tutorial" aria-label="Tutorial Book">
-    <h3>Tutorial Book</h3>
-    <div class="sq-items">
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/tutorials/overview/">Overview</a>
-    </div>
-  </section>
-  <section class="sq-category sq-category--signal" aria-label="Signal Processing">
-    <h3>Signal Processing</h3>
-    <div class="sq-items">
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/processing_overview/">Overview</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/examples/">Examples</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/trace_header_documentation/">Trace Header</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/explore_data/">Data Availability</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/scripts/">My Scripts</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/processing_config/">Processing Traces</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/processing_stream_config/">Processing Stream</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/beamforming_documentation/">Beamforming</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/particle_motion_documentation/">Particle Motion</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/spectral_analysis_documentation/">Time-Frequency Analysis</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/characteristic_functions_documentation/">Characteristic Functions</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/plotting_interaction_documentation/">Plotting Interaction</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/bash_script/">Bash Script Interaction</a>
-    </div>
-  </section>
-  <section class="sq-category sq-category--event" aria-label="Event Analysis">
-    <h3>Event Analysis</h3>
-    <div class="sq-items">
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/picker/">Phase Picker</a>
-      <div class="sq-subgroup">
-        <h4>Event Associator</h4>
-        <div class="sq-items">
-          <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/associate/">Clustering Associate</a>
-          <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/coincidence/">Coincidence Trigger</a>
-        </div>
-      </div>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/locate/">Event Location</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/source/">Source Parameters</a>
-      <div class="sq-subgroup">
-        <h4>Focal Mechanism</h4>
-        <div class="sq-items">
-          <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/focmec/">First Motion Polarity</a>
-          <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/mti/">Moment Tensor Inversion</a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="sq-category sq-category--noise" aria-label="Noise Processing">
-    <h3>Noise Processing</h3>
-    <div class="sq-items">
-      <div class="sq-subgroup">
-        <h4>PPSD</h4>
-        <div class="sq-items">
-          <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/ppsd_DB/">Database</a>
-          <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/ppsd_plot/">Plotting &amp; Statistics</a>
-        </div>
-      </div>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/ambient_noise/">Ambient Noise Processing</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/dispersion_curves_processing/">Dispersion Curves Processing</a>
-    </div>
-  </section>
-  <section class="sq-category sq-category--utils" aria-label="Utilities">
-    <h3>Utilities</h3>
-    <div class="sq-items">
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/create_metadata/">Create Metadata</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/manage_catalog/">Manage Catalog</a>
-      <a class="sq-link" href="https://projectisp.github.io/surfquaketutorial.github.io/build_mti/">Build MTI Config</a>
-    </div>
-  </section>
+<div class="sq-tree">
+  <div class="sq-root"><span>surfQuake</span></div>
+  <ul class="sq-branches">
+    <li class="sq-branch sq-branch--start"><span class="sq-node">Getting Started</span>
+      <ul class="sq-leaves">
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/seismic_data_files/">Seismic Files</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/metadata/">Metadata</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/project/">Project</a></li>
+      </ul></li>
+    <li class="sq-branch sq-branch--tutorial"><span class="sq-node">Tutorial Book</span>
+      <ul class="sq-leaves">
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/tutorials/overview/">Overview</a></li>
+      </ul></li>
+    <li class="sq-branch sq-branch--signal"><span class="sq-node">Signal Processing</span>
+      <ul class="sq-leaves">
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/processing_overview/">Overview</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/examples/">Examples</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/trace_header_documentation/">Trace Header</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/explore_data/">Data Availability</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/scripts/">My Scripts</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/processing_config/">Processing Traces</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/processing_stream_config/">Processing Stream</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/beamforming_documentation/">Beamforming</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/particle_motion_documentation/">Particle Motion</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/spectral_analysis_documentation/">Time-Frequency Analysis</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/characteristic_functions_documentation/">Characteris&shy;tic Functions</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/plotting_interaction_documentation/">Plotting Interaction</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/synthetic_tutorial/">Generate Test Signals</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/bash_script/">Bash Script Interaction</a></li>
+      </ul></li>
+    <li class="sq-branch sq-branch--event"><span class="sq-node">Event Analysis</span>
+      <ul class="sq-leaves">
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/picker/">Phase Picker</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/xcorr_picker/">Xcorr Picker</a></li>
+        <li class="sq-group"><span>Event Associator</span>
+          <ul class="sq-leaves">
+            <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/associate/">Clustering Associate</a></li>
+            <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/coincidence/">Coincidence Trigger</a></li>
+          </ul></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/locate/">Event Location</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/source/">Source Parameters</a></li>
+        <li class="sq-group"><span>Focal Mechanism</span>
+          <ul class="sq-leaves">
+            <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/focmec/">First Motion Polarity</a></li>
+            <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/mti/">Moment Tensor Inversion</a></li>
+          </ul></li>
+      </ul></li>
+    <li class="sq-branch sq-branch--noise"><span class="sq-node">Noise Processing</span>
+      <ul class="sq-leaves">
+        <li class="sq-group"><span>PPSD</span>
+          <ul class="sq-leaves">
+            <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/ppsd_DB/">Database</a></li>
+            <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/ppsd_plot/">Plotting &amp; Statistics</a></li>
+          </ul></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/ambient_noise/">Ambient Noise Processing</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/dispersion_curves_processing/">Dispersion Curves Processing</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/ellipticity/">Rayleigh-wave Ellipticity</a></li>
+      </ul></li>
+    <li class="sq-branch sq-branch--rf"><span class="sq-node">Receiver Functions</span>
+      <ul class="sq-leaves">
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/receiver_functions/">Receiver Functions</a></li>
+      </ul></li>
+    <li class="sq-branch sq-branch--utils"><span class="sq-node">Utilities</span>
+      <ul class="sq-leaves">
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/create_metadata/">Create Metadata</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/manage_catalog/">Manage Catalog</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/build_mti/">Build MTI Config</a></li>
+      </ul></li>
+  </ul>
 </div>
 
 
