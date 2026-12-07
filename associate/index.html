@@ -1773,6 +1773,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#how-real-associates-picks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How REAL associates picks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#events-associator-from-cli" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1796,10 +1807,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#run-phase-picker-from-cli" class="md-nav__link">
+  <a href="#run-the-associator-from-cli" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Run Phase Picker from CLI
+        Run the associator from CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#input-the-picks-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input: the picks folder
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output files
       
     </span>
   </a>
@@ -1843,12 +1876,12 @@
   <a href="#parametrization-details" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Parametrization Details
+        Parametrization details
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Parametrization Details">
+    <nav class="md-nav" aria-label="Parametrization details">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1896,10 +1929,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#parameter-interactions" class="md-nav__link">
+  <a href="#fixed-values" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Parameter interactions
+        Fixed values
       
     </span>
   </a>
@@ -1958,6 +1991,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
   
 </li>
       
@@ -2643,7 +2687,21 @@
 
 
 <h1 id="rapid-earthquake-association-and-location-real">Rapid Earthquake Association and Location (REAL)</h1>
-<p>The main goal of this tool is to associate the arrival times of different P- and S-waves to the their corresponding events. The associator algorythm used in surfquake is REAL (<a href="https://github.com/Dal-mzhang/REAL/"><span style="color:#5DADE2;">Zhang et al., 2019</span></a>). The user needs to set the input parameters and point to the folder where the picks have been storaged. In th following sections it will be describe the surfquake imprementation of REAL, for a full description of the parameters visit <a href="https://github.com/Dal-mzhang/REAL/blob/master/REAL_userguide_July2021.pdf"><span style="color:#5DADE2;">REAL cookbook</span></a></p>
+<p>The associator groups the P and S picks of many stations into earthquakes. A pick is only a time at one station; after the association, each earthquake has an origin time, a first location and the list of picks that belong to it. Picks that fit no earthquake (noise, teleseisms, false detections) are left out.</p>
+<p>surfquake uses REAL (Zhang et al., 2019). This page explains how surfquake runs REAL, what each parameter of the configuration file does, and how to choose its values. For the complete description of REAL, see the <a href="https://github.com/Dal-mzhang/REAL/blob/master/REAL_userguide_July2021.pdf" rel="noopener noreferrer" target="_blank"><span style="color:#5DADE2;">REAL user guide</span></a>. For a worked example with real data, see the <a href="../tutorials/location_tutorial/"><span style="color:#5DADE2;">Location tutorial</span></a>.</p>
+<hr />
+<h2 id="how-real-associates-picks">How REAL associates picks</h2>
+<p>REAL works day by day. For each P pick of the day, called the <strong>initiating pick</strong>:</p>
+<ol>
+<li>It builds a 3D grid of trial hypocentres around the station of that pick (Figure 1a, b).</li>
+<li>At each node, it predicts the P and S arrival times at every station with the travel-time table, and counts the picks that fall inside a time window around each prediction (Figure 1c).</li>
+<li>The node with the most picks (and the smallest time residual) is the candidate event.</li>
+<li>Candidates closer in time than <code>EVENT_TIME_WINDOW</code> are the same earthquake seen from different initiating picks: only the one with more picks is kept. Candidates with fewer picks than the thresholds are removed (Figure 1d).</li>
+<li>The surviving events are relocated with simulated annealing.</li>
+</ol>
+<p><img alt="REAL parameters" src="../img/real_parameters.png" /></p>
+<p><strong>Figure 1.</strong> The REAL parameters drawn with the Granada example of the <a href="../tutorials/location_tutorial/"><span style="color:#5DADE2;">Location tutorial</span></a>. <strong>(a)</strong> The search grid (blue dots) is centred on the station of the initiating pick (UMV15, orange), not on the geographic frame (purple). The dashed green circle is the reach of the travel-time table. <strong>(b)</strong> Depth section of the same grid: 17 × 17 nodes every 0.6° and 6 depths every 10 km. The green ticks on the right are the depths of the travel-time table, every 2 km. <strong>(c)</strong> Picks of the 21:36 earthquake against distance. A trial hypocentre keeps the picks inside the P and S windows (shaded); filled symbols are the picks REAL associated, open symbols the picks it left out. <strong>(d)</strong> P and S picks of the 6 events found. The grey bands are the <code>EVENT_TIME_WINDOW</code> around each origin time; the dashed lines are the minimum numbers of P and S picks.</p>
+<hr />
 <h2 id="events-associator-from-cli">Events Associator from CLI</h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Key Arguments:
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        -i, --inventory_file     [REQUIRED] Path to station metadata (XML or RESP)
@@ -2656,19 +2714,60 @@
 <h3 id="interactive-help">Interactive help</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>associate<span class="w"> </span>-h
 </code></pre></div>
-<h3 id="run-phase-picker-from-cli">Run Phase Picker from CLI</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>associate<span class="w"> </span>-i<span class="w"> </span>/surfquake_test/metadata/inv_all.xml<span class="w"> </span>-p<span class="w"> </span>/surfquake_test/test_picking_final<span class="w"> </span>-c<span class="w"> </span>/surfquake_test/config_files/real_config.ini
+<h3 id="run-the-associator-from-cli">Run the associator from CLI</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>associate<span class="w"> </span>-i<span class="w"> </span>./metadata/ES_network.xml<span class="w"> </span>-p<span class="w"> </span>./picks<span class="w"> </span>-c<span class="w"> </span>./configs/real_config.ini<span class="w"> </span>-w<span class="w"> </span>./associate/work<span class="w"> </span>-s<span class="w"> </span>./associate/output
 </code></pre></div>
+<h3 id="input-the-picks-folder">Input: the picks folder</h3>
+<p>The picks folder is the output folder of <code>surfquake pick</code>. REAL reads only its <strong>daily folders</strong>, named <code>yyyymmdd</code> (for example <code>20210126</code>), with one file per station and phase (<code>ES.EADA.P.txt</code>, <code>ES.EADA.S.txt</code>). Other files and folders are ignored by REAL.</p>
+<p>The <code>.txt</code> and <code>.csv</code> files at the top of the picks folder (<code>nll_picks.txt</code>, <code>nll_picks_polarities.txt</code> from <code>surfquake polarity</code>, ...) are used after the association, to fill the component and the first-motion polarity of each associated pick in <code>nll_input.txt</code>.</p>
+<h3 id="output-files">Output files</h3>
+<p>The output folder (<code>-s</code>) contains:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>catalog_sel.txt</code></td>
+<td>One line per event: number, date, origin time, time residual, latitude, longitude, depth, magnitude (not calibrated), number of P, S and P+S picks, stations with P and S, azimuthal gap.</td>
+</tr>
+<tr>
+<td><code>phase_sel.txt</code></td>
+<td>The same event lines, each followed by its associated picks: network, station, phase, arrival time (s of the day), travel time, amplitude, residual, weight, azimuth.</td>
+</tr>
+<tr>
+<td><code>hypolocSA.dat</code>, <code>hypophase.dat</code></td>
+<td>Events relocated with simulated annealing, and their phases in hypoinverse format.</td>
+</tr>
+<tr>
+<td><code>phase_sel_total.txt</code></td>
+<td>All the events and picks, as read by surfquake.</td>
+</tr>
+<tr>
+<td><code>nll_input.txt</code></td>
+<td>The associated picks in NonLinLoc format, with components and polarities. <strong>This is the input of <code>surfquake locate</code>.</strong></td>
+</tr>
+<tr>
+<td><code>t_dist.dat</code></td>
+<td>Travel time against distance of the associated picks, to check the association.</td>
+</tr>
+</tbody>
+</table>
+<p>The working folder (<code>-w</code>) keeps the station file (<code>station.dat</code>), the travel-time table (<code>ttdb.txt</code>) and <code>ttdb_info.json</code>. The table is reused while the velocity model and the travel-time grid do not change.</p>
+<hr />
 <h2 id="config-files">Config files</h2>
-<p>The parametrization of the Event Assocciator tool can be storaged in a file.ini. An example of this file is as follows:</p>
+<p>The parameters of the associator are stored in a <code>.ini</code> file.</p>
 <h3 id="create-a-template-config-file">Create a template config file</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Key Arguments:
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>            -c, --config_type    [REQUIRED]         Config type 
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>            -c, --config_type    [REQUIRED]         Config type
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>            -o, --output_folder  [REQUIRED]         Output_folder for saving configuration
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>real_config<span class="w"> </span>-o<span class="w"> </span>./configs
 </code></pre></div>
-<p><div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>[GEOGRAPHIC_FRAME]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>[GEOGRAPHIC_FRAME]
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>LAT_REF_MAX = 43.0000
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>LAT_REF_MIN = 42.0000
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>LON_REF_MIN = 0.8000
@@ -2687,81 +2786,261 @@
 <a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>DEPTH_RANGE = 50.00
 <a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>DEPTH_GRID_RESOLUTION_SIZE = 2.00
 <a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>HORIZONTAL_GRID_RESOLUTION_SIZE = 0.01
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>#
-<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>[THRESHOLD_PICKS]
-<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>MIN_NUM_P_WAVE_PICKS = 3
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>MIN_NUM_S_WAVE_PICKS = 1
-<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>NUM_STATIONS_RECORDED = 1
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a># Optional: 1D velocity model (TauP .nd or .tvel) to compute the travel-time table.
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a># Leave it empty to use the model distributed with surfquake.
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>VELOCITY_MODEL =
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>#
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>[THRESHOLD_PICKS]
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>MIN_NUM_P_WAVE_PICKS = 3
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>MIN_NUM_S_WAVE_PICKS = 1
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>NUM_STATIONS_RECORDED = 1
 </code></pre></div>
-The performance of REAL depends critically on parameter tuning. These parameters control:
-1) Search geometry
-2) Grid resolution
-3) Time tolerance
-4) Pick thresholds</p>
-<h2 id="parametrization-details">Parametrization Details</h2>
-<p>The parameters in the configuration file define the geographic limits of the study area, the search volume used by REAL, the resolution of the travel-time grid, and the minimum number of picks required to accept an association. A good configuration should cover the target region and the seismic network while avoiding search windows that are unnecessarily large.</p>
+<hr />
+<h2 id="parametrization-details">Parametrization details</h2>
+<p>Each parameter becomes one value of the REAL command line. The table shows where it goes:</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Parameter</th>
+<th>Unit</th>
+<th>REAL option</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GEOGRAPHIC_FRAME</td>
+<td><code>LAT_REF_MAX</code>, <code>LAT_REF_MIN</code></td>
+<td>deg</td>
+<td><code>-D</code> (centre latitude)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>LON_REF_MAX</code>, <code>LON_REF_MIN</code></td>
+<td>deg</td>
+<td>(only for a check)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>DEPTH</code></td>
+<td>km</td>
+<td>not used</td>
+</tr>
+<tr>
+<td>GRID_SEARCH_PARAMETERS</td>
+<td><code>HORIZONTAL_SEARCH_RANGE</code></td>
+<td>deg</td>
+<td><code>-R</code> rx</td>
+</tr>
+<tr>
+<td></td>
+<td><code>DEPTH_SEARCH_RANGE</code></td>
+<td>km</td>
+<td><code>-R</code> rh</td>
+</tr>
+<tr>
+<td></td>
+<td><code>HORIZONTAL_SEARCH_GRID_SIZE</code></td>
+<td>deg</td>
+<td><code>-R</code> tdx</td>
+</tr>
+<tr>
+<td></td>
+<td><code>DEPTH_SEARCH_GRID_SIZE</code></td>
+<td>km</td>
+<td><code>-R</code> tdh</td>
+</tr>
+<tr>
+<td></td>
+<td><code>EVENT_TIME_WINDOW</code></td>
+<td>s</td>
+<td><code>-R</code> tint</td>
+</tr>
+<tr>
+<td>TRAVEL_TIME_GRID_SEARCH</td>
+<td><code>HORIZONTAL_RANGE</code></td>
+<td>deg</td>
+<td><code>-G</code> trx</td>
+</tr>
+<tr>
+<td></td>
+<td><code>DEPTH_RANGE</code></td>
+<td>km</td>
+<td><code>-G</code> trh</td>
+</tr>
+<tr>
+<td></td>
+<td><code>HORIZONTAL_GRID_RESOLUTION_SIZE</code></td>
+<td>deg</td>
+<td><code>-G</code> tdx</td>
+</tr>
+<tr>
+<td></td>
+<td><code>DEPTH_GRID_RESOLUTION_SIZE</code></td>
+<td>km</td>
+<td><code>-G</code> tdh</td>
+</tr>
+<tr>
+<td></td>
+<td><code>VELOCITY_MODEL</code></td>
+<td>file</td>
+<td>travel-time table (TauP)</td>
+</tr>
+<tr>
+<td>THRESHOLD_PICKS</td>
+<td><code>MIN_NUM_P_WAVE_PICKS</code></td>
+<td>picks</td>
+<td><code>-S</code> np0</td>
+</tr>
+<tr>
+<td></td>
+<td><code>MIN_NUM_S_WAVE_PICKS</code></td>
+<td>picks</td>
+<td><code>-S</code> ns0</td>
+</tr>
+<tr>
+<td></td>
+<td><code>NUM_STATIONS_RECORDED</code></td>
+<td>stations</td>
+<td><code>-S</code> npsboth0</td>
+</tr>
+</tbody>
+</table>
 <h3 id="geographic-frame">Geographic frame</h3>
-<p>The <code>GEOGRAPHIC_FRAME</code> section defines the spatial limits used by the associator.</p>
 <ul>
-<li><code>LAT_REF_MAX</code> / <code>LAT_REF_MIN</code>: Maximum and minimum latitude of the study area.</li>
-<li><code>LON_REF_MAX</code> / <code>LON_REF_MIN</code>: Maximum and minimum longitude of the study area.</li>
-<li><code>DEPTH</code>: Maximum depth, in kilometres, considered during the association.</li>
+<li><code>LAT_REF_MAX</code> / <code>LAT_REF_MIN</code>, <code>LON_REF_MAX</code> / <code>LON_REF_MIN</code>: limits of the study area.</li>
+<li><code>DEPTH</code>: kept for compatibility. It is not used.</li>
 </ul>
-<p>The geographic frame should include the complete station network and the expected seismicity area. It is recommended to add a small margin around the network, usually around <code>0.5–1.0°</code>. If the area is too large, REAL can generate more false associations. If it is too small, events located close to the borders may be missed.</p>
+<p>The frame does <strong>not</strong> limit the search: REAL searches around the station of each initiating pick (Figure 1a). surfquake uses the frame only for two things:</p>
+<ul>
+<li>The mean of <code>LAT_REF_MAX</code> and <code>LAT_REF_MIN</code> is the centre latitude that REAL uses to convert degrees of longitude to km.</li>
+<li>If the distance from the centre of the frame to its corner is larger than <code>HORIZONTAL_RANGE</code>, surfquake prints a warning: the travel-time table may not reach the whole area.</li>
+</ul>
+<p>So the frame only needs to cover your network and your seismicity.</p>
 <h3 id="grid-search-parameters">Grid search parameters</h3>
-<p>The <code>GRID_SEARCH_PARAMETERS</code> section controls the event search volume and the time window used to group picks.</p>
 <ul>
-<li><code>HORIZONTAL_SEARCH_RANGE</code>: Horizontal distance, in degrees, used during the event search.</li>
-<li><code>DEPTH_SEARCH_RANGE</code>: Maximum depth range, in kilometres, used during the event search.</li>
-<li><code>EVENT_TIME_WINDOW</code>: Time window, in seconds, used to associate picks that may belong to the same event.</li>
-<li><code>HORIZONTAL_SEARCH_GRID_SIZE</code>: Horizontal spacing, in degrees, of the search grid.</li>
-<li><code>DEPTH_SEARCH_GRID_SIZE</code>: Vertical spacing, in kilometres, of the search grid.</li>
+<li><code>HORIZONTAL_SEARCH_RANGE</code>: the grid goes from −range to +range around the station of the initiating pick, in latitude and longitude.</li>
+<li><code>HORIZONTAL_SEARCH_GRID_SIZE</code>: distance between nodes in latitude. In longitude, it is divided by cos(centre latitude), so both steps are the same in km.</li>
+<li><code>DEPTH_SEARCH_RANGE</code>: the grid goes from 0 km to this depth.</li>
+<li><code>DEPTH_SEARCH_GRID_SIZE</code>: distance between nodes in depth.</li>
+<li><code>EVENT_TIME_WINDOW</code>: two candidate events with origin times closer than this window are the same earthquake; the one with more picks is kept.</li>
 </ul>
-<p>As a general rule, the horizontal search range should be larger than twice the average station spacing. Dense networks can usually work with values around <code>0.5–1.0°</code>, medium-density networks with <code>1–2°</code>, and sparse networks with <code>2–4°</code>.</p>
-<p>The grid size defines the precision and computational cost of the search. Smaller values improve the resolution but increase the execution time. Typical values for <code>HORIZONTAL_SEARCH_GRID_SIZE</code> are <code>0.02–0.05°</code> for production runs and <code>0.05–0.1°</code> for testing. Values larger than <code>0.2°</code> should normally be avoided. For <code>DEPTH_SEARCH_GRID_SIZE</code>, common values are <code>2–5 km</code>.</p>
-<p>The <code>EVENT_TIME_WINDOW</code> should be adapted to the seismicity rate. Low-seismicity regions can use wider windows, such as <code>90–120 s</code>. For swarms or regions with many close events, shorter windows, such as <code>30–60 s</code>, usually reduce false associations.</p>
+<p><strong>How large is the grid?</strong> Call <span class="arithmatex">\(r_x\)</span> = <code>HORIZONTAL_SEARCH_RANGE</code>, <span class="arithmatex">\(d_x\)</span> = <code>HORIZONTAL_SEARCH_GRID_SIZE</code>, <span class="arithmatex">\(r_z\)</span> = <code>DEPTH_SEARCH_RANGE</code> and <span class="arithmatex">\(d_z\)</span> = <code>DEPTH_SEARCH_GRID_SIZE</code>. The number of trial hypocentres is</p>
+<div class="arithmatex">\[
+N = \left(\frac{2\,r_x}{d_x} + 1\right)^2 \left(\frac{r_z}{d_z} + 1\right)
+\]</div>
+<p>and REAL tests all of them for every P pick of the day. With the template values, <span class="arithmatex">\(N = 17 \times 17 \times 6 = 1734\)</span>. Halving both steps gives <span class="arithmatex">\(33 \times 33 \times 11 = 11979\)</span> nodes, seven times slower.</p>
+<p><strong>The grid size also sets the time tolerance.</strong> A pick is accepted at a node if it arrives within a window around the predicted time. The half-width of the window is the time that P (or S) needs to cross one cell of the grid:</p>
+<div class="arithmatex">\[
+\Delta t_P = \frac{\sqrt{2\,(111.19\,d_x)^2 + d_z^2}}{6.2\ \text{km/s}}, \qquad \Delta t_S = \Delta t_P\,\frac{6.2}{3.3}
+\]</div>
+<p>With 0.6° and 10 km, <span class="arithmatex">\(\Delta t_P = 15.3\)</span> s and <span class="arithmatex">\(\Delta t_S = 28.8\)</span> s (the shaded bands of Figure 1c). A coarse grid gives wide windows: it is fast and robust for a first association, and the location step (<code>surfquake locate</code>) gives the precise hypocentre. A fine grid gives narrow windows, which separate close events better but may lose picks if the velocity model is poor.</p>
+<p>How to choose them:</p>
+<ul>
+<li><code>HORIZONTAL_SEARCH_RANGE</code> must reach the events from the station that picks them first. For a local network, the size of the network is enough. Larger ranges only cost time.</li>
+<li><code>HORIZONTAL_SEARCH_GRID_SIZE</code>: about the station spacing or a fraction of it. For a regional network (stations 20–50 km apart), 0.1–0.6°; for a dense local network, 0.01–0.05°, with a small search range so that <span class="arithmatex">\(N\)</span> stays reasonable.</li>
+<li><code>DEPTH_SEARCH_RANGE</code>: the deepest expected event. <code>DEPTH_SEARCH_GRID_SIZE</code>: 2–10 km.</li>
+<li><code>EVENT_TIME_WINDOW</code>: shorter than the time between two consecutive earthquakes. REAL raises it to at least <span class="arithmatex">\(2\,\Delta t_S\)</span>. For aftershock sequences and swarms, use the shortest value; for low seismicity, 60–120 s.</li>
+</ul>
 <h3 id="travel-time-grid-search">Travel-time grid search</h3>
-<p>The <code>TRAVEL_TIME_GRID_SEARCH</code> section defines the grid used to compute and store travel times.</p>
 <ul>
-<li><code>HORIZONTAL_RANGE</code>: Maximum horizontal distance, in degrees, covered by the travel-time grid.</li>
-<li><code>DEPTH_RANGE</code>: Maximum depth, in kilometres, covered by the travel-time grid.</li>
-<li><code>HORIZONTAL_GRID_RESOLUTION_SIZE</code>: Horizontal resolution, in degrees, of the travel-time grid.</li>
-<li><code>DEPTH_GRID_RESOLUTION_SIZE</code>: Depth resolution, in kilometres, of the travel-time grid.</li>
+<li><code>HORIZONTAL_RANGE</code>: largest epicentral distance of the table. REAL uses picks only from stations closer than <code>HORIZONTAL_RANGE</code> − 0.05° to the trial hypocentre (the green circle in Figure 1a).</li>
+<li><code>DEPTH_RANGE</code>: deepest source of the table.</li>
+<li><code>HORIZONTAL_GRID_RESOLUTION_SIZE</code>, <code>DEPTH_GRID_RESOLUTION_SIZE</code>: steps of the table. REAL interpolates between them.</li>
+<li><code>VELOCITY_MODEL</code> (optional): 1D model in TauP <code>.nd</code> or <code>.tvel</code> format. If empty, surfquake uses its own model. See <code>surfquake associate -h</code> for the format and an example.</li>
 </ul>
-<p>The travel-time grid must cover the maximum expected distance between stations and possible events. It is recommended to add a margin of approximately <code>20–30%</code>. If the travel-time grid is too small, REAL may not associate any events. Typical resolution values are <code>0.01°</code> horizontally and <code>1–2 km</code> in depth.</p>
+<p>surfquake computes the table with TauP before running REAL. How to choose them:</p>
+<ul>
+<li><code>HORIZONTAL_RANGE</code> must cover the largest distance between an event and the stations that record it. It should also be larger than <code>HORIZONTAL_SEARCH_RANGE</code>.</li>
+<li><code>DEPTH_RANGE</code> must be at least <code>DEPTH_SEARCH_RANGE</code>.</li>
+<li>0.01° and 1–2 km are good steps.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Each range must be a multiple of its step, and the table must have at most 20000 lines, because REAL does not read more. The number of lines is about (<code>HORIZONTAL_RANGE</code> / step) × (<code>DEPTH_RANGE</code> / step + 1): 500 × 26 = 13000 with the template values. If not, surfquake stops before running REAL and tells you which value to change.</p>
+</div>
 <h3 id="pick-thresholds">Pick thresholds</h3>
-<p>The <code>THRESHOLD_PICKS</code> section defines the minimum number of observations required to accept an event candidate.</p>
+<p>An event is kept only if it has at least:</p>
 <ul>
-<li><code>MIN_NUM_P_WAVE_PICKS</code>: Minimum number of P-wave picks required.</li>
-<li><code>MIN_NUM_S_WAVE_PICKS</code>: Minimum number of S-wave picks required.</li>
-<li><code>NUM_STATIONS_RECORDED</code>: Minimum number of stations that must record the event.</li>
+<li><code>MIN_NUM_P_WAVE_PICKS</code> P picks,</li>
+<li><code>MIN_NUM_S_WAVE_PICKS</code> S picks,</li>
+<li><code>MIN_NUM_P_WAVE_PICKS</code> + <code>MIN_NUM_S_WAVE_PICKS</code> picks in total,</li>
+<li><code>NUM_STATIONS_RECORDED</code> stations with both a P and an S pick.</li>
 </ul>
-<p>For small networks with <code>5–8</code> stations, a good starting value for <code>MIN_NUM_P_WAVE_PICKS</code> is usually <code>2–3</code>. For networks with <code>10–15</code> stations, values around <code>3–4</code> are commonly used. The <code>MIN_NUM_S_WAVE_PICKS</code> parameter can initially be set to <code>0</code> and increased later if S-wave picks are reliable. For <code>NUM_STATIONS_RECORDED</code>, dense networks can use <code>3–5</code>, while sparse networks may require <code>2–3</code>.</p>
-<h3 id="parameter-interactions">Parameter interactions</h3>
-<p>The parameters should be tuned together rather than independently. Large search ranges combined with wide time windows can increase the number of false associations. Smaller grid sizes improve precision but increase computation time. Narrow search ranges and short time windows reduce noise, but they can also miss events if the expected event location or origin time is not well constrained.</p>
-<p>A practical workflow is to begin with permissive values, inspect the resulting associations, and then progressively tighten the thresholds, search ranges, and time windows until the number of false associations is reduced without losing valid events.</p>
+<p>Low thresholds find small events but also false ones; high thresholds keep only well-recorded events. A good start is 3–4 P picks and 1–2 S picks. Begin with permissive values, look at <code>catalog_sel.txt</code> and <code>t_dist.dat</code>, and raise them if you find false events.</p>
+<h3 id="fixed-values">Fixed values</h3>
+<p>surfquake runs REAL with these values, which are not in the configuration file:</p>
+<table>
+<thead>
+<tr>
+<th>REAL option</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-V</code> vp0/vs0</td>
+<td>6.2 / 3.3 km/s</td>
+<td>Mean P and S velocities, used for the time windows (not for the travel times, which come from the table).</td>
+</tr>
+<tr>
+<td><code>-S</code> std0</td>
+<td>5 s</td>
+<td>Largest time residual of an event.</td>
+</tr>
+<tr>
+<td><code>-S</code> dtps</td>
+<td>0 s</td>
+<td>Smallest S − P time.</td>
+</tr>
+<tr>
+<td><code>-S</code> nrt</td>
+<td>2</td>
+<td>Window length factor: the window is <span class="arithmatex">\(\pm\Delta t\)</span> around the prediction.</td>
+</tr>
+<tr>
+<td><code>-S</code> drt</td>
+<td>0.01</td>
+<td>Initiating picks closer than drt·<span class="arithmatex">\(\Delta t_P\)</span> to a better one are skipped.</td>
+</tr>
+<tr>
+<td><code>-S</code> nxd</td>
+<td>6</td>
+<td>Events farther than nxd·<code>HORIZONTAL_RANGE</code> from their nearest station are removed (in practice, none).</td>
+</tr>
+<tr>
+<td><code>-S</code> rsel</td>
+<td>10</td>
+<td>Picks with residual larger than rsel times the event residual are removed.</td>
+</tr>
+</tbody>
+</table>
+<hr />
 <h2 id="events-associator-from-library">Events Associator from Library</h2>
 <h3 id="classes">Classes</h3>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/real/real_core.py"><code>RealCore</code></a></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">RealCore</span><span class="p">:</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">metadata_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">real_config</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RealConfig</span><span class="p">],</span> <span class="n">picking_directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">working_directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>                 <span class="n">output_directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">metadata_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">real_config</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">RealConfig</span><span class="p">],</span> <span class="n">picking_directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>                 <span class="n">working_directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">output_directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="sd">        ----------</span>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="sd">        Parameters</span>
 <a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="sd">        ----------</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="sd">        metadata_file str: Path to the inventory information of stations coordinates and instrument description</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="sd">        metadata_file str: Path to the station metadata (coordinates and instrument response).</span>
 <a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="sd">        real_config: Either the path to a real_config.ini or a RealConfig object.</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="sd">        picking_directory str: Root path to the folder wher picks P and S wave arrival time picks are storage</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="sd">        working_directory str: Root path to the folder that the associator uses to save intermediate files sucha as travel-times.</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="sd">        picking_directory str: Folder with the daily pick folders (output of surfquake pick).</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="sd">        working_directory str: Folder for intermediate files: station file and travel-time table.</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="sd">        output_directory str: Folder for the output files (catalog_sel.txt, phase_sel.txt, nll_input.txt ...).</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="sd">        &quot;&quot;&quot;</span>
 </code></pre></div>
 <h3 id="methods">Methods</h3>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/real/real_core.py"><code>run_real</code></a></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># instance method</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_real</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="c1"># starts the events associator</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="c1"># computes (or reuses) the travel-time table, runs REAL day by day</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="c1"># and writes the output files</span>
 </code></pre></div>
 <h3 id="example-using-library">Example using library</h3>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
@@ -2781,25 +3060,33 @@ The performance of REAL depends critically on parameter tuning. These parameters
 <span class="normal"><a href="#__codelineno-8-15">15</a></span>
 <span class="normal"><a href="#__codelineno-8-16">16</a></span>
 <span class="normal"><a href="#__codelineno-8-17">17</a></span>
-<span class="normal"><a href="#__codelineno-8-18">18</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.real.real_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">RealCore</span>
+<span class="normal"><a href="#__codelineno-8-18">18</a></span>
+<span class="normal"><a href="#__codelineno-8-19">19</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.real.real_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">RealCore</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2"></a>
-<a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="c1"># Inventory Information</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="n">inventory_path</span> <span class="o">=</span> <span class="s2">&quot;/meta/inv_all.xml&quot;</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="c1"># Station metadata</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="n">inventory_path</span> <span class="o">=</span> <span class="s2">&quot;./metadata/ES_network.xml&quot;</span>
 <a id="__codelineno-8-5" name="__codelineno-8-5"></a>
-<a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="c1"># picking Output of PhaseNet</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="n">picks_path</span> <span class="o">=</span> <span class="s1">&#39;/test_surfquake_core/picks&#39;</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a><span class="c1"># Output folder of surfquake pick (daily folders yyyymmdd)</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="n">picks_path</span> <span class="o">=</span> <span class="s2">&quot;./picks&quot;</span>
 <a id="__codelineno-8-8" name="__codelineno-8-8"></a>
-<a id="__codelineno-8-9" name="__codelineno-8-9"></a><span class="c1"># Set working_directory and output</span>
-<a id="__codelineno-8-10" name="__codelineno-8-10"></a><span class="n">working_directory</span> <span class="o">=</span> <span class="s1">&#39;/test_surfquake_core/test_real/working_directory&#39;</span>
-<a id="__codelineno-8-11" name="__codelineno-8-11"></a><span class="n">output_directory</span> <span class="o">=</span> <span class="s1">&#39;/test_surfquake_core/test_real/output_directory&#39;</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9"></a><span class="c1"># Working and output folders</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10"></a><span class="n">working_directory</span> <span class="o">=</span> <span class="s2">&quot;./associate/work&quot;</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11"></a><span class="n">output_directory</span> <span class="o">=</span> <span class="s2">&quot;./associate/output&quot;</span>
 <a id="__codelineno-8-12" name="__codelineno-8-12"></a>
-<a id="__codelineno-8-13" name="__codelineno-8-13"></a><span class="c1"># Set path to REAL configuration</span>
-<a id="__codelineno-8-14" name="__codelineno-8-14"></a><span class="n">config_path</span> <span class="o">=</span> <span class="n">surfquake_test</span><span class="o">/</span><span class="n">config_files</span><span class="o">/</span><span class="n">real_config</span><span class="o">.</span><span class="n">ini</span>
-<a id="__codelineno-8-15" name="__codelineno-8-15"></a><span class="c1"># Run association</span>
-<a id="__codelineno-8-16" name="__codelineno-8-16"></a><span class="n">rc</span> <span class="o">=</span> <span class="n">RealCore</span><span class="p">(</span><span class="n">inventory_path</span><span class="p">,</span> <span class="n">config_path</span><span class="p">,</span> <span class="n">picks_path</span><span class="p">,</span> <span class="n">working_directory</span><span class="p">,</span> <span class="n">output_directory</span><span class="p">)</span>
-<a id="__codelineno-8-17" name="__codelineno-8-17"></a><span class="n">rc</span><span class="o">.</span><span class="n">run_real</span><span class="p">()</span>
-<a id="__codelineno-8-18" name="__codelineno-8-18"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;End of Events AssociationProcess, please see for results: &quot;</span><span class="p">,</span> <span class="n">output_directory</span><span class="p">)</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13"></a><span class="c1"># REAL configuration</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14"></a><span class="n">config_path</span> <span class="o">=</span> <span class="s2">&quot;./configs/real_config.ini&quot;</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15"></a>
+<a id="__codelineno-8-16" name="__codelineno-8-16"></a><span class="c1"># Run association</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17"></a><span class="n">rc</span> <span class="o">=</span> <span class="n">RealCore</span><span class="p">(</span><span class="n">inventory_path</span><span class="p">,</span> <span class="n">config_path</span><span class="p">,</span> <span class="n">picks_path</span><span class="p">,</span> <span class="n">working_directory</span><span class="p">,</span> <span class="n">output_directory</span><span class="p">)</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18"></a><span class="n">rc</span><span class="o">.</span><span class="n">run_real</span><span class="p">()</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;End of the association, see the results in:&quot;</span><span class="p">,</span> <span class="n">output_directory</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>Zhang, Miao, et al. "Rapid earthquake association and location." <em>Seismological Research Letters</em> 90.6 (2019): 2276–2284.</li>
+<li>Crotwell, H. Philip, Thomas J. Owens, and Jeroen Ritsema. "The TauP Toolkit: Flexible seismic travel-time and ray-path utilities." <em>Seismological Research Letters</em> 70.2 (1999): 154–160.</li>
+</ul>
 
 
 
