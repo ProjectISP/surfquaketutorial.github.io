@@ -103,6 +103,9 @@ MIN_NUM_S_WAVE_PICKS = 1
 NUM_STATIONS_RECORDED = 1
 ```
 
+
+![Screenshot](img/real_parameters.png)
+
 Why these values?
 
 - **Geographic frame.** The stations go from 35.3° N to 38.6° N and from 6.7° W to 1.2° W. The frame covers the sequence and most of the network.
