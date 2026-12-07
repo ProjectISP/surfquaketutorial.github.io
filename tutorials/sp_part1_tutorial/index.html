@@ -8,13 +8,13 @@
       
       
       
-        <link rel="canonical" href="https://github.com/rcabdia/SurfQuake/tutorials/tutorial1/">
+        <link rel="canonical" href="https://github.com/rcabdia/SurfQuake/tutorials/sp_part1_tutorial/">
       
       
         <link rel="prev" href="../overview/">
       
       
-        <link rel="next" href="../tutorial1_part2/">
+        <link rel="next" href="../sp_part2_tutorial/">
       
       
         
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#basic-signal-processing-tutorial-1" class="md-skip">
+        <a href="#basic-signal-processing-1" class="md-skip">
           Skip to content
         </a>
       
@@ -874,7 +874,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial1_part2/" class="md-nav__link">
+      <a href="../sp_part2_tutorial/" class="md-nav__link">
         
   
   
@@ -902,7 +902,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial1_part3/" class="md-nav__link">
+      <a href="../sp_part3_tutorial/" class="md-nav__link">
         
   
   
@@ -958,7 +958,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial2/" class="md-nav__link">
+      <a href="../time_frequency_tutorial/" class="md-nav__link">
         
   
   
@@ -2524,7 +2524,7 @@
 
 
 
-<h1 id="basic-signal-processing-tutorial-1"><span style="color:darkcyan;"> <strong>Basic Signal Processing Tutorial 1</strong> </span></h1>
+<h1 id="basic-signal-processing-1"><span style="color:darkcyan;"> <strong>Basic Signal Processing 1</strong> </span></h1>
 <p>In this tutorial, we will learn how to work with the commands: <code>make_config</code>, <code>explore</code>, <code>info</code> and <code>quick</code> to process your seismic waveforms.</p>
 <p>In this tutorial we will follow this structure:</p>
 <ul>
@@ -2566,7 +2566,7 @@
 </code></pre></div>
 <p>In this example we use the wildcard <code>*</code>, which means all files. No worries, only seismic files will be read.</p>
 <p>Other useful wildcards are <code>*Z*</code> (all vertical components) or <code>*VALC*</code> (only station VALC). Keep in mind that wildcards work on the <strong>file names</strong>, not on the file headers.</p>
-<p><img alt="Seismic Waveform" src="../img/explore.png" /></p>
+<p><img alt="Seismic Waveform" src="../img/sp1_explore.png" /></p>
 <hr />
 <h2 id="look-at-the-files-header">Look at the files header</h2>
 <p>Now let's look at the header of your files. It tells you a lot about what is inside them, such as the sampling rate, the number of points or the start time.</p>
@@ -2619,7 +2619,7 @@ References           | None                      | None                      | N
 <p>You can also select the specific files that you want to process
 surfquake quick -w "./file1,./file2,./file3"</p>
 </div>
-<p><img alt="Seismic Waveform" src="../img/waveform1.png" /></p>
+<p><img alt="Seismic Waveform" src="../img/sp1_waveform.png" /></p>
 <p>Navigate and process your data interactively. The keyboard shortcuts are printed in the terminal:</p>
 <div class="highlight"><pre><span></span><code>=======================================================
 Plot Interaction Help

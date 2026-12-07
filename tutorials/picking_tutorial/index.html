@@ -722,7 +722,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial1/" class="md-nav__link">
+      <a href="../sp_part1_tutorial/" class="md-nav__link">
         
   
   
@@ -750,7 +750,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial1_part2/" class="md-nav__link">
+      <a href="../sp_part2_tutorial/" class="md-nav__link">
         
   
   
@@ -778,7 +778,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial1_part3/" class="md-nav__link">
+      <a href="../sp_part3_tutorial/" class="md-nav__link">
         
   
   
@@ -834,7 +834,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial2/" class="md-nav__link">
+      <a href="../time_frequency_tutorial/" class="md-nav__link">
         
   
   
@@ -2754,7 +2754,7 @@
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    --project
 </code></pre></div>
 <p>For this tutorial you need to download the <a href="https://github.com/rcabdia/test_surfquake/tree/main/Granada/inputs/waveforms_cut" rel="noopener noreferrer" target="_blank">seismic data here</a> (52 files, about 30 MB). The <a href="https://github.com/rcabdia/test_surfquake/tree/main/Granada/inputs/metadata" rel="noopener noreferrer" target="_blank">metadata</a> is <strong>not needed</strong> to pick, because PhaseNet only looks at the waveforms, but download it too: you will need it in the next steps of the workflow (association and location).</p>
-<p>The config files are the same as in <a href="../tutorial1/">Tutorial 1</a>. All the commands of this tutorial are run from the folder that contains <code>tutorial5</code>.</p>
+<p>The config files are the same as in <a href="../sp_part1_tutorial/">Tutorial 1</a>. All the commands of this tutorial are run from the folder that contains <code>tutorial5</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>PhaseNet is a neural network: running it takes some time and memory. With this small dataset it takes from a few seconds to a few minutes, depending on your computer. If you have a GPU configured for TensorFlow, surfquake uses it automatically.</p>
@@ -2782,7 +2782,7 @@
 </ul>
 <hr />
 <h2 id="step-2-create-a-project">Step 2: Create a project</h2>
-<p>As in <a href="../tutorial1_part2/">Tutorial 1 (Part 2)</a>, the first step is to index the files in a <strong>project</strong>.</p>
+<p>As in <a href="../sp_part2_tutorial/">SIGNAL processing tutorial 1 &amp; 2</a>, the first step is to index the files in a <strong>project</strong>.</p>
 <p>Please review the following documentation:</p>
 <p><a href="https://projectisp.github.io/surfquaketutorial.github.io/project/" rel="noopener noreferrer" target="_blank">Project</a></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>surfquake<span class="w"> </span>project<span class="w"> </span>-d<span class="w"> </span>./tutorial5/data<span class="w"> </span>-s<span class="w"> </span>./tutorial5/project<span class="w"> </span>-n<span class="w"> </span>granada

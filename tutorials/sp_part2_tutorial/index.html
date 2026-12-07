@@ -8,13 +8,13 @@
       
       
       
-        <link rel="canonical" href="https://github.com/rcabdia/SurfQuake/tutorials/tutorial1_part2/">
+        <link rel="canonical" href="https://github.com/rcabdia/SurfQuake/tutorials/sp_part2_tutorial/">
       
       
-        <link rel="prev" href="../tutorial1/">
+        <link rel="prev" href="../sp_part1_tutorial/">
       
       
-        <link rel="next" href="../tutorial1_part3/">
+        <link rel="next" href="../sp_part3_tutorial/">
       
       
         
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#basic-signal-processing-tutorial-2-events-and-record-sections" class="md-skip">
+        <a href="#basic-signal-processing-2-events-and-record-sections" class="md-skip">
           Skip to content
         </a>
       
@@ -722,7 +722,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial1/" class="md-nav__link">
+      <a href="../sp_part1_tutorial/" class="md-nav__link">
         
   
   
@@ -963,7 +963,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial1_part3/" class="md-nav__link">
+      <a href="../sp_part3_tutorial/" class="md-nav__link">
         
   
   
@@ -1019,7 +1019,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial2/" class="md-nav__link">
+      <a href="../time_frequency_tutorial/" class="md-nav__link">
         
   
   
@@ -2585,8 +2585,8 @@
 
 
 
-<h1 id="basic-signal-processing-tutorial-2-events-and-record-sections"><span style="color:darkcyan;"> <strong>Basic Signal Processing Tutorial 2: Events and Record Sections</strong> </span></h1>
-<p>In the <a href="../tutorial1/">first part</a> we processed whole files with <code>quick</code>. In seismology, however, we usually want to look at <strong>earthquakes</strong>: a short window of every station around the arrival of the waves of a known event. In this tutorial, we will learn how to work with the commands <code>project</code> and <code>processing</code> to:</p>
+<h1 id="basic-signal-processing-2-events-and-record-sections"><span style="color:darkcyan;"> <strong>Basic Signal Processing 2: Events and Record Sections</strong> </span></h1>
+<p>In the <a href="../sp_part1_tutorial/">first part</a> we processed whole files with <code>quick</code>. In seismology, however, we usually want to look at <strong>earthquakes</strong>: a short window of every station around the arrival of the waves of a known event. In this tutorial, we will learn how to work with the commands <code>project</code> and <code>processing</code> to:</p>
 <ol>
 <li>Organise the data in a <strong>project</strong>.</li>
 <li>Describe the earthquakes in an <strong>event file</strong>.</li>
@@ -2674,7 +2674,7 @@ Project successfully saved.
 <li>Stores the event, the distance, the back-azimuth and the arrival times in the <a href="https://projectisp.github.io/surfquaketutorial.github.io/trace_header_documentation/" rel="noopener noreferrer" target="_blank">header</a> of every trace.</li>
 </ol>
 <p>The plot opens with the 30 traces (10 stations × 3 components) of the first event, each one starting 10 s before its first arrival:</p>
-<p><img alt="Event traces" src="../img/T1b_standard.png" /></p>
+<p><img alt="Event traces" src="../img/sp2_standard.png" /></p>
 <p>You can pick, process and analyse the traces as in Part 1. When you close the figure window, the terminal asks:</p>
 <div class="highlight"><pre><span></span><code>[Prompt] Finished processing. Type &#39;c&#39; to continue, &#39;r&#39; to reprocess this event, or &#39;e&#39; to exit:
 </code></pre></div>
@@ -2720,7 +2720,7 @@ Project successfully saved.
 <p>To make the figure clearer, we use only the vertical components (<code>-ch HHZ</code>) and a shorter window:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>surfquake<span class="w"> </span>processing<span class="w"> </span>-p<span class="w"> </span>./tutorial1/project/andorra<span class="w"> </span>-i<span class="w"> </span>./tutorial1/metadata/inv_all.xml<span class="w"> </span>-e<span class="w"> </span>./tutorial1/events/events.txt<span class="w"> </span>-c<span class="w"> </span>./tutorial1/configs/typical_config.yaml<span class="w"> </span>-cs<span class="w"> </span><span class="m">5</span><span class="w"> </span>-ce<span class="w"> </span><span class="m">25</span><span class="w"> </span>-ch<span class="w"> </span>HHZ<span class="w"> </span>--phases<span class="w"> </span>p,s,P,S<span class="w"> </span>--plot_config<span class="w"> </span>./tutorial1/configs/plotting_config.yaml
 </code></pre></div>
-<p><img alt="Record section" src="../img/T1b_record_dates.png" /></p>
+<p><img alt="Record section" src="../img/sp2_record_dates.png" /></p>
 <p>What you should see for the first event (magnitude 3.5):</p>
 <ul>
 <li>The stations from <strong>7 km</strong> (PAND) to <strong>69 km</strong> (FNEB).</li>
@@ -2729,7 +2729,7 @@ Project successfully saved.
 <li>The observed arrivals follow the theoretical curves closely: the event location and the station timing are consistent.</li>
 </ul>
 <p>Now change <code>record_option: dates</code> to <code>record_option: seconds</code> and run it again. Each trace is now plotted against the seconds from its <strong>own</strong> start, and since every trace was cut 5 s before its own first arrival, all the P waves are <strong>aligned</strong> at 5 s: the moveout disappears, and the waveforms can be compared directly.</p>
-<p><img alt="Record section aligned on P" src="../img/T1b_record_seconds.png" /></p>
+<p><img alt="Record section aligned on P" src="../img/sp2_record_seconds.png" /></p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>Use <code>scale_factor</code> in the plotting configuration to make the traces larger or smaller, and <code>sort_by: backazimuth</code> to order the stations by direction instead of distance.</p>

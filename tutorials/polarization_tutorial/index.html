@@ -11,10 +11,10 @@
         <link rel="canonical" href="https://github.com/rcabdia/SurfQuake/tutorials/polarization_tutorial/">
       
       
-        <link rel="prev" href="../tutorial1_part3/">
+        <link rel="prev" href="../sp_part3_tutorial/">
       
       
-        <link rel="next" href="../tutorial2/">
+        <link rel="next" href="../time_frequency_tutorial/">
       
       
         
@@ -722,7 +722,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial1/" class="md-nav__link">
+      <a href="../sp_part1_tutorial/" class="md-nav__link">
         
   
   
@@ -750,7 +750,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial1_part2/" class="md-nav__link">
+      <a href="../sp_part2_tutorial/" class="md-nav__link">
         
   
   
@@ -778,7 +778,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial1_part3/" class="md-nav__link">
+      <a href="../sp_part3_tutorial/" class="md-nav__link">
         
   
   
@@ -1047,7 +1047,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tutorial2/" class="md-nav__link">
+      <a href="../time_frequency_tutorial/" class="md-nav__link">
         
   
   
@@ -2623,7 +2623,7 @@
 <li>Rotate all the stations of an event <strong>automatically</strong> with a config file.</li>
 <li>Use polarization to <strong>check the stations</strong>: which measurements can be trusted, and which sensors are not oriented to the north.</li>
 </ol>
-<p>We will use the same data as in <a href="../tutorial1_part2/">Tutorial 1 (Part 2)</a>: 10 stations around Andorra during the seismic sequence of 1 February 2022. We will analyse the largest earthquake, of magnitude <strong>ML 3.5</strong>, at <strong>02:03:00.3 UTC</strong>, 42.500° N, 1.462° E and 5.3 km deep. We will follow this structure:</p>
+<p>We will use the same data as in <a href="../sp_part2_tutorial/">Signal Processing 2</a>: 10 stations around Andorra during the seismic sequence of 1 February 2022. We will analyse the largest earthquake, of magnitude <strong>ML 3.5</strong>, at <strong>02:03:00.3 UTC</strong>, 42.500° N, 1.462° E and 5.3 km deep. We will follow this structure:</p>
 <ul>
 <li><em>Seismic files:</em> tutorial1/data</li>
 <li><em>Metadata:</em> tutorial1/metadata</li>
@@ -2800,7 +2800,7 @@ R = -N\cos(\text{baz}) - E\sin(\text{baz}), \qquad T = N\sin(\text{baz}) - E\cos
 </code></pre></div>
 <ul>
 <li><code>-s GENF</code>: only the station GENF.</li>
-<li><code>--phases p,s,P,S</code>: the phases computed for the header. For local earthquakes, include <code>p</code> and <code>s</code> (see <a href="../tutorial1_part2/">Tutorial 1, Part 2</a>).</li>
+<li><code>--phases p,s,P,S</code>: the phases computed for the header. For local earthquakes, include <code>p</code> and <code>s</code> (see <a href="../sp_part2_tutorial/">Tutorial 1, Part 2</a>).</li>
 <li><code>-cs 5 -ce 20</code>: the cut, in seconds before and after the first theoretical arrival.</li>
 </ul>
 <p>The config file <code>typical_config.yaml</code> removes the trend, tapers and filters the traces between 0.5 and 8.5 Hz.</p>
