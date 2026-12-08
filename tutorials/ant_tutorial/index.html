@@ -1,0 +1,3161 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://github.com/rcabdia/SurfQuake/tutorials/ant_tutorial/">
+      
+      
+        <link rel="prev" href="../rf_tutorial/">
+      
+      
+        <link rel="next" href="../../processing_overview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Ambient Noise - SurfQuake</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/surfquake_toolboxes.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#ambient-noise-empirical-greens-functions-dispersion-curves-and-clock-synchronization-tutorial" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="SurfQuake" class="md-header__button md-logo" aria-label="SurfQuake" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SurfQuake
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ambient Noise
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Installation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../seismic_data_files/" class="md-tabs__link">
+          
+  
+  
+  Getting Started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../overview/" class="md-tabs__link">
+          
+  
+  
+  Tutorial Book
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../processing_overview/" class="md-tabs__link">
+          
+  
+  
+  Signal Processing
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../picker/" class="md-tabs__link">
+          
+  
+  
+  Event Analysis
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ppsd_DB/" class="md-tabs__link">
+          
+  
+  
+  Noise Processing
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../receiver_functions/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Receiver Functions
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../create_metadata/" class="md-tabs__link">
+          
+  
+  
+  Utilities
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="SurfQuake" class="md-nav__button md-logo" aria-label="SurfQuake" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    SurfQuake
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting Started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../seismic_data_files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial Book
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial Book
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sp_part1_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sp_part2_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sp_part3_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic Signal Processing 3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polarization_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polarization & Rotation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../time_frequency_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-Frequency Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../beamforming_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beamfoming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../xcorr_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CrossCorrelation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../picking_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Picking & First Polarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coincidence_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coincidence Trigger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../location_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assoc & Locate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../focmec_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism (FP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../source_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mti_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism (MTI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rf_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receiver Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambient Noise
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambient Noise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-from-noise-to-greens-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: From noise to Green's functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-create-the-data-dictionary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Create the data dictionary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-pre-process-the-noise-and-compute-the-spectral-matrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Pre-process the noise and compute the spectral matrices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-cross-correlate-and-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Cross-correlate and stack
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-look-at-the-egfs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Look at the EGFs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-dispersion-curves" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Dispersion curves
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-clock-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Clock synchronization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-8-run-everything-from-python-and-from-a-bash-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8: Run everything from Python and from a bash script
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 8: Run everything from Python and from a bash script">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#python" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bash-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bash script
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signal Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signal Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trace_header_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trace Header
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explore_data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Availability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Traces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../processing_stream_config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing Stream
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../particle_motion_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Particle Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spectral_analysis_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time-Frequency Analysis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../beamforming_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beamforming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../characteristic_functions_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Characteristic Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plotting_interaction_documentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting Interaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../synthetic_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate Test Signals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    My Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bash_script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bash Script Interaction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Analysis
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event Analysis
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phase Picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../xcorr_picker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Xcorr Picker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Associator
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Event Associator
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../associate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering Associate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coincidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coincidence Trigger
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../locate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Event Location
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../source/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Source Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Focal Mechanism
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Focal Mechanism
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../focmec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First Motion Polarity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moment Tensor Inversion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Noise Processing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Noise Processing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PPSD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    PPSD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ppsd_DB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DataBase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ppsd_plot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plotting & Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ambient_noise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ambient Noise Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dispersion_curves_processing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispersion Curves Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ellipticity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rayleigh-wave Ellipticity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../receiver_functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Receiver Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilities
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../create_metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../manage_catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manage Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="ambient-noise-empirical-greens-functions-dispersion-curves-and-clock-synchronization-tutorial"><span style="color:darkcyan;"> <strong>Ambient Noise: Empirical Green's Functions, Dispersion Curves and Clock Synchronization Tutorial</strong> </span></h1>
+<p>Earthquakes are not the only source of seismic waves. Ocean waves, wind and human activity shake the ground all the time, and every station records this <strong>ambient noise</strong>. At first sight it is just noise, but it hides a lot of information. If we cross-correlate the noise recorded at two stations for a long time and stack the result, the random part cancels and what remains is the wave that travels from one station to the other: the <strong>Empirical Green's Function (EGF)</strong> between the two stations, as if one of them were a source (Shapiro and Campillo, 2004; Bensen et al., 2007). In this tutorial we will use the EGFs for two things: to measure how fast surface waves travel between the stations (<strong>dispersion curves</strong>), and to check whether the <strong>clocks</strong> of the stations are synchronized.</p>
+<p>In this tutorial we will:</p>
+<ol>
+<li>Understand how an EGF is obtained from ambient noise.</li>
+<li>Build the <strong>data dictionary</strong> of the archive (<code>ant_create_dict</code>).</li>
+<li>Pre-process the noise and compute the <strong>spectral matrices</strong> (<code>ant_process_matrix</code>).</li>
+<li><strong>Cross-correlate and stack</strong> all the station pairs, and save the daily stacks (<code>ant_cross_stack</code>).</li>
+<li>Look at the <strong>EGFs</strong> and their symmetry.</li>
+<li>Measure the <strong>group and phase velocity dispersion curves</strong> (<code>cwt_aftan</code>).</li>
+<li>Measure the <strong>clock drift</strong> of every station pair from the daily stacks (<code>ant_clock</code>).</li>
+<li>Run everything from <strong>Python</strong> and from a <strong>bash script</strong>.</li>
+</ol>
+<p>We use three stations of the Global Seismographic Network (network <strong>IU</strong>) in the south of the USA:</p>
+<table>
+<thead>
+<tr>
+<th>Station</th>
+<th>Place</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ANMO</td>
+<td>Albuquerque, New Mexico</td>
+</tr>
+<tr>
+<td>TUC</td>
+<td>Tucson, Arizona</td>
+</tr>
+<tr>
+<td>WVT</td>
+<td>Waverly, Tennessee</td>
+</tr>
+</tbody>
+</table>
+<p>The three stations give three pairs: a short one (ANMO–TUC, a few hundred km) and two long ones (ANMO–WVT and TUC–WVT, more than 1500 km). This is a good set to see how the distance controls the periods that we can measure.</p>
+<!-- FILL: time span of the data (start and end dates), channel downloaded (LHZ/BHZ...) and sampling rate. -->
+
+<p>All the commands are run from the folder that contains <code>tutorial_ant</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>--tutorial_ant
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    --data                         (MiniSEED, one file per day and channel)
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    --metadata
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        --IU_stations.xml
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    --configs
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        --process_matrix.json      (new)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        --cross_stack.json         (new)
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        --clock.json               (new)
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    --project                      (created by surfquake)
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        --data_dict.pkl
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    --matrices                     (created by surfquake)
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    --stacks                       (created by surfquake)
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        --stack
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>            --ZZ
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>        --stack_daily
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>            --ZZ
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    --dispersion                   (created by surfquake)
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    --clock                        (created by surfquake)
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The noise must be recorded at the <strong>same time</strong> at both stations of a pair: only the common days are correlated. A few weeks give stable EGFs at short periods; several months or years are needed for long periods, and for the clock analysis we need a continuous record of at least a couple of months.</p>
+</div>
+<hr />
+<h2 id="step-1-from-noise-to-greens-functions">Step 1: From noise to Green's functions</h2>
+<p>Imagine noise sources all around two stations A and B. A wave from a source that is aligned with A and B arrives first at A and later at B; the delay is exactly the travel time from A to B. A wave coming from the other side arrives first at B. Waves from all the other directions arrive with other delays, but when we stack the correlations of many days these contributions cancel, while the delays of the aligned sources always add up. The result is a cross-correlation with two wave packets:</p>
+<ul>
+<li>the <strong>causal branch</strong> (positive lags): waves going from A to B,</li>
+<li>the <strong>acausal branch</strong> (negative lags): waves going from B to A.</li>
+</ul>
+<p>If the noise sources were evenly distributed, both branches would be symmetric. In reality the noise comes mainly from the oceans, so one branch is usually stronger. The arrival time of the packets, <span class="arithmatex">\(t = \Delta / U\)</span>, gives the group velocity <span class="arithmatex">\(U\)</span> for an inter-station distance <span class="arithmatex">\(\Delta\)</span>.</p>
+<p><img alt="Figure 1" src="img/TANT_scheme.png" /></p>
+<p><strong>Figure 1.</strong> <!-- FILL: sketch of two stations, noise sources around them, and the causal and acausal branches of the stacked correlation. --></p>
+<p>The processing in surfquake follows Bensen et al. (2007) and has four commands:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ant_create_dict  --&gt;  ant_process_matrix  --&gt;  ant_cross_stack  --&gt;  cwt_aftan  (dispersion)
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>                                                     |
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>                                                     +--&gt;  ant_clock  (clock drift, from the daily stacks)
+</code></pre></div>
+<hr />
+<h2 id="step-2-create-the-data-dictionary">Step 2: Create the data dictionary</h2>
+<p>The first command walks through the MiniSEED archive, reads the header of every file and builds a dictionary with all the files of each network, station and channel. It also keeps the time range of each channel and its metadata.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>surfquake<span class="w"> </span>ant_create_dict<span class="w"> </span>-d<span class="w"> </span>./tutorial_ant/data<span class="w"> </span>-i<span class="w"> </span>./tutorial_ant/metadata/IU_stations.xml<span class="w"> </span>-s<span class="w"> </span>./tutorial_ant/project/data_dict.pkl<span class="w"> </span>-nt<span class="w"> </span>IU<span class="w"> </span>-ch<span class="w"> </span><span class="s2">"LHZ"</span>
+</code></pre></div>
+<!-- FILL: change -ch to the channel you downloaded. -->
+
+<ul>
+<li><code>-d</code> the root folder of the MiniSEED files (searched recursively).</li>
+<li><code>-i</code> the inventory. It is needed to remove the instrument response.</li>
+<li><code>-s</code> the output pickle.</li>
+<li><code>-nt</code>, <code>-st</code>, <code>-ch</code> filters for network, station and channel. They accept several values and wildcards, for example <code>-ch "BH*" "HH?"</code>. If a filter is not given, everything is kept.</li>
+<li><code>-w</code> number of parallel workers (by default, all the CPUs but one).</li>
+</ul>
+<p>In this tutorial we use only the vertical component, so we keep only the Z channel. With the vertical component, the EGFs contain <strong>Rayleigh waves</strong>.</p>
+<p>The output of the command is:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>&lt;!-- FILL: terminal output, number of files and networks found. --&gt;
+</code></pre></div>
+<hr />
+<h2 id="step-3-pre-process-the-noise-and-compute-the-spectral-matrices">Step 3: Pre-process the noise and compute the spectral matrices</h2>
+<p>This is the most important step: the quality of the EGFs depends on it. For each station and channel, <code>ant_process_matrix</code>:</p>
+<ol>
+<li>Checks the gaps and merges the daily files.</li>
+<li>Removes the instrument response (optional).</li>
+<li>Decimates the data (optional).</li>
+<li>Cuts the day into windows of <code>processing_window</code> seconds.</li>
+<li>Applies a <strong>time normalization</strong> (optional): earthquakes and other large transients are much stronger than the noise, and one earthquake can dominate the correlation of a whole day. The time normalization reduces their weight.</li>
+<li>Applies a <strong>spectral whitening</strong> (optional): the noise is much stronger in the microseism band (around 5–20 s) than at other periods. Whitening flattens the spectrum so that all the periods contribute.</li>
+<li>Computes the Fourier transform of every window and saves the result, the <strong>spectral matrix</strong>, in a pickle file.</li>
+</ol>
+<p>The parameters are given in a JSON file. Create the template:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>surfquake<span class="w"> </span>ant_process_matrix<span class="w"> </span>--generate<span class="w"> </span>./tutorial_ant/configs/process_matrix.json
+</code></pre></div>
+<p>and edit it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">"project_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/project/data_dict.pkl"</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">"inventory_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/metadata/IU_stations.xml"</span><span class="p">,</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">"output_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/matrices"</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">"processing_window"</span><span class="p">:</span><span class="w"> </span><span class="mi">3600</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="nt">"f1"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.005</span><span class="p">,</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">"f2"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.008</span><span class="p">,</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="nt">"f3"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="nt">"f4"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.45</span><span class="p">,</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="nt">"remove_response"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="nt">"units"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VEL"</span><span class="p">,</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="nt">"waterlevel"</span><span class="p">:</span><span class="w"> </span><span class="mf">60.0</span><span class="p">,</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="nt">"decimate"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span><span class="nt">"new_sampling_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="nt">"time_norm"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"running avarage"</span><span class="p">,</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">    </span><span class="nt">"timewindow"</span><span class="p">:</span><span class="w"> </span><span class="mf">50.0</span><span class="p">,</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">    </span><span class="nt">"whiten"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">    </span><span class="nt">"freqbandwidth"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="nt">"prefilter"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">    </span><span class="nt">"filter_freqmin"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.008</span><span class="p">,</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">    </span><span class="nt">"filter_freqmax"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">    </span><span class="nt">"filter_corners"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="p">}</span>
+</code></pre></div>
+<!-- FILL: adjust the values to the ones you finally used. -->
+
+<p>Why these values?</p>
+<ul>
+<li><strong>Response removal.</strong> The three stations have different instruments; we remove the response to compare them, with a pre-filter <code>f1–f4</code> from 0.005 to 0.45 Hz (periods from about 2 to 200 s).</li>
+<li><strong>Decimation.</strong> We are interested in periods longer than 5 s, so 1 sample per second is enough and makes everything faster.</li>
+<li><strong>Processing window.</strong> One hour.</li>
+<li><strong>Time normalization.</strong> <code>running avarage</code> divides the signal by its average amplitude in a moving window of <code>timewindow</code> seconds. A common choice is about half of the longest period of interest. The other methods are <code>1 bit</code> (keeps only the sign of the signal) and <code>PCC</code> (phase cross-correlation).</li>
+<li><strong>Whitening.</strong> <code>freqbandwidth</code> is the width, in Hz, of the moving window used to flatten the spectrum.</li>
+<li><strong>Pre-filter.</strong> A band-pass before the FFT, with the band of interest.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>When both time normalization <code>1 bit</code> and whitening are selected, surfquake applies the whitening first and then the 1-bit normalization.</p>
+</div>
+<p>Run it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>surfquake<span class="w"> </span>ant_process_matrix<span class="w"> </span>-c<span class="w"> </span>./tutorial_ant/configs/process_matrix.json
+</code></pre></div>
+<p>The output folder <code>matrices</code> has one file per station and channel.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>&lt;!-- FILL: terminal output. --&gt;
+</code></pre></div>
+<p><img alt="Figure 2" src="img/TANT_preprocessing.png" /></p>
+<p><strong>Figure 2.</strong> <!-- FILL: one day of ANMO before and after response removal, time normalization and whitening, in time and frequency. --></p>
+<hr />
+<h2 id="step-4-cross-correlate-and-stack">Step 4: Cross-correlate and stack</h2>
+<p>Now <code>ant_cross_stack</code> takes the spectral matrices, finds the common days of every pair, multiplies the spectra of the two stations (one of them conjugated) and goes back to the time domain. The correlations of all the windows are then <strong>stacked</strong>:</p>
+<ul>
+<li><code>Linear</code>: the average.</li>
+<li><code>PWS</code>: phase-weighted stack (Schimmel and Paulssen, 1997). Each sample is weighted by how coherent its phase is among all the windows; incoherent noise is strongly reduced.</li>
+<li><code>nrooth</code>: n-th root stack. The n-th root of the data is stacked and the result is raised to the power n, which also enhances coherent signals.</li>
+</ul>
+<p>The parameter <code>power</code> is the exponent of PWS and n-root stacks.</p>
+<p>Create the template and edit it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>surfquake<span class="w"> </span>ant_cross_stack<span class="w"> </span>--generate<span class="w"> </span>./tutorial_ant/configs/cross_stack.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">{</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="nt">"input_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/matrices"</span><span class="p">,</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="nt">"output_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/stacks"</span><span class="p">,</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="nt">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Z"</span><span class="p">],</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span><span class="nt">"stations"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="nt">"stack"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Linear"</span><span class="p">,</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="nt">"power"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="nt">"autocorr"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">    </span><span class="nt">"min_distance"</span><span class="p">:</span><span class="w"> </span><span class="mf">3000.0</span><span class="p">,</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">    </span><span class="nt">"daily_stacks"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">    </span><span class="nt">"overlap"</span><span class="p">:</span><span class="w"> </span><span class="mf">75.0</span><span class="p">,</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="nt">"workers"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">    </span><span class="nt">"rotate"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">    </span><span class="nt">"rotate_daily"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>channels</code> the last letter of the channels to correlate: <code>["Z"]</code> gives the ZZ correlations.</li>
+<li><code>stations</code> an empty list means all the stations.</li>
+<li><code>autocorr</code> false: we do not want the autocorrelations.</li>
+<li><code>min_distance</code> is, despite its name, the <strong>maximum</strong> distance between two stations, in km. The default is 1000 km, which would leave out the two long pairs of this tutorial, so we raise it to 3000 km.</li>
+<li><code>daily_stacks</code> true: besides the full stack, surfquake saves the stacks of short groups of days. We need them for the clock analysis (Step 7). Each partial stack uses 20 consecutive days, and <code>overlap</code> sets the step between them: with 75 %, a new partial stack starts every 5 days. Groups with gaps are skipped.</li>
+<li><code>rotate</code> and <code>rotate_daily</code> rotate the horizontal correlations to RR and TT. We only use Z here.</li>
+</ul>
+<p>Run it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>surfquake<span class="w"> </span>ant_cross_stack<span class="w"> </span>-c<span class="w"> </span>./tutorial_ant/configs/cross_stack.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>&lt;!-- FILL: terminal output. --&gt;
+</code></pre></div>
+<p>At the end, the files are organized by component in the folder <code>stacks</code>:</p>
+<ul>
+<li><code>stack/ZZ/IU.ANMO_TUC.ZZ.h5</code>, ... the full stacks: one HDF5 file per pair. These are the <strong>EGFs</strong>.</li>
+<li><code>stack_daily/ZZ/IU.ANMO_TUC.ZZ_daily</code>, ... the partial stacks of every pair.</li>
+</ul>
+<!-- FILL: check and correct the exact file names. -->
+
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The H5 files are ordinary waveforms for surfquake, with the geometry of the pair (distance, azimuth, back-azimuth) in the header. Try <code>PWS</code> and compare: the EGFs of the long pairs are usually cleaner.</p>
+</div>
+<hr />
+<h2 id="step-5-look-at-the-egfs">Step 5: Look at the EGFs</h2>
+<p>Open the EGFs with the plotting tool:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">"./tutorial_ant/stacks/stack/ZZ/*.h5"</span>
+</code></pre></div>
+<p><img alt="Figure 3" src="img/TANT_egfs.png" /></p>
+<p><strong>Figure 3.</strong> <!-- FILL: the three ZZ EGFs sorted by distance, filtered between e.g. 10 and 50 s, with lines for 2.5 and 4 km/s on both branches. --></p>
+<p>Things to look at:</p>
+<ul>
+<li><strong>Move-out.</strong> The wave packets arrive later on the longer pairs. Their arrival time divided by the distance gives velocities around 3 km/s, the velocity of Rayleigh waves in the crust and upper mantle.</li>
+<li><strong>Symmetry.</strong> <!-- FILL: which branch is stronger for each pair, and what that tells about the direction of the noise (coming mainly from the Pacific / the Atlantic / the Gulf of Mexico). --></li>
+<li><strong>Dispersion.</strong> Long periods arrive before short periods: the packet is dispersed. This is what we measure in the next step.</li>
+<li><strong>Signal-to-noise ratio.</strong> <!-- FILL: compare the noise before the packets with the amplitude of the packets for each pair, and the effect of Linear vs PWS. --></li>
+</ul>
+<hr />
+<h2 id="step-6-dispersion-curves">Step 6: Dispersion curves</h2>
+<p>Surface waves are <strong>dispersive</strong>: each period samples a different depth, and the velocity changes with depth. Long periods feel the faster mantle and travel faster than short periods. The curve of velocity against period, the <strong>dispersion curve</strong>, is what we invert later to get a velocity model of the Earth between the two stations.</p>
+<p>There are two velocities:</p>
+<ul>
+<li><strong>Group velocity</strong> <span class="arithmatex">\(U\)</span>: the velocity of the energy, of the envelope of the wave packet.</li>
+<li><strong>Phase velocity</strong> <span class="arithmatex">\(c\)</span>: the velocity of the phase, of each crest of the wave.</li>
+</ul>
+<p><code>cwt_aftan</code> measures both with a <strong>Frequency-Time ANalysis</strong> (FTAN; Levshin and Ritzwoller, 2001). The EGF is decomposed with a bank of narrow-band filters, here Complex Morlet wavelets (the Continuous Wavelet Transform). For each period, the time of the maximum of the envelope gives the group velocity <span class="arithmatex">\(U = \Delta / t\)</span>. The map of the envelope against period and velocity is the <strong>FTAN map</strong>, and its ridge is the group-velocity curve. The phase velocity is then measured from the instantaneous phase along the ridge; it has a <span class="arithmatex">\(2\pi\)</span> ambiguity, which is solved with a reference model.</p>
+<p>Run it for all the EGFs of the folder:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>surfquake<span class="w"> </span>cwt_aftan<span class="w"> </span>-i<span class="w"> </span>./tutorial_ant/stacks/stack/ZZ<span class="w"> </span>-o<span class="w"> </span>./tutorial_ant/dispersion<span class="w"> </span>--tmin<span class="w"> </span><span class="m">5</span><span class="w"> </span>--tmax<span class="w"> </span><span class="m">100</span><span class="w"> </span>--vmin<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--vmax<span class="w"> </span><span class="m">5</span>.0<span class="w"> </span>--branch<span class="w"> </span>fold<span class="w"> </span>--ref<span class="w"> </span>ak135_earth<span class="w"> </span>--wave<span class="w"> </span>rayleigh<span class="w"> </span>--plot
+</code></pre></div>
+<ul>
+<li><code>-i</code> a folder (all the <code>*.h5</code> files are processed) or a single file.</li>
+<li><code>--tmin</code>, <code>--tmax</code> the range of periods, in s.</li>
+<li><code>--vmin</code>, <code>--vmax</code> the range of group velocities, in km/s.</li>
+<li><code>--branch</code> <code>fold</code> averages the causal and the reversed acausal branch; <code>causal</code> or <code>acausal</code> uses only one of them. Use the stronger branch if the EGF is not symmetric.</li>
+<li><code>--ref</code> reference dispersion curve: it guides the picking of the ridge and is needed for the phase velocity. <code>ak135_earth</code> is the AK135 model (Kennett et al., 1995) for continents.</li>
+<li><code>--wave</code> <code>rayleigh</code> for ZZ (and RR), <code>love</code> for TT.</li>
+<li><code>--plot</code> saves a PDF with the FTAN map and the curves.</li>
+</ul>
+<p>Other useful options:</p>
+<ul>
+<li><code>--wavelet aftan</code> uses the Gaussian filters of the original AFTAN code instead of the Morlet wavelets; <code>--ffact</code> controls their width.</li>
+<li><code>--use_pmf</code> applies a phase-match filter before the measurement, to isolate the fundamental mode (needs <code>--ref</code>).</li>
+<li><code>--num_ridges</code>, <code>--min_db</code>, <code>--ref_tolerance_kms</code> control the picking of the ridge.</li>
+<li><code>--tresh</code> and <code>--npoints</code> control the correction of jumps in the curve.</li>
+</ul>
+<p>The output of each pair is:</p>
+<ul>
+<li><code>&lt;pair&gt;.grp.disp</code>: period, group velocity and power.</li>
+<li><code>&lt;pair&gt;.phv_auto.disp</code>: period, wavenumber and phase velocity.</li>
+<li><code>&lt;pair&gt;.pdf</code>: the FTAN map with the curves.</li>
+</ul>
+<p><img alt="Figure 4" src="img/TANT_ftan_short.png" /></p>
+<p><strong>Figure 4.</strong> <!-- FILL: FTAN map and dispersion curves of ANMO–TUC. --></p>
+<p><img alt="Figure 5" src="img/TANT_ftan_long.png" /></p>
+<p><strong>Figure 5.</strong> <!-- FILL: FTAN map and dispersion curves of a long pair (ANMO–WVT or TUC–WVT). --></p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>A measurement is only reliable if the stations are separated by <strong>at least about three wavelengths</strong>: <span class="arithmatex">\(\Delta \geq 3\,\lambda = 3\,c\,T\)</span>. For a velocity around 3.5 km/s, the longest reliable period is about <span class="arithmatex">\(T_{max} \approx \Delta / 10\)</span> (with <span class="arithmatex">\(\Delta\)</span> in km). For the short pair ANMO–TUC this limit is much shorter than for the long pairs. Cut each curve at its own <span class="arithmatex">\(T_{max}\)</span>.</p>
+</div>
+<!-- FILL: compare the three curves and the reference model. Where are they faster or slower than AK135, and why (crust thickness, the Basin and Range in the west vs the stable interior in the east). -->
+
+<hr />
+<h2 id="step-7-clock-synchronization">Step 7: Clock synchronization</h2>
+<p>The EGF does not change from one month to the next: the Earth between the stations is the same. So if we compare the partial stacks of different dates with the full stack, they should be identical. If the clock of one station drifts, all the correlations of that pair are <strong>shifted</strong> in time by the clock error (Stehly et al., 2007). This is very useful for stations without GPS, such as ocean bottom seismometers, whose clocks can drift by seconds during a deployment.</p>
+<p>The shift has a nice property: a clock error moves <strong>both branches in the same direction</strong>, while a change of velocity in the Earth stretches them symmetrically (causal later, acausal earlier, or the opposite). <code>ant_clock</code> uses this to separate both effects. For every pair it:</p>
+<ol>
+<li>Filters each partial stack (<code>freqmin</code>–<code>freqmax</code>) and, optionally, keeps only the surface-wave window between <code>vmin</code> and <code>vmax</code>.</li>
+<li>Builds a reference: the mean of all the partial stacks (<code>reference: "mean"</code>), aligned and stacked again <code>ref_iterations</code> times, or one partial stack chosen by its index.</li>
+<li>Measures the time shift of each partial stack against the reference with sub-sample precision. With <code>mode: "branches"</code>, the clock shift is half the difference between the shift of the causal branch and the shift of the reversed acausal branch, which cancels symmetric velocity changes. <code>mode: "full"</code> uses the whole trace.</li>
+<li>Keeps the partial stacks whose correlation with the reference is at least <code>min_cc</code> and fits polynomials of degree <code>deg_min</code> to <code>deg_max</code>. The degree with the lowest BIC (Bayesian Information Criterion) is chosen, so a higher degree is used only if it really improves the fit. The fit is done twice: the first pass finds outliers (residual larger than <code>outlier_k</code> robust standard deviations), and the second pass fits only the inliers.</li>
+</ol>
+<p>A positive shift means that the partial stack arrives <strong>late</strong> with respect to the reference. Note that a pair only gives the <strong>relative</strong> error between the clocks of its two stations.</p>
+<p>Create the template and edit it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>surfquake<span class="w"> </span>ant_clock<span class="w"> </span>--generate<span class="w"> </span>./tutorial_ant/configs/clock.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">{</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="nt">"input_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/stacks/stack_daily"</span><span class="p">,</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="nt">"output_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/clock"</span><span class="p">,</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="nt">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"ZZ"</span><span class="p">],</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="nt">"stations"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">    </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">    </span><span class="nt">"freqmin"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">    </span><span class="nt">"freqmax"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">    </span><span class="nt">"corners"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">    </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mean"</span><span class="p">,</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">    </span><span class="nt">"ref_iterations"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">    </span><span class="nt">"max_lag"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="w">    </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"branches"</span><span class="p">,</span>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="w">    </span><span class="nt">"vmin"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="w">    </span><span class="nt">"vmax"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.5</span><span class="p">,</span>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="w">    </span><span class="nt">"min_cc"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="w">    </span><span class="nt">"deg_min"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="w">    </span><span class="nt">"deg_max"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a><span class="w">    </span><span class="nt">"outlier_k"</span><span class="p">:</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span>
+<a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a><span class="w">    </span><span class="nt">"weighted"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a><span class="w">    </span><span class="nt">"plot"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>input_path</code> the folder of the partial stacks. Sub-folders are searched too.</li>
+<li><code>freqmin</code>, <code>freqmax</code> the microseism band (5–20 s), where the noise is strongest and the partial stacks are most stable.</li>
+<li><code>max_lag</code> the largest shift searched, in s.</li>
+<li><code>vmin</code>, <code>vmax</code> the window of the surface waves, in km/s.</li>
+<li><code>weighted</code> weights each point of the fit by its correlation coefficient.</li>
+<li><code>metadata</code> an inventory with the known clock skews of OBS, written in the description of the station as in ISP. Not needed here.</li>
+</ul>
+<p>Run it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>surfquake<span class="w"> </span>ant_clock<span class="w"> </span>-c<span class="w"> </span>./tutorial_ant/configs/clock.json
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>&lt;!-- FILL: terminal output: one line per pair with the degree, R2, std and outliers. --&gt;
+</code></pre></div>
+<p>The output folder has, for each pair, a pickle with the results (the same keys that ISP uses), a PNG with the shifts and the polynomial, and the file <code>clock_summary.txt</code> with one line per pair: degree, <span class="arithmatex">\(R^2\)</span>, standard error, number of inliers and outliers, and the coefficients of the polynomial in ascending order (<span class="arithmatex">\(c_0, c_1, \dots\)</span>).</p>
+<p><img alt="Figure 6" src="img/TANT_clock.png" /></p>
+<p><strong>Figure 6.</strong> <!-- FILL: shifts of the partial stacks of the three pairs against time, with the chosen polynomial and the outliers. --></p>
+<p>The three stations of this tutorial have GPS clocks, so the shifts should be close to zero and the best polynomial a flat line. <!-- FILL: values obtained (std in ms) — this is the precision of the method with these data. --></p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<!-- FILL (optional): an exercise with an artificial drift, e.g. shift the data of WVT by a linear drift, run Steps 3, 4 and 7 again, and check that ant_clock recovers it in the two pairs with WVT but not in ANMO–TUC. -->
+</div>
+<hr />
+<h2 id="step-8-run-everything-from-python-and-from-a-bash-script">Step 8: Run everything from Python and from a bash script</h2>
+<h3 id="python">Python</h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-18-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-18-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-18-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-18-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-18-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-18-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-18-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-18-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-18-10">10</a></span>
+<span class="normal"><a href="#__codelineno-18-11">11</a></span>
+<span class="normal"><a href="#__codelineno-18-12">12</a></span>
+<span class="normal"><a href="#__codelineno-18-13">13</a></span>
+<span class="normal"><a href="#__codelineno-18-14">14</a></span>
+<span class="normal"><a href="#__codelineno-18-15">15</a></span>
+<span class="normal"><a href="#__codelineno-18-16">16</a></span>
+<span class="normal"><a href="#__codelineno-18-17">17</a></span>
+<span class="normal"><a href="#__codelineno-18-18">18</a></span>
+<span class="normal"><a href="#__codelineno-18-19">19</a></span>
+<span class="normal"><a href="#__codelineno-18-20">20</a></span>
+<span class="normal"><a href="#__codelineno-18-21">21</a></span>
+<span class="normal"><a href="#__codelineno-18-22">22</a></span>
+<span class="normal"><a href="#__codelineno-18-23">23</a></span>
+<span class="normal"><a href="#__codelineno-18-24">24</a></span>
+<span class="normal"><a href="#__codelineno-18-25">25</a></span>
+<span class="normal"><a href="#__codelineno-18-26">26</a></span>
+<span class="normal"><a href="#__codelineno-18-27">27</a></span>
+<span class="normal"><a href="#__codelineno-18-28">28</a></span>
+<span class="normal"><a href="#__codelineno-18-29">29</a></span>
+<span class="normal"><a href="#__codelineno-18-30">30</a></span>
+<span class="normal"><a href="#__codelineno-18-31">31</a></span>
+<span class="normal"><a href="#__codelineno-18-32">32</a></span>
+<span class="normal"><a href="#__codelineno-18-33">33</a></span>
+<span class="normal"><a href="#__codelineno-18-34">34</a></span>
+<span class="normal"><a href="#__codelineno-18-35">35</a></span>
+<span class="normal"><a href="#__codelineno-18-36">36</a></span>
+<span class="normal"><a href="#__codelineno-18-37">37</a></span>
+<span class="normal"><a href="#__codelineno-18-38">38</a></span>
+<span class="normal"><a href="#__codelineno-18-39">39</a></span>
+<span class="normal"><a href="#__codelineno-18-40">40</a></span>
+<span class="normal"><a href="#__codelineno-18-41">41</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">obspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_inventory</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.ant.dbstorage</span><span class="w"> </span><span class="kn">import</span> <span class="n">NoiseOrganize</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.ant.process_ant</span><span class="w"> </span><span class="kn">import</span> <span class="n">process_ant</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.ant.crossstack</span><span class="w"> </span><span class="kn">import</span> <span class="n">noisestack</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.ant.clock_drift</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClockDrift</span><span class="p">,</span> <span class="n">ClockDriftConfig</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9"></a>
+<a id="__codelineno-18-10" name="__codelineno-18-10"></a><span class="n">base</span> <span class="o">=</span> <span class="s2">"./tutorial_ant"</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11"></a><span class="n">inventory</span> <span class="o">=</span> <span class="n">read_inventory</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"metadata"</span><span class="p">,</span> <span class="s2">"IU_stations.xml"</span><span class="p">))</span>
+<a id="__codelineno-18-12" name="__codelineno-18-12"></a>
+<a id="__codelineno-18-13" name="__codelineno-18-13"></a><span class="c1"># Step 2: data dictionary</span>
+<a id="__codelineno-18-14" name="__codelineno-18-14"></a><span class="n">organizer</span> <span class="o">=</span> <span class="n">NoiseOrganize</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span> <span class="n">inventory</span><span class="p">,</span> <span class="n">max_workers</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-18-15" name="__codelineno-18-15"></a><span class="n">data_map</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">organizer</span><span class="o">.</span><span class="n">create_dict</span><span class="p">(</span><span class="n">net_list</span><span class="o">=</span><span class="p">[</span><span class="s2">"IU"</span><span class="p">],</span> <span class="n">sta_list</span><span class="o">=</span><span class="p">[],</span> <span class="n">chn_list</span><span class="o">=</span><span class="p">[</span><span class="s2">"LHZ"</span><span class="p">])</span>
+<a id="__codelineno-18-16" name="__codelineno-18-16"></a>
+<a id="__codelineno-18-17" name="__codelineno-18-17"></a><span class="c1"># Step 3: spectral matrices</span>
+<a id="__codelineno-18-18" name="__codelineno-18-18"></a><span class="n">param_dict</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-18-19" name="__codelineno-18-19"></a>    <span class="s2">"processing_window"</span><span class="p">:</span> <span class="mi">3600</span><span class="p">,</span> <span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.005</span><span class="p">,</span> <span class="s2">"f2"</span><span class="p">:</span> <span class="mf">0.008</span><span class="p">,</span> <span class="s2">"f3"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span> <span class="s2">"f4"</span><span class="p">:</span> <span class="mf">0.45</span><span class="p">,</span>
+<a id="__codelineno-18-20" name="__codelineno-18-20"></a>    <span class="s2">"waterlevel"</span><span class="p">:</span> <span class="mf">60.0</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"VEL"</span><span class="p">,</span> <span class="s2">"factor"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">:</span> <span class="s2">"running avarage"</span><span class="p">,</span>
+<a id="__codelineno-18-21" name="__codelineno-18-21"></a>    <span class="s2">"timewindow"</span><span class="p">:</span> <span class="mf">50.0</span><span class="p">,</span> <span class="s2">"freqbandwidth"</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span> <span class="s2">"remove_responseCB"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"decimationCB"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-18-22" name="__codelineno-18-22"></a>    <span class="s2">"time_normalizationCB"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"whitheningCB"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"prefilter"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-18-23" name="__codelineno-18-23"></a>    <span class="s2">"filter_freqmin"</span><span class="p">:</span> <span class="mf">0.008</span><span class="p">,</span> <span class="s2">"filter_freqmax"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span> <span class="s2">"filter_corners"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+<a id="__codelineno-18-24" name="__codelineno-18-24"></a><span class="p">}</span>
+<a id="__codelineno-18-25" name="__codelineno-18-25"></a><span class="n">matrices</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"matrices"</span><span class="p">)</span>
+<a id="__codelineno-18-26" name="__codelineno-18-26"></a><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">matrices</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-18-27" name="__codelineno-18-27"></a><span class="n">processor</span> <span class="o">=</span> <span class="n">process_ant</span><span class="p">(</span><span class="n">matrices</span><span class="p">,</span> <span class="n">param_dict</span><span class="p">,</span> <span class="n">inventory</span><span class="p">)</span>
+<a id="__codelineno-18-28" name="__codelineno-18-28"></a><span class="n">processor</span><span class="o">.</span><span class="n">create_all_dict_matrix</span><span class="p">(</span><span class="n">processor</span><span class="o">.</span><span class="n">get_all_values</span><span class="p">(</span><span class="n">data_map</span><span class="p">[</span><span class="s2">"nets"</span><span class="p">]),</span> <span class="n">info</span><span class="p">)</span>
+<a id="__codelineno-18-29" name="__codelineno-18-29"></a>
+<a id="__codelineno-18-30" name="__codelineno-18-30"></a><span class="c1"># Step 4: cross-correlation and stack</span>
+<a id="__codelineno-18-31" name="__codelineno-18-31"></a><span class="n">stacker</span> <span class="o">=</span> <span class="n">noisestack</span><span class="p">(</span><span class="n">input_files_path</span><span class="o">=</span><span class="n">matrices</span><span class="p">,</span> <span class="n">output_files_path</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"stacks"</span><span class="p">),</span>
+<a id="__codelineno-18-32" name="__codelineno-18-32"></a>                     <span class="n">stations</span><span class="o">=</span><span class="p">[],</span> <span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="s2">"Z"</span><span class="p">],</span> <span class="n">stack</span><span class="o">=</span><span class="s2">"Linear"</span><span class="p">,</span> <span class="n">power</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">autocorr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-18-33" name="__codelineno-18-33"></a>                     <span class="n">min_distance</span><span class="o">=</span><span class="mf">3000.0</span><span class="p">,</span> <span class="n">dailyStacks</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">overlap</span><span class="o">=</span><span class="mf">75.0</span><span class="p">,</span> <span class="n">cpu_count</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-18-34" name="__codelineno-18-34"></a><span class="n">stacker</span><span class="o">.</span><span class="n">run_cross_stack</span><span class="p">()</span>
+<a id="__codelineno-18-35" name="__codelineno-18-35"></a><span class="n">stacker</span><span class="o">.</span><span class="n">organize_outputs</span><span class="p">()</span>
+<a id="__codelineno-18-36" name="__codelineno-18-36"></a>
+<a id="__codelineno-18-37" name="__codelineno-18-37"></a><span class="c1"># Step 7: clock drift</span>
+<a id="__codelineno-18-38" name="__codelineno-18-38"></a><span class="n">cfg</span> <span class="o">=</span> <span class="n">ClockDriftConfig</span><span class="p">(</span><span class="n">freqmin</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">freqmax</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">max_lag</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"branches"</span><span class="p">,</span>
+<a id="__codelineno-18-39" name="__codelineno-18-39"></a>                       <span class="n">vmin</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">4.5</span><span class="p">,</span> <span class="n">min_cc</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">deg_min</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">deg_max</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-18-40" name="__codelineno-18-40"></a><span class="n">ClockDrift</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"stacks"</span><span class="p">,</span> <span class="s2">"stack_daily"</span><span class="p">),</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"clock"</span><span class="p">),</span>
+<a id="__codelineno-18-41" name="__codelineno-18-41"></a>                    <span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="s2">"ZZ"</span><span class="p">],</span> <span class="n">stations</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<!-- FILL: check the channel name in chn_list. The dispersion curves (Step 6) are measured with the command line. -->
+
+<h3 id="bash-script">Bash script</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="ch">#!/bin/bash</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="nv">BASE</span><span class="o">=</span>./tutorial_ant
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>surfquake<span class="w"> </span>ant_create_dict<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/data<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/IU_stations.xml<span class="w"> </span>-s<span class="w"> </span><span class="nv">$BASE</span>/project/data_dict.pkl<span class="w"> </span>-nt<span class="w"> </span>IU<span class="w"> </span>-ch<span class="w"> </span><span class="s2">"LHZ"</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>surfquake<span class="w"> </span>ant_process_matrix<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/process_matrix.json
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>surfquake<span class="w"> </span>ant_cross_stack<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/cross_stack.json
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>surfquake<span class="w"> </span>cwt_aftan<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/stacks/stack/ZZ<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/dispersion<span class="w"> </span>--tmin<span class="w"> </span><span class="m">5</span><span class="w"> </span>--tmax<span class="w"> </span><span class="m">100</span><span class="w"> </span>--vmin<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--vmax<span class="w"> </span><span class="m">5</span>.0<span class="w"> </span>--branch<span class="w"> </span>fold<span class="w"> </span>--ref<span class="w"> </span>ak135_earth<span class="w"> </span>--wave<span class="w"> </span>rayleigh<span class="w"> </span>--plot
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>surfquake<span class="w"> </span>ant_clock<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/clock.json
+</code></pre></div>
+<hr />
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Long stacks of noise correlations give the <strong>EGF</strong> between two stations: the surface waves that travel from one to the other.</li>
+<li>The pre-processing (response, time normalization, whitening) is what makes the EGFs clean.</li>
+<li><code>cwt_aftan</code> measures the <strong>group and phase velocity</strong> of the surface waves; each pair is reliable only up to periods of about one tenth of its distance in km.</li>
+<li>The <strong>partial stacks</strong> of the same pair must not change with time; a time shift that is the same on both branches is a <strong>clock error</strong>, and <code>ant_clock</code> fits it with a polynomial.</li>
+</ul>
+<!-- FILL: next steps — e.g. more stations and tomography, horizontal components (RR, TT, Love waves), OBS clocks. -->
+
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>Bensen, G. D., et al. "Processing seismic ambient noise data to obtain reliable broad-band surface wave dispersion measurements." <em>Geophysical Journal International</em> 169.3 (2007): 1239–1260.</li>
+<li>Kennett, B. L. N., E. R. Engdahl, and R. Buland. "Constraints on seismic velocities in the Earth from traveltimes." <em>Geophysical Journal International</em> 122.1 (1995): 108–124.</li>
+<li>Levshin, A. L., and M. H. Ritzwoller. "Automated detection, extraction, and measurement of regional surface waves." <em>Pure and Applied Geophysics</em> 158.8 (2001): 1531–1545.</li>
+<li>Schimmel, Martin, and Hans Paulssen. "Noise reduction and detection of weak, coherent signals through phase-weighted stacks." <em>Geophysical Journal International</em> 130.2 (1997): 497–505.</li>
+<li>Shapiro, Nikolai M., and Michel Campillo. "Emergence of broadband Rayleigh waves from correlations of the ambient seismic noise." <em>Geophysical Research Letters</em> 31.7 (2004): L07614.</li>
+<li>Stehly, L., M. Campillo, and N. M. Shapiro. "Traveltime measurements from noise correlation: stability and detection of instrumental time-shifts." <em>Geophysical Journal International</em> 171.1 (2007): 223–230.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 <a href="https://robertocabieces.com"  target="_blank" rel="noopener">Roberto Cabieces</a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/rcabdia/SurfQuake" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M202.1 328.7c0 20.9-10.9 55.1-36.7 55.1s-36.7-34.2-36.7-55.1 10.9-55.1 36.7-55.1 36.7 34.2 36.7 55.1M496 278.2c0 31.9-3.2 65.7-17.5 95-37.9 76.6-142.1 74.8-216.7 74.8-75.8 0-186.2 2.7-225.6-74.8-14.6-29-20.2-63.1-20.2-95 0-41.9 13.9-81.5 41.5-113.6-5.2-15.8-7.7-32.4-7.7-48.8 0-21.5 4.9-32.3 14.6-51.8 45.3 0 74.3 9 108.8 36 29-6.9 58.8-10 88.7-10 27 0 54.2 2.9 80.4 9.2 34-26.7 63-35.2 107.8-35.2 9.8 19.5 14.6 30.3 14.6 51.8 0 16.4-2.6 32.7-7.7 48.2 27.5 32.4 39 72.3 39 114.2m-64.3 50.5c0-43.9-26.7-82.6-73.5-82.6-18.9 0-37 3.4-56 6-14.9 2.3-29.8 3.2-45.1 3.2-15.2 0-30.1-.9-45.1-3.2-18.7-2.6-37-6-56-6-46.8 0-73.5 38.7-73.5 82.6 0 87.8 80.4 101.3 150.4 101.3h48.2c70.3 0 150.6-13.4 150.6-101.3m-82.6-55.1c-25.8 0-36.7 34.2-36.7 55.1s10.9 55.1 36.7 55.1 36.7-34.2 36.7-55.1-10.9-55.1-36.7-55.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://twitter.com/ProgramSeismic" target="_blank" rel="noopener" title="twitter.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M459.4 151.7c.3 4.5.3 9.1.3 13.6 0 138.7-105.6 298.6-298.6 298.6-59.5 0-114.7-17.2-161.1-47.1 8.4 1 16.6 1.3 25.3 1.3 49.1 0 94.2-16.6 130.3-44.8-46.1-1-84.8-31.2-98.1-72.8 6.5 1 13 1.6 19.8 1.6 9.4 0 18.8-1.3 27.6-3.6-48.1-9.7-84.1-52-84.1-103v-1.3c14 7.8 30.2 12.7 47.4 13.3-28.3-18.8-46.8-51-46.8-87.4 0-19.5 5.2-37.4 14.3-53C87.4 130.8 165 172.4 252.1 176.9c-1.6-7.8-2.6-15.9-2.6-24C249.5 95.1 296.3 48 354.4 48c30.2 0 57.5 12.7 76.7 33.1 23.7-4.5 46.5-13.3 66.6-25.3-7.8 24.4-24.4 44.8-46.1 57.8 21.1-2.3 41.6-8.1 60.4-16.2-14.3 20.8-32.2 39.3-52.6 54.3"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
