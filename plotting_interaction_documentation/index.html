@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2813,7 +2813,7 @@
 <p>The plot opens with the processing commands <code>quick</code>, <code>processing</code> and <code>processing_daily</code> when they run in interactive mode (without <code>-a</code>). The plotting options are given with <code>--plot_config</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>plotting_config<span class="w"> </span>-o<span class="w"> </span>./configs
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;./data/*&quot;</span><span class="w"> </span>-c<span class="w"> </span>./configs/typical_config.yaml<span class="w"> </span>--plot_config<span class="w"> </span>./configs/plotting_config.yaml
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">"./data/*"</span><span class="w"> </span>-c<span class="w"> </span>./configs/typical_config.yaml<span class="w"> </span>--plot_config<span class="w"> </span>./configs/plotting_config.yaml
 </code></pre></div>
 <p>The plot is optional for these commands: without <code>--plot_config</code> the default options are used. If you also give an inventory (<code>-i</code>), the array commands (<code>beam</code>, <code>smap</code>) can use the station coordinates.</p>
 <div class="admonition tip">
@@ -2837,7 +2837,7 @@
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>                 modifies the traces
 </code></pre></div>
 <p>When you close the figure window, the terminal asks what to do next:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>[Prompt] Finished processing. Type &#39;c&#39; to continue, &#39;r&#39; to reprocess this event, or &#39;e&#39; to exit:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>[Prompt] Finished processing. Type 'c' to continue, 'r' to reprocess this event, or 'e' to exit:
 </code></pre></div>
 <ul>
 <li><code>c</code>: continue with the next event or time span (<code>processing</code>, <code>processing_daily</code>), or finish (<code>quick</code>).</li>
@@ -2914,10 +2914,10 @@
 <h3 id="picks">Picks</h3>
 <p>Every pick is stored in the header of its trace, in <code>trace.stats.picks</code>, as a dictionary:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s2">&quot;time&quot;</span><span class="p">:</span> <span class="mf">1727123830.321</span><span class="p">,</span>   <span class="c1"># UTC timestamp of the pick</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="s2">&quot;phase&quot;</span><span class="p">:</span> <span class="s2">&quot;P&quot;</span><span class="p">,</span>             <span class="c1"># phase name: P, S, Pg, Sn...</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="s2">&quot;amplitude&quot;</span><span class="p">:</span> <span class="mf">3.21e-05</span><span class="p">,</span>    <span class="c1"># amplitude of the trace at the pick time</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="s2">&quot;polarity&quot;</span><span class="p">:</span> <span class="s2">&quot;U&quot;</span>           <span class="c1"># U (up), D (down) or ? (unknown)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s2">"time"</span><span class="p">:</span> <span class="mf">1727123830.321</span><span class="p">,</span>   <span class="c1"># UTC timestamp of the pick</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="s2">"phase"</span><span class="p">:</span> <span class="s2">"P"</span><span class="p">,</span>             <span class="c1"># phase name: P, S, Pg, Sn...</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="s2">"amplitude"</span><span class="p">:</span> <span class="mf">3.21e-05</span><span class="p">,</span>    <span class="c1"># amplitude of the trace at the pick time</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="s2">"polarity"</span><span class="p">:</span> <span class="s2">"U"</span>           <span class="c1"># U (up), D (down) or ? (unknown)</span>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">}</span>
 </code></pre></div>
 <p>They are also written, each time you pick, to the file set by <code>pick_output_file</code> (default <code>./picks.csv</code>). This file is a phase table in the NonLinLoc observation format (station, component, phase, first motion, date and time, amplitude...), which is the input of <code>surfquake locate</code>. A pick file can be loaded back on the plot with <code>auto_load_pick_file: true</code> or with the command <code>load_picks</code>.</p>
@@ -2966,7 +2966,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>=======================================================
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a> Command Line Interface Activated
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>=======================================================
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>[INFO] Type &#39;help&#39; to see command line options or &#39;p&#39; return to picking mode
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>[INFO] Type 'help' to see command line options or 'p' return to picking mode
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>&gt;&gt;
 </code></pre></div>
 <h3 id="rules-of-the-prompt">Rules of the prompt</h3>
@@ -3223,13 +3223,13 @@
 </table>
 <h3 id="example-session">Example session</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>&gt;&gt; filter bandpass 1.0 10.0 --corners 4 --zerophase True
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>   (the figure is redrawn: look at it, set a window with &#39;u&#39; and &#39;i&#39;, then press &#39;v&#39;)
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>   (the figure is redrawn: look at it, set a window with 'u' and 'i', then press 'v')
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>&gt;&gt; spectrum all loglog --mode multitaper
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>   (close the spectrum with Esc)
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>&gt;&gt; spectrogram 0 3.0 75 --dates
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>&gt;&gt; save_tf spectrogram 0 --win 3.0 --overlap 75 --folder_path ./time_freq
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>&gt;&gt; cut --reference 10 60
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>   (back in picking mode: pick the P and S waves with the keys 1-6, then press &#39;v&#39;)
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>   (back in picking mode: pick the P and S waves with the keys 1-6, then press 'v')
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>&gt;&gt; write --folder_path ./processed_h5
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>&gt;&gt; p
 </code></pre></div>
@@ -3622,10 +3622,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -25,10 +25,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2519,7 +2519,7 @@ simple deployments and advanced OBS workflows.</p>
 <h4 id="class">Class</h4>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/utils/create_station_xml.py"><code>Convert</code></a>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Convert</span><span class="p">:</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">&#39;\s+&#39;</span><span class="p">,</span> <span class="n">resp_files</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_path</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s1">'\s+'</span><span class="p">,</span> <span class="n">resp_files</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">file_path</span> <span class="o">=</span> <span class="n">file_path</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">respfiles</span> <span class="o">=</span> <span class="n">resp_files</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">sep</span> <span class="o">=</span> <span class="n">sep</span>
@@ -2541,10 +2541,10 @@ simple deployments and advanced OBS workflows.</p>
 <span class="normal"><a href="#__codelineno-6-7">7</a></span>
 <span class="normal"><a href="#__codelineno-6-8">8</a></span>
 <span class="normal"><a href="#__codelineno-6-9">9</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.utils.create_station_xml</span><span class="w"> </span><span class="kn">import</span> <span class="n">Convert</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="n">stations_file</span> <span class="o">=</span> <span class="s2">&quot;/Users/roberto/Documents/python_notes/my_utils/test_data/coords.txt&quot;</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="n">path_dest</span> <span class="o">=</span> <span class="s2">&quot;/Users/roberto/Documents/python_notes/my_utils/test_data&quot;</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="n">resp_files</span> <span class="o">=</span> <span class="s2">&quot;/Users/roberto/Documents/python_notes/my_utils/resp_files&quot;</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="n">name</span> <span class="o">=</span> <span class="s2">&quot;metadata.xml&quot;</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="n">stations_file</span> <span class="o">=</span> <span class="s2">"/Users/roberto/Documents/python_notes/my_utils/test_data/coords.txt"</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="n">path_dest</span> <span class="o">=</span> <span class="s2">"/Users/roberto/Documents/python_notes/my_utils/test_data"</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="n">resp_files</span> <span class="o">=</span> <span class="s2">"/Users/roberto/Documents/python_notes/my_utils/resp_files"</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="n">name</span> <span class="o">=</span> <span class="s2">"metadata.xml"</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="n">sc</span> <span class="o">=</span> <span class="n">Convert</span><span class="p">(</span><span class="n">stations_file</span><span class="p">,</span> <span class="n">resp_files</span><span class="o">=</span><span class="n">resp_files</span><span class="p">)</span>
 <a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="n">data_map</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">create_stations_xml</span><span class="p">()</span>
 <a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="n">inventory</span> <span class="o">=</span> <span class="n">sc</span><span class="o">.</span><span class="n">get_data_inventory</span><span class="p">(</span><span class="n">data_map</span><span class="p">)</span>
@@ -2586,15 +2586,15 @@ FNEB S ? 01/02/2022 02:03:20.730000 1.11 0.6 69.1 52.5 88.3
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>buildcatalog<span class="w"> </span>-h
 </code></pre></div>
 <h4 id="run-create-metadatafrom-cli_1">Run Create Metadatafrom CLI</h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>buildcatalog<span class="w"> </span>-e<span class="w"> </span>./locations<span class="w"> </span>-s<span class="w"> </span>source_summary.txt<span class="w"> </span>-m<span class="w"> </span>mti_source_summary.txt<span class="w"> </span>-t<span class="w"> </span><span class="s2">&quot;QUAKEXML&quot;</span><span class="w"> </span>-o<span class="w"> </span>./catalog<span class="w"> </span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>buildcatalog<span class="w"> </span>-e<span class="w"> </span>./locations<span class="w"> </span>-s<span class="w"> </span>source_summary.txt<span class="w"> </span>-m<span class="w"> </span>mti_source_summary.txt<span class="w"> </span>-t<span class="w"> </span><span class="s2">"QUAKEXML"</span><span class="w"> </span>-o<span class="w"> </span>./catalog<span class="w"> </span>
 </code></pre></div>
 <h3 id="manage-catalog-from-library"><span style="color:darkcyan;"><strong>Manage Catalog from Library</strong></span></h3>
 <h4 id="classes">Classes</h4>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/utils/manage_catalog.py"><code>BuildCatalog</code></a>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">BuildCatalog</span><span class="p">:</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">loc_folder</span><span class="p">,</span> <span class="n">output_path</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;QUAKEML&quot;</span><span class="p">,</span> <span class="n">source_summary_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mti_summary_file</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">loc_folder</span><span class="p">,</span> <span class="n">output_path</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"QUAKEML"</span><span class="p">,</span> <span class="n">source_summary_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">mti_summary_file</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">        </span><span class="sd">"""</span>
 <a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="sd">        BuildCatalog class helps to join information from all surfquake outputs and create a catalog</span>
 <a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
 <a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="sd">        Attributes:</span>
@@ -2608,13 +2608,13 @@ FNEB S ? 01/02/2022 02:03:20.730000 1.11 0.6 69.1 52.5 88.3
 <a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="sd">        - __init__(root_path): Initialize a new instance of BuildCatalog.</span>
 <a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="sd">        - __merge_info(catalog: Catalog): Merges the information from loc, source and mti</span>
 <a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="sd">        - build_catalog(): Starts the process to create the catalog from loc files, then calls __merge_info</span>
-<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="sd">        """</span>
 </code></pre></div></p>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/utils/manage_catalog.py"><code>WriteCatalog</code></a>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">WriteCatalog</span><span class="p">:</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path_catalog</span><span class="p">):</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">        </span><span class="sd">"""</span>
 <a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="sd">        WriteCatalog class helps to filter the catalog obj write in the most Readable</span>
 <a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
 <a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="sd">        Attributes:</span>
@@ -2626,7 +2626,7 @@ FNEB S ? 01/02/2022 02:03:20.730000 1.11 0.6 69.1 52.5 88.3
 <a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="sd">        - filter_geographic_catalog(verbose=True, **kwargs): filter the catalog in geographic contrain and magnitude</span>
 <a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="sd">        - write_catalog(catalog: Catalog, format, output_path)</span>
 <a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="sd">        - write_catalog_surf(catalog: Union[Catalog, None], output_path)</span>
-<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="sd">        """</span>
 <a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>
 <a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">path_catalog</span> <span class="o">=</span> <span class="n">path_catalog</span>
 <a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">catalog</span> <span class="o">=</span> <span class="p">[]</span>
@@ -2641,7 +2641,7 @@ Instance method from BuildCatalog Class
 Instance method from WriteCatalog Class
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">filter_time_catalog</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">        </span><span class="sd">"""</span>
 <a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="sd">        Filter the catalog readed in the class instantiation</span>
 <a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="sd">        verbose: bool:</span>
 <a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="sd">        **kwargs</span>
@@ -2649,16 +2649,16 @@ Instance method from WriteCatalog Class
 <a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="sd">        endtime :str: endtime to filter the catalog in format %d/%m/%Y, %H:%M:%S.%f</span>
 <a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="sd">        example:</span>
 <a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="sd">        wc = WriteCatalog(catalog_path)</span>
-<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="sd">        catalog_filtered = wc.filter_time_catalog(starttime=&quot;30/01/2022, 00:00:00.0&quot;,</span>
-<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="sd">        endtime=&quot;20/02/2022, 00:00:00.0&quot;)</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="sd">        catalog_filtered = wc.filter_time_catalog(starttime="30/01/2022, 00:00:00.0",</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="sd">        endtime="20/02/2022, 00:00:00.0")</span>
 <a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="sd">        return :catalog obj:</span>
-<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="sd">        """</span>
 </code></pre></div></p>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/utils/manage_catalog.py"><code>filter_geographic_catalog</code></a>
 Instance method from WriteCatalog Class
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">filter_geographic_catalog</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">catalog</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Catalog</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">verbose</span><span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">        </span><span class="sd">"""</span>
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="sd">        Filter the catalog readed in the class instantiation or the catalog provided in bu the user when the method</span>
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="sd">        is called</span>
 <a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="sd">        verbose: bool:</span>
@@ -2675,17 +2675,17 @@ Instance method from WriteCatalog Class
 <a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="sd">        mag_max:float</span>
 <a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a>
 <a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="sd">        return :catalog obj:</span>
-<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="sd">        """</span>
 </code></pre></div></p>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/utils/manage_catalog.py"><code>write_catalog_surf</code></a>
 Instance method from WriteCatalog Class
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">write_catalog_surf</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">catalog</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Catalog</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">output_path</span><span class="p">):</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">        </span><span class="sd">"""</span>
 <a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="sd">        Writes in human language the catalog instantiated with the class</span>
 <a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="sd">        verbose: bool:</span>
 <a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="sd">        catalog obj (optional), if not found it uses catalog from the catalog attribute</span>
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="sd">        """</span>
 </code></pre></div></p>
 <h3 id="examples-using-library">Examples using library</h3>
 <p>First, We can join all infrmation from located events in your loc folder, with the information of magnitudes and source parameters plus the ourput from Moment Tensor.</p>
@@ -2696,11 +2696,11 @@ Instance method from WriteCatalog Class
 <span class="normal"><a href="#__codelineno-16-5">5</a></span>
 <span class="normal"><a href="#__codelineno-16-6">6</a></span>
 <span class="normal"><a href="#__codelineno-16-7">7</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.utils.manage_catalog</span><span class="w"> </span><span class="kn">import</span> <span class="n">BuildCatalog</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2"></a><span class="n">path_events_folder</span> <span class="o">=</span> <span class="s2">&quot;/Volumes/LaCie/surfquake_test/test_nll_loc&quot;</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3"></a><span class="n">path_source_file</span> <span class="o">=</span> <span class="s2">&quot;/Volumes/LaCie/surfquake_test/catalog_output/sources.txt&quot;</span>
-<a id="__codelineno-16-4" name="__codelineno-16-4"></a><span class="n">output_path</span> <span class="o">=</span> <span class="s2">&quot;/Volumes/LaCie/surfquake_test/catalog_output&quot;</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2"></a><span class="n">path_events_folder</span> <span class="o">=</span> <span class="s2">"/Volumes/LaCie/surfquake_test/test_nll_loc"</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3"></a><span class="n">path_source_file</span> <span class="o">=</span> <span class="s2">"/Volumes/LaCie/surfquake_test/catalog_output/sources.txt"</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4"></a><span class="n">output_path</span> <span class="o">=</span> <span class="s2">"/Volumes/LaCie/surfquake_test/catalog_output"</span>
 <a id="__codelineno-16-5" name="__codelineno-16-5"></a><span class="n">bc</span> <span class="o">=</span> <span class="n">BuildCatalog</span><span class="p">(</span><span class="n">loc_folder</span><span class="o">=</span><span class="n">path_events_file</span><span class="p">,</span> <span class="n">source_summary_file</span><span class="o">=</span><span class="n">path_source_file</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="n">output_path</span><span class="p">,</span>
-<a id="__codelineno-16-6" name="__codelineno-16-6"></a>                      <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;QUAKEML&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6"></a>                      <span class="nb">format</span><span class="o">=</span><span class="s2">"QUAKEML"</span><span class="p">)</span>
 <a id="__codelineno-16-7" name="__codelineno-16-7"></a><span class="n">bc</span><span class="o">.</span><span class="n">build_catalog_loc</span><span class="p">()</span>
 </code></pre></div></td></tr></table></div>
 <p>Secondly, We can play with the catalog, filtering it (filter_time_catalog and filter_geographic_catalog) or writing a human readable version using write_catalog_surf method.</p>
@@ -2723,13 +2723,13 @@ Instance method from WriteCatalog Class
 <span class="normal"><a href="#__codelineno-17-17">17</a></span>
 <span class="normal"><a href="#__codelineno-17-18">18</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.utils.manage_catalog</span><span class="w"> </span><span class="kn">import</span> <span class="n">WriteCatalog</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2"></a>
-<a id="__codelineno-17-3" name="__codelineno-17-3"></a><span class="n">catalog_path</span> <span class="o">=</span> <span class="s2">&quot;/Volumes/LaCie/all_andorra/catalog/catalog_obj.pkl&quot;</span>
-<a id="__codelineno-17-4" name="__codelineno-17-4"></a><span class="n">output_path</span> <span class="o">=</span> <span class="s2">&quot;/Volumes/LaCie/all_andorra/catalog/catalog_surf.txt&quot;</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3"></a><span class="n">catalog_path</span> <span class="o">=</span> <span class="s2">"/Volumes/LaCie/all_andorra/catalog/catalog_obj.pkl"</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4"></a><span class="n">output_path</span> <span class="o">=</span> <span class="s2">"/Volumes/LaCie/all_andorra/catalog/catalog_surf.txt"</span>
 <a id="__codelineno-17-5" name="__codelineno-17-5"></a><span class="n">wc</span> <span class="o">=</span> <span class="n">WriteCatalog</span><span class="p">(</span><span class="n">catalog_path</span><span class="p">)</span>
 <a id="__codelineno-17-6" name="__codelineno-17-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">wc</span><span class="o">.</span><span class="n">show_help</span><span class="p">())</span>
 <a id="__codelineno-17-7" name="__codelineno-17-7"></a><span class="n">help</span><span class="p">(</span><span class="n">wc</span><span class="o">.</span><span class="n">filter_time_catalog</span><span class="p">)</span>
 <a id="__codelineno-17-8" name="__codelineno-17-8"></a><span class="n">help</span><span class="p">(</span><span class="n">wc</span><span class="o">.</span><span class="n">filter_geographic_catalog</span><span class="p">)</span>
-<a id="__codelineno-17-9" name="__codelineno-17-9"></a><span class="n">catalog_filtered</span> <span class="o">=</span> <span class="n">wc</span><span class="o">.</span><span class="n">filter_time_catalog</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">&quot;30/01/2022, 00:00:00.0&quot;</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">&quot;20/02/2022, 00:00:00.0&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9"></a><span class="n">catalog_filtered</span> <span class="o">=</span> <span class="n">wc</span><span class="o">.</span><span class="n">filter_time_catalog</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">"30/01/2022, 00:00:00.0"</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">"20/02/2022, 00:00:00.0"</span><span class="p">)</span>
 <a id="__codelineno-17-10" name="__codelineno-17-10"></a>
 <a id="__codelineno-17-11" name="__codelineno-17-11"></a><span class="n">catalog_filtered</span> <span class="o">=</span> <span class="n">wc</span><span class="o">.</span><span class="n">filter_geographic_catalog</span><span class="p">(</span><span class="n">catalog_filtered</span><span class="p">,</span> <span class="n">lat_min</span><span class="o">=</span><span class="mf">42.1</span><span class="p">,</span> <span class="n">lat_max</span><span class="o">=</span><span class="mf">43.0</span><span class="p">,</span> <span class="n">lon_min</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">lon_max</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
 <a id="__codelineno-17-12" name="__codelineno-17-12"></a>                                                <span class="n">depth_min</span><span class="o">=-</span><span class="mi">10</span><span class="p">,</span> <span class="n">depth_max</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">mag_min</span><span class="o">=</span><span class="mf">3.4</span><span class="p">,</span> <span class="n">mag_max</span><span class="o">=</span><span class="mf">3.9</span><span class="p">)</span>
@@ -2738,7 +2738,7 @@ Instance method from WriteCatalog Class
 <a id="__codelineno-17-15" name="__codelineno-17-15"></a><span class="c1">#wc.write_catalog_surf(catalog=catalog_filtered, output_path=output_path)</span>
 <a id="__codelineno-17-16" name="__codelineno-17-16"></a>
 <a id="__codelineno-17-17" name="__codelineno-17-17"></a><span class="c1"># Now you can also save the filtered catalog or even plot the catalog using common Obspy Methods</span>
-<a id="__codelineno-17-18" name="__codelineno-17-18"></a><span class="c1">#catalog_filtered.plot(projection=&#39;local&#39;)</span>
+<a id="__codelineno-17-18" name="__codelineno-17-18"></a><span class="c1">#catalog_filtered.plot(projection='local')</span>
 </code></pre></div></td></tr></table></div>
 <h2 id="build-mti-config-files"><span style="color:darkcyan;"><strong>Build MTI config files</strong></span></h2>
 <p>surfQuake core library incorporates and easy way to generate mti Config Files
@@ -2751,7 +2751,7 @@ The only thing you need is a previously crated catalog and a mti.ini files that 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>buildmticonfig<span class="w"> </span>-h
 </code></pre></div>
 <h4 id="run-build-mti-config-files-from-cli">Run Build MTI config files from CLI</h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>buildmticonfig<span class="w"> </span>--catalog_file_path<span class="w"> </span>/mti_config_test/catalog_obj.pkl<span class="w"> </span>--mti_config_template<span class="w"> </span>/mti_confis_test/template.ini<span class="w"> </span>--output_folder<span class="w"> </span>/mti_confis_test<span class="w"> </span>--starttime<span class="w"> </span><span class="s2">&quot;30/09/2021, 00:00:00.0&quot;</span><span class="w"> </span>--endtime<span class="w"> </span><span class="s2">&quot;30/09/2022, 00:00:00.0&quot;</span><span class="w"> </span>--lat_min<span class="w"> </span><span class="m">38</span>.0<span class="w"> </span>--lat_max<span class="w"> </span><span class="m">44</span>.0<span class="w"> </span>--lon_min<span class="w"> </span>-2.0<span class="w"> </span>--lon_max<span class="w"> </span><span class="m">4</span>.0<span class="w"> </span>--depth_min<span class="w"> </span>-3.0<span class="w"> </span>--depth_max<span class="w"> </span><span class="m">50</span><span class="w"> </span>--mag_min<span class="w"> </span><span class="m">3</span>.0<span class="w"> </span>--mag_max<span class="w"> </span><span class="m">4</span>.0
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>buildmticonfig<span class="w"> </span>--catalog_file_path<span class="w"> </span>/mti_config_test/catalog_obj.pkl<span class="w"> </span>--mti_config_template<span class="w"> </span>/mti_confis_test/template.ini<span class="w"> </span>--output_folder<span class="w"> </span>/mti_confis_test<span class="w"> </span>--starttime<span class="w"> </span><span class="s2">"30/09/2021, 00:00:00.0"</span><span class="w"> </span>--endtime<span class="w"> </span><span class="s2">"30/09/2022, 00:00:00.0"</span><span class="w"> </span>--lat_min<span class="w"> </span><span class="m">38</span>.0<span class="w"> </span>--lat_max<span class="w"> </span><span class="m">44</span>.0<span class="w"> </span>--lon_min<span class="w"> </span>-2.0<span class="w"> </span>--lon_max<span class="w"> </span><span class="m">4</span>.0<span class="w"> </span>--depth_min<span class="w"> </span>-3.0<span class="w"> </span>--depth_max<span class="w"> </span><span class="m">50</span><span class="w"> </span>--mag_min<span class="w"> </span><span class="m">3</span>.0<span class="w"> </span>--mag_max<span class="w"> </span><span class="m">4</span>.0
 </code></pre></div>
 <h3 id="build-mti-config-files-from-library"><span style="color:darkcyan;"><strong>Build MTI config files from Library</strong></span></h3>
 <h4 id="classes_1">Classes</h4>
@@ -2768,14 +2768,14 @@ The only thing you need is a previously crated catalog and a mti.ini files that 
 <a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">mti_template_configuration</span> <span class="o">=</span> <span class="p">(</span><span class="n">load_mti_configuration</span><span class="p">(</span><span class="n">mti_config</span><span class="p">),)</span>
 <a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a>
 <a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a>        <span class="k">else</span><span class="p">:</span>
-<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;mti_config </span><span class="si">{</span><span class="n">mti_config</span><span class="si">}</span><span class="s2"> is not valid. It must be a valid .ini file for &quot;</span>
-<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>                             <span class="sa">f</span><span class="s2">&quot;MomentTensorInversionConfig&quot;</span><span class="p">)</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mti_config </span><span class="si">{</span><span class="n">mti_config</span><span class="si">}</span><span class="s2"> is not valid. It must be a valid .ini file for "</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a>                             <span class="sa">f</span><span class="s2">"MomentTensorInversionConfig"</span><span class="p">)</span>
 </code></pre></div></p>
 <h4 id="methods_1">Methods</h4>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/moment_tensor/mti_parse.py"><code>write_mti_ini_file</code></a>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">write_mti_ini_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">        </span><span class="sd">"""</span>
 <a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="sd">        starttime :str: starttime to filter the catalog in format %d/%m/%Y, %H:%M:%S.%f</span>
 <a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="sd">        endtime :str: endtime to filter the catalog in format %d/%m/%Y, %H:%M:%S.%f</span>
 <a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="sd">        lat_min:float</span>
@@ -2786,7 +2786,7 @@ The only thing you need is a previously crated catalog and a mti.ini files that 
 <a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a><span class="sd">        depth_max:float: km</span>
 <a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a><span class="sd">        mag_min:float</span>
 <a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="sd">        mag_max:float</span>
-<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="sd">        """</span>
 </code></pre></div></p>
 <h3 id="examples-using-library_1">Examples using library</h3>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-23-1"> 1</a></span>
@@ -2800,12 +2800,12 @@ The only thing you need is a previously crated catalog and a mti.ini files that 
 <span class="normal"><a href="#__codelineno-23-9"> 9</a></span>
 <span class="normal"><a href="#__codelineno-23-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.moment_tensor.mti_parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">BuildMTIConfigs</span>
 <a id="__codelineno-23-2" name="__codelineno-23-2"></a>
-<a id="__codelineno-23-3" name="__codelineno-23-3"></a><span class="n">catalog_path</span> <span class="o">=</span> <span class="s2">&quot;/Users/admin/Desktop/all_andorra/catalog/catalog_obj.pkl&quot;</span>
-<a id="__codelineno-23-4" name="__codelineno-23-4"></a><span class="n">output_path</span> <span class="o">=</span> <span class="s2">&quot;/Users/admin/Desktop/all_andorra/mti_configs_created&quot;</span>
-<a id="__codelineno-23-5" name="__codelineno-23-5"></a><span class="n">mti_template_path</span> <span class="o">=</span> <span class="s1">&#39;/Users/admin/Desktop/all_andorra/mti_configs/mti_template.ini&#39;</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3"></a><span class="n">catalog_path</span> <span class="o">=</span> <span class="s2">"/Users/admin/Desktop/all_andorra/catalog/catalog_obj.pkl"</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4"></a><span class="n">output_path</span> <span class="o">=</span> <span class="s2">"/Users/admin/Desktop/all_andorra/mti_configs_created"</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5"></a><span class="n">mti_template_path</span> <span class="o">=</span> <span class="s1">'/Users/admin/Desktop/all_andorra/mti_configs/mti_template.ini'</span>
 <a id="__codelineno-23-6" name="__codelineno-23-6"></a>
 <a id="__codelineno-23-7" name="__codelineno-23-7"></a><span class="n">bmc</span> <span class="o">=</span> <span class="n">BuildMTIConfigs</span><span class="p">(</span><span class="n">catalog_file_path</span><span class="o">=</span><span class="n">catalog_path</span><span class="p">,</span> <span class="n">mti_config</span><span class="o">=</span><span class="n">mti_template_path</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="n">output_path</span><span class="p">)</span>
-<a id="__codelineno-23-8" name="__codelineno-23-8"></a><span class="n">bmc</span><span class="o">.</span><span class="n">write_mti_ini_file</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">&quot;01/01/2021, 00:00:00.0&quot;</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">&quot;30/10/2022, 00:00:00.0&quot;</span><span class="p">,</span> <span class="n">lat_min</span><span class="o">=</span><span class="mf">40.0</span><span class="p">,</span>
+<a id="__codelineno-23-8" name="__codelineno-23-8"></a><span class="n">bmc</span><span class="o">.</span><span class="n">write_mti_ini_file</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">"01/01/2021, 00:00:00.0"</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">"30/10/2022, 00:00:00.0"</span><span class="p">,</span> <span class="n">lat_min</span><span class="o">=</span><span class="mf">40.0</span><span class="p">,</span>
 <a id="__codelineno-23-9" name="__codelineno-23-9"></a>                       <span class="n">lat_max</span><span class="o">=</span><span class="mf">44.0</span><span class="p">,</span> <span class="n">lon_min</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">lon_max</span><span class="o">=</span><span class="mf">4.2</span><span class="p">,</span> <span class="n">depth_min</span><span class="o">=-</span><span class="mi">10</span><span class="p">,</span> <span class="n">depth_max</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
 <a id="__codelineno-23-10" name="__codelineno-23-10"></a>                       <span class="n">mag_min</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">mag_max</span><span class="o">=</span><span class="mf">4.0</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
@@ -2898,10 +2898,10 @@ The only thing you need is a previously crated catalog and a mti.ini files that 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

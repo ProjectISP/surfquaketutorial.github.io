@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2974,26 +2974,26 @@ M_0 = \frac{4 \pi \rho \beta^3 \, r \, \Omega_0}{F \, R_{\theta\phi}}, \qquad M_
 <a id="__codelineno-13-3" name="__codelineno-13-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.magnitudes.run_magnitudes</span><span class="w"> </span><span class="kn">import</span> <span class="n">Automag</span>
 <a id="__codelineno-13-4" name="__codelineno-13-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.magnitudes.source_tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReadSource</span>
 <a id="__codelineno-13-5" name="__codelineno-13-5"></a>
-<a id="__codelineno-13-6" name="__codelineno-13-6"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
-<a id="__codelineno-13-7" name="__codelineno-13-7"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">&quot;./tutorial5&quot;</span><span class="p">)</span>
-<a id="__codelineno-13-8" name="__codelineno-13-8"></a>    <span class="n">output</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;source&quot;</span><span class="p">,</span> <span class="s2">&quot;mechanism&quot;</span><span class="p">)</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">"./tutorial5"</span><span class="p">)</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8"></a>    <span class="n">output</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="s2">"mechanism"</span><span class="p">)</span>
 <a id="__codelineno-13-9" name="__codelineno-13-9"></a>
-<a id="__codelineno-13-10" name="__codelineno-13-10"></a>    <span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;project&quot;</span><span class="p">,</span> <span class="s2">&quot;granada&quot;</span><span class="p">))</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10"></a>    <span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"project"</span><span class="p">,</span> <span class="s2">"granada"</span><span class="p">))</span>
 <a id="__codelineno-13-11" name="__codelineno-13-11"></a>
 <a id="__codelineno-13-12" name="__codelineno-13-12"></a>    <span class="n">mg</span> <span class="o">=</span> <span class="n">Automag</span><span class="p">(</span><span class="n">sp</span><span class="p">,</span>
-<a id="__codelineno-13-13" name="__codelineno-13-13"></a>                 <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;location&quot;</span><span class="p">,</span> <span class="s2">&quot;local_corr&quot;</span><span class="p">,</span> <span class="s2">&quot;loc&quot;</span><span class="p">),</span>        <span class="c1"># .hyp files</span>
-<a id="__codelineno-13-14" name="__codelineno-13-14"></a>                 <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;metadata&quot;</span><span class="p">,</span> <span class="s2">&quot;ES_network.xml&quot;</span><span class="p">),</span>
-<a id="__codelineno-13-15" name="__codelineno-13-15"></a>                 <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;configs&quot;</span><span class="p">,</span> <span class="s2">&quot;sspec_config.conf&quot;</span><span class="p">),</span>
-<a id="__codelineno-13-16" name="__codelineno-13-16"></a>                 <span class="n">output</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">&quot;regional&quot;</span><span class="p">,</span>
-<a id="__codelineno-13-17" name="__codelineno-13-17"></a>                 <span class="n">earth_model_file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;configs&quot;</span><span class="p">,</span> <span class="s2">&quot;earth_model.txt&quot;</span><span class="p">),</span>
-<a id="__codelineno-13-18" name="__codelineno-13-18"></a>                 <span class="n">mechanisms_file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;focmec&quot;</span><span class="p">,</span> <span class="s2">&quot;focmec_catalog_good.txt&quot;</span><span class="p">),</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13"></a>                 <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">,</span> <span class="s2">"local_corr"</span><span class="p">,</span> <span class="s2">"loc"</span><span class="p">),</span>        <span class="c1"># .hyp files</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14"></a>                 <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"metadata"</span><span class="p">,</span> <span class="s2">"ES_network.xml"</span><span class="p">),</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15"></a>                 <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"configs"</span><span class="p">,</span> <span class="s2">"sspec_config.conf"</span><span class="p">),</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16"></a>                 <span class="n">output</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"regional"</span><span class="p">,</span>
+<a id="__codelineno-13-17" name="__codelineno-13-17"></a>                 <span class="n">earth_model_file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"configs"</span><span class="p">,</span> <span class="s2">"earth_model.txt"</span><span class="p">),</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18"></a>                 <span class="n">mechanisms_file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"focmec"</span><span class="p">,</span> <span class="s2">"focmec_catalog_good.txt"</span><span class="p">),</span>
 <a id="__codelineno-13-19" name="__codelineno-13-19"></a>                 <span class="n">mechanism_tolerance</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
 <a id="__codelineno-13-20" name="__codelineno-13-20"></a>    <span class="n">mg</span><span class="o">.</span><span class="n">estimate_source_parameters</span><span class="p">()</span>
 <a id="__codelineno-13-21" name="__codelineno-13-21"></a>
 <a id="__codelineno-13-22" name="__codelineno-13-22"></a>    <span class="c1"># One line per event</span>
 <a id="__codelineno-13-23" name="__codelineno-13-23"></a>    <span class="n">rs</span> <span class="o">=</span> <span class="n">ReadSource</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
 <a id="__codelineno-13-24" name="__codelineno-13-24"></a>    <span class="n">summary</span> <span class="o">=</span> <span class="n">rs</span><span class="o">.</span><span class="n">generate_source_summary</span><span class="p">()</span>
-<a id="__codelineno-13-25" name="__codelineno-13-25"></a>    <span class="n">rs</span><span class="o">.</span><span class="n">write_summary</span><span class="p">(</span><span class="n">summary</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="s2">&quot;source_summary.txt&quot;</span><span class="p">))</span>
+<a id="__codelineno-13-25" name="__codelineno-13-25"></a>    <span class="n">rs</span><span class="o">.</span><span class="n">write_summary</span><span class="p">(</span><span class="n">summary</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="s2">"source_summary.txt"</span><span class="p">))</span>
 </code></pre></div></td></tr></table></div>
 <p><code>ReadSource(output).read_file(yaml_file)</code> returns the complete results of one event as a Python dictionary, with all the statistics and the values of every station.</p>
 <hr />
@@ -3001,7 +3001,7 @@ M_0 = \frac{4 \pi \rho \beta^3 \, r \, \Omega_0}{F \, R_{\theta\phi}}, \qquad M_
 <p>The whole event-analysis workflow, from the picks to the source parameters, in one <a href="https://projectisp.github.io/surfquaketutorial.github.io/bash_script/" rel="noopener noreferrer" target="_blank">bash script file</a>. Create <code>run_source.sh</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="ch">#!/bin/bash</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="c1"># Activate your conda environment</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">&quot;</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">"</span>
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>conda<span class="w"> </span>activate<span class="w"> </span>surfquake<span class="w">  </span><span class="c1"># Replace with the name of your environment</span>
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
 <a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="nv">BASE</span><span class="o">=</span>./tutorial5
@@ -3130,10 +3130,10 @@ M_0 = \frac{4 \pi \rho \beta^3 \, r \, \Omega_0}{F \, R_{\theta\phi}}, \qquad M_
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

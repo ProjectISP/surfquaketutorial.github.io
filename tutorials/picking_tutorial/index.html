@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -3028,7 +3028,7 @@ E0802  ?    HHE  ? P      ? 20210126 2136 49.4200 GAU 1.50e-01 -1.00e+00 4.98e+0
 <hr />
 <h2 id="step-6-draw-the-picks-on-the-waveforms">Step 6: Draw the picks on the waveforms</h2>
 <p>A table is useful, but it is always worth looking at the picks on the waveforms. Let's open the first earthquake at EQTA, the second closest station, with <code>quick</code>, cutting a window of 70 s with <code>--min_date</code> and <code>--max_date</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;./tutorial5/data/ES.EQTA*&quot;</span><span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/typical_config.yaml<span class="w"> </span>--plot_config<span class="w"> </span>./tutorial5/configs/plotting_config.yaml<span class="w"> </span>--min_date<span class="w"> </span><span class="s2">&quot;2021-01-26 21:36:25&quot;</span><span class="w"> </span>--max_date<span class="w"> </span><span class="s2">&quot;2021-01-26 21:37:35&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">"./tutorial5/data/ES.EQTA*"</span><span class="w"> </span>-c<span class="w"> </span>./tutorial5/configs/typical_config.yaml<span class="w"> </span>--plot_config<span class="w"> </span>./tutorial5/configs/plotting_config.yaml<span class="w"> </span>--min_date<span class="w"> </span><span class="s2">"2021-01-26 21:36:25"</span><span class="w"> </span>--max_date<span class="w"> </span><span class="s2">"2021-01-26 21:37:35"</span>
 </code></pre></div>
 <p>The pattern <code>ES.EQTA*</code> selects the three components of EQTA. Change it to see other stations, for example <code>"./tutorial5/data/ES.UMV15*"</code>, or <code>"./tutorial5/data/*HZ*"</code> for the vertical component of all the stations.</p>
 <p>Two different ways:</p>
@@ -3235,7 +3235,7 @@ EQTA   ?    HHZ  ? P      U 20210126 2136 36.3270 GAU 2.00e-02 -1.0 5.15e+09 -1.
 <p>For the first earthquake, the three thresholds give the same polarities; with 0.95 only EZAR loses its polarity. A wrong polarity is worse than a missing one, because the focal mechanism has to fit it. Keep the default, or raise it if you have many stations.</p>
 <h3 id="check-the-polarities-by-hand">Check the polarities by hand</h3>
 <p>PolarCAP is very accurate (98 % on its test data), but no automatic method is perfect, especially for weak or emergent onsets. Always check some of them. Open EQTA again, as in Step 6, with the information box of the picks turned on in <code>plotting_config.yaml</code> (<code>show_info_picks: true</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;./tutorial5/data/ES.EQTA*&quot;</span><span class="w"> </span>--plot_config<span class="w"> </span>./tutorial5/configs/plotting_config.yaml<span class="w"> </span>--min_date<span class="w"> </span><span class="s2">&quot;2021-01-26 21:36:25&quot;</span><span class="w"> </span>--max_date<span class="w"> </span><span class="s2">&quot;2021-01-26 21:37:35&quot;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">"./tutorial5/data/ES.EQTA*"</span><span class="w"> </span>--plot_config<span class="w"> </span>./tutorial5/configs/plotting_config.yaml<span class="w"> </span>--min_date<span class="w"> </span><span class="s2">"2021-01-26 21:36:25"</span><span class="w"> </span>--max_date<span class="w"> </span><span class="s2">"2021-01-26 21:37:35"</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>&gt;&gt; load_picks --file ./tutorial5/picks/nll_picks_polarities.txt
 </code></pre></div>
@@ -3315,10 +3315,10 @@ EQTA   ?    HHZ  ? P      U 20210126 2136 36.3270 GAU 2.00e-02 -1.0 5.15e+09 -1.
 <h3 id="picking-only-some-stations-channels-or-times">Picking only some stations, channels or times</h3>
 <p>You do not need to pick the whole project. The same filters as in other commands are available:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Only the vertical components (HHZ and EHZ)</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>surfquake<span class="w"> </span>pick<span class="w"> </span>-f<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-o<span class="w"> </span>./tutorial5/picks_Z<span class="w"> </span>-ch<span class="w"> </span><span class="s2">&quot;?HZ&quot;</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>surfquake<span class="w"> </span>pick<span class="w"> </span>-f<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-o<span class="w"> </span>./tutorial5/picks_Z<span class="w"> </span>-ch<span class="w"> </span><span class="s2">"?HZ"</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="c1"># Only three stations</span>
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>surfquake<span class="w"> </span>pick<span class="w"> </span>-f<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-o<span class="w"> </span>./tutorial5/picks_sta<span class="w"> </span>-s<span class="w"> </span><span class="s2">&quot;UMV15|EQTA|EGOR&quot;</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>surfquake<span class="w"> </span>pick<span class="w"> </span>-f<span class="w"> </span>./tutorial5/project/granada<span class="w"> </span>-o<span class="w"> </span>./tutorial5/picks_sta<span class="w"> </span>-s<span class="w"> </span><span class="s2">"UMV15|EQTA|EGOR"</span>
 </code></pre></div>
 <p>A filter can be a pattern with <code>*</code> and <code>?</code>, or a list of names separated by <code>|</code>. Always write it between quotes, because <code>*</code>, <code>?</code> and <code>|</code> have a special meaning in the terminal.</p>
 <p>Picking only the vertical components is faster and gives one P pick per arrival, but you lose most of the S picks, which are better seen on the horizontal components.</p>
@@ -3362,15 +3362,15 @@ EQTA   ?    HHZ  ? P      U 20210126 2136 36.3270 GAU 2.00e-02 -1.0 5.15e+09 -1.
 <a id="__codelineno-12-3" name="__codelineno-12-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.project.surf_project</span><span class="w"> </span><span class="kn">import</span> <span class="n">SurfProject</span>
 <a id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.first_polarity.get_pol</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunPolarity</span>
 <a id="__codelineno-12-5" name="__codelineno-12-5"></a>
-<a id="__codelineno-12-6" name="__codelineno-12-6"></a><span class="n">project_file</span> <span class="o">=</span> <span class="s2">&quot;./tutorial5/project/granada&quot;</span>
-<a id="__codelineno-12-7" name="__codelineno-12-7"></a><span class="n">output_picks</span> <span class="o">=</span> <span class="s2">&quot;./tutorial5/picks&quot;</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6"></a><span class="n">project_file</span> <span class="o">=</span> <span class="s2">"./tutorial5/project/granada"</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7"></a><span class="n">output_picks</span> <span class="o">=</span> <span class="s2">"./tutorial5/picks"</span>
 <a id="__codelineno-12-8" name="__codelineno-12-8"></a>
-<a id="__codelineno-12-9" name="__codelineno-12-9"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-12-10" name="__codelineno-12-10"></a>    <span class="n">freeze_support</span><span class="p">()</span>
 <a id="__codelineno-12-11" name="__codelineno-12-11"></a>
 <a id="__codelineno-12-12" name="__codelineno-12-12"></a>    <span class="c1"># Load the project and keep only the vertical components</span>
 <a id="__codelineno-12-13" name="__codelineno-12-13"></a>    <span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="n">path_to_project_file</span><span class="o">=</span><span class="n">project_file</span><span class="p">)</span>
-<a id="__codelineno-12-14" name="__codelineno-12-14"></a>    <span class="n">sp</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">channel</span><span class="o">=</span><span class="s2">&quot;?HZ&quot;</span><span class="p">)</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14"></a>    <span class="n">sp</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">channel</span><span class="o">=</span><span class="s2">"?HZ"</span><span class="p">)</span>
 <a id="__codelineno-12-15" name="__codelineno-12-15"></a>
 <a id="__codelineno-12-16" name="__codelineno-12-16"></a>    <span class="c1"># Run PhaseNet</span>
 <a id="__codelineno-12-17" name="__codelineno-12-17"></a>    <span class="n">picker</span> <span class="o">=</span> <span class="n">PhasenetISP</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">project</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">min_p_prob</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">min_s_prob</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="n">output_picks</span><span class="p">)</span>
@@ -3383,11 +3383,11 @@ EQTA   ?    HHZ  ? P      U 20210126 2136 36.3270 GAU 2.00e-02 -1.0 5.15e+09 -1.
 <a id="__codelineno-12-24" name="__codelineno-12-24"></a>    <span class="n">PhasenetUtils</span><span class="o">.</span><span class="n">write_nlloc_format</span><span class="p">(</span><span class="n">picks_results</span><span class="p">,</span> <span class="n">output_picks</span><span class="p">)</span>
 <a id="__codelineno-12-25" name="__codelineno-12-25"></a>
 <a id="__codelineno-12-26" name="__codelineno-12-26"></a>    <span class="c1"># The table is a pandas DataFrame: you can work with it directly</span>
-<a id="__codelineno-12-27" name="__codelineno-12-27"></a>    <span class="n">best</span> <span class="o">=</span> <span class="n">picks_results</span><span class="p">[</span><span class="n">picks_results</span><span class="p">[</span><span class="s2">&quot;weight&quot;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.8</span><span class="p">]</span>
-<a id="__codelineno-12-28" name="__codelineno-12-28"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">best</span><span class="p">[[</span><span class="s2">&quot;station&quot;</span><span class="p">,</span> <span class="s2">&quot;channel&quot;</span><span class="p">,</span> <span class="s2">&quot;phase&quot;</span><span class="p">,</span> <span class="s2">&quot;date_time&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">]])</span>
+<a id="__codelineno-12-27" name="__codelineno-12-27"></a>    <span class="n">best</span> <span class="o">=</span> <span class="n">picks_results</span><span class="p">[</span><span class="n">picks_results</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.8</span><span class="p">]</span>
+<a id="__codelineno-12-28" name="__codelineno-12-28"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">best</span><span class="p">[[</span><span class="s2">"station"</span><span class="p">,</span> <span class="s2">"channel"</span><span class="p">,</span> <span class="s2">"phase"</span><span class="p">,</span> <span class="s2">"date_time"</span><span class="p">,</span> <span class="s2">"weight"</span><span class="p">]])</span>
 <a id="__codelineno-12-29" name="__codelineno-12-29"></a>
 <a id="__codelineno-12-30" name="__codelineno-12-30"></a>    <span class="c1"># First-motion polarities of the P picks with PolarCAP</span>
-<a id="__codelineno-12-31" name="__codelineno-12-31"></a>    <span class="n">RunPolarity</span><span class="p">(</span><span class="n">sp</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_picks</span><span class="si">}</span><span class="s2">/nll_picks.txt&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">output_picks</span><span class="si">}</span><span class="s2">/nll_picks_polarities.txt&quot;</span><span class="p">,</span>
+<a id="__codelineno-12-31" name="__codelineno-12-31"></a>    <span class="n">RunPolarity</span><span class="p">(</span><span class="n">sp</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_picks</span><span class="si">}</span><span class="s2">/nll_picks.txt"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_picks</span><span class="si">}</span><span class="s2">/nll_picks_polarities.txt"</span><span class="p">,</span>
 <a id="__codelineno-12-32" name="__codelineno-12-32"></a>                <span class="mf">0.9</span><span class="p">)</span><span class="o">.</span><span class="n">send_polarities</span><span class="p">()</span>
 </code></pre></div></td></tr></table></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>python<span class="w"> </span>run_picking.py
@@ -3398,7 +3398,7 @@ EQTA   ?    HHZ  ? P      U 20210126 2136 36.3270 GAU 2.00e-02 -1.0 5.15e+09 -1.
 <p>Finally, the whole workflow in a <a href="https://projectisp.github.io/surfquaketutorial.github.io/bash_script/" rel="noopener noreferrer" target="_blank">bash script file</a>. Create a file named <code>run_picking.sh</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="ch">#!/bin/bash</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="c1"># Activate your conda environment</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">&quot;</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">"</span>
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>conda<span class="w"> </span>activate<span class="w"> </span>surfquake<span class="w">  </span><span class="c1"># Replace with the name of your environment</span>
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
 <a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="nv">BASE</span><span class="o">=</span>./tutorial5
@@ -3527,10 +3527,10 @@ EQTA   ?    HHZ  ? P      U 20210126 2136 36.3270 GAU 2.00e-02 -1.0 5.15e+09 -1.
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

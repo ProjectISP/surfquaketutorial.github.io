@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2428,7 +2428,7 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    signal enhancement through noise suppression. Bulletin of the Seismological Society of
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    America, 94(3), 1016-1035.
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    Schimmel, M., Stutzmann, E., Ardhuin, F., &amp; Gallart, J. (2011). Polarized Earth&#39;s ambient
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    Schimmel, M., Stutzmann, E., Ardhuin, F., &amp; Gallart, J. (2011). Polarized Earth's ambient
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    microseismic noise. Geochemistry, Geophysics, Geosystems, 12(7).
 </code></pre></div>
 <hr />
@@ -2496,7 +2496,7 @@
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>                          remove the response ([Preprocess] remove_response)
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>-n, --net                 [OPTIONAL] Network code filter
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>-s, --station             [OPTIONAL] Station code filter
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>-ch, --channel            [OPTIONAL] Channel filter (keep the 3 components, e.g. &quot;HH?&quot;)
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>-ch, --channel            [OPTIONAL] Channel filter (keep the 3 components, e.g. "HH?")
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>--min_date                [OPTIONAL] Start date (YYYY-MM-DD HH:MM:SS)
 <a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>--max_date                [OPTIONAL] End date   (YYYY-MM-DD HH:MM:SS)
 <a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>--span_seconds            [OPTIONAL] Files read and merged at once (in seconds), DEFAULT 86400.
@@ -2770,11 +2770,11 @@
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a># One station, orient the sensors and remove the response with the inventory
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>&gt;&gt; surfquake ellipticity -p ./project.pkl -c ./configs/ellip_config.ini -o ./ellip_out \
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>   -s &quot;UP12&quot; -ch &quot;HH?&quot; -i ./metadata.xml
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>   -s "UP12" -ch "HH?" -i ./metadata.xml
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
 <a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a># One week of a network
 <a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>&gt;&gt; surfquake ellipticity -p ./project.pkl -c ./configs/ellip_config.ini -o ./ellip_out \
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>   -n &quot;8J&quot; --min_date &quot;2023-01-01 00:00:00&quot; --max_date &quot;2023-01-08 00:00:00&quot;
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>   -n "8J" --min_date "2023-01-01 00:00:00" --max_date "2023-01-08 00:00:00"
 </code></pre></div>
 <hr />
 <h1 id="ellipplot-cli"><strong>Ellipplot CLI</strong></h1>
@@ -2785,7 +2785,7 @@
 <h2 id="key-arguments_1">Key arguments</h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>-f, --files        [REQUIRED] One or more .ellip files (merged into one curve)
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    --dopm         [OPTIONAL] DOP threshold, stricter than the one of the run
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    --tmin, --tmax [OPTIONAL] Time window of the points (&#39;YYYY-MM-DD HH:MM:SS&#39;)
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>    --tmin, --tmax [OPTIONAL] Time window of the points ('YYYY-MM-DD HH:MM:SS')
 <a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    --x            [OPTIONAL] x axis: frequency (default) or period
 <a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    --xscale       [OPTIONAL] log (default) or linear
 <a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    --yscale       [OPTIONAL] log (default) or linear
@@ -2810,7 +2810,7 @@
 <a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>
 <a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a># Only the R1 window of an earthquake
 <a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>&gt;&gt; surfquake ellipplot -f ./ellip_out/IU.ANMO.00.LH.ellip \
-<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>   --tmin &quot;2011-03-11 06:25:00&quot; --tmax &quot;2011-03-11 06:38:00&quot;
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>   --tmin "2011-03-11 06:25:00" --tmax "2011-03-11 06:38:00"
 <a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>
 <a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a># Two months of an OBS in one curve, log10(H/V)
 <a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>&gt;&gt; surfquake ellipplot -f ./jan/8J.UP12..HH.ellip ./feb/8J.UP12..HH.ellip --log_hv
@@ -2899,7 +2899,7 @@
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    def __init__(self, projects: list, config: Union[str, EllipticityConfig], output_folder: str,
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>                 inventory=None, verbose: bool = True)
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>        &quot;&quot;&quot;
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>        """
 <a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>        Attributes:
 <a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>        - projects (list): list of SurfProject objects (e.g. from split_by_time_spans)
 <a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>        - config (str, EllipticityConfig): path to ellip_config.ini or an EllipticityConfig
@@ -2909,16 +2909,16 @@
 <a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>        Methods:
 <a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>        - run(): process all the projects, write the outputs, return the curves (dict per station)
 <a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>        - results: dict station id -&gt; EllipticityResult, after run()
-<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>        &quot;&quot;&quot;
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>        """
 </code></pre></div>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/polarization/ellipticity.py" rel="noopener noreferrer" target="_blank"><code>EllipticityResult</code></a>: the pooled result of one station (the <code>.ellip</code> file).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>res = EllipticityResult.from_pickle(&quot;./ellip_out/IU.ANMO.00.LH.ellip&quot;)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>res = EllipticityResult.from_pickle("./ellip_out/IU.ANMO.00.LH.ellip")
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>res.curve(dopm=None, tmin=None, tmax=None, fmin=None, fmax=None)   # dict(freq, n, median, p16, p84)
 <a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>res.table(...)            # dict of 1-D arrays, one value per point (time, freq, dop, hv, azimuth ...)
 <a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>res.values_per_freq(...)  # list of H/V arrays, one per frequency
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>res.plot(save_path=None, dopm=None, tmin=None, tmax=None, x_axis=&quot;frequency&quot;,
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>         xscale=&quot;log&quot;, yscale=&quot;log&quot;, log_hv=False, cloud=True)
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>res.plot(save_path=None, dopm=None, tmin=None, tmax=None, x_axis="frequency",
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>         xscale="log", yscale="log", log_hv=False, cloud=True)
 <a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>res.write_txt(path, ...)
 <a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>res.to_pickle(folder)
 <a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>EllipticityResult.merge([res1, res2])   # same station, same frequency grid
@@ -2930,25 +2930,25 @@
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.project.surf_project</span><span class="w"> </span><span class="kn">import</span> <span class="n">SurfProject</span>
 <a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.polarization.ellipticity</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ellipticity</span>
 <a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>
-<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
-<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>    <span class="n">project_file</span> <span class="o">=</span> <span class="s2">&quot;./project.pkl&quot;</span>
-<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="n">config_file</span> <span class="o">=</span> <span class="s2">&quot;./ellip_config.ini&quot;</span>
-<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>    <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">&quot;./ellip_out&quot;</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>    <span class="n">project_file</span> <span class="o">=</span> <span class="s2">"./project.pkl"</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    <span class="n">config_file</span> <span class="o">=</span> <span class="s2">"./ellip_config.ini"</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>    <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">"./ellip_out"</span>
 <a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>
 <a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>    <span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">project_file</span><span class="p">))</span>
-<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>    <span class="n">sp</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">&quot;UP12&quot;</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="s2">&quot;HH?&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>    <span class="n">sp</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">"UP12"</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="s2">"HH?"</span><span class="p">)</span>
 <a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>    <span class="n">subprojects</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">split_by_time_spans</span><span class="p">(</span><span class="n">span_seconds</span><span class="o">=</span><span class="mi">86400</span><span class="p">,</span>
-<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>                                         <span class="n">min_date</span><span class="o">=</span><span class="s2">&quot;2023-01-01 00:00:00&quot;</span><span class="p">,</span>
-<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>                                         <span class="n">max_date</span><span class="o">=</span><span class="s2">&quot;2023-01-03 00:00:00&quot;</span><span class="p">,</span>
-<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>                                         <span class="n">file_selection_mode</span><span class="o">=</span><span class="s2">&quot;overlap_threshold&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>                                         <span class="n">min_date</span><span class="o">=</span><span class="s2">"2023-01-01 00:00:00"</span><span class="p">,</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>                                         <span class="n">max_date</span><span class="o">=</span><span class="s2">"2023-01-03 00:00:00"</span><span class="p">,</span>
+<a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>                                         <span class="n">file_selection_mode</span><span class="o">=</span><span class="s2">"overlap_threshold"</span><span class="p">)</span>
 <a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>
-<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>    <span class="n">inv</span> <span class="o">=</span> <span class="n">read_inventory</span><span class="p">(</span><span class="s2">&quot;./metadata.xml&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>    <span class="n">inv</span> <span class="o">=</span> <span class="n">read_inventory</span><span class="p">(</span><span class="s2">"./metadata.xml"</span><span class="p">)</span>
 <a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>    <span class="n">ell</span> <span class="o">=</span> <span class="n">Ellipticity</span><span class="p">(</span><span class="n">subprojects</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">config_file</span><span class="p">),</span>
 <a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>                      <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">output_folder</span><span class="p">),</span> <span class="n">inventory</span><span class="o">=</span><span class="n">inv</span><span class="p">)</span>
 <a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>    <span class="n">curves</span> <span class="o">=</span> <span class="n">ell</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
 <a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a>
-<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>    <span class="n">res</span> <span class="o">=</span> <span class="n">ell</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">&quot;8J.UP12..HH&quot;</span><span class="p">]</span>
-<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a>    <span class="n">res</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">save_path</span><span class="o">=</span><span class="s2">&quot;./figs&quot;</span><span class="p">,</span> <span class="n">dopm</span><span class="o">=</span><span class="mf">0.85</span><span class="p">,</span> <span class="n">x_axis</span><span class="o">=</span><span class="s2">&quot;period&quot;</span><span class="p">)</span>
+<a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>    <span class="n">res</span> <span class="o">=</span> <span class="n">ell</span><span class="o">.</span><span class="n">results</span><span class="p">[</span><span class="s2">"8J.UP12..HH"</span><span class="p">]</span>
+<a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a>    <span class="n">res</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">save_path</span><span class="o">=</span><span class="s2">"./figs"</span><span class="p">,</span> <span class="n">dopm</span><span class="o">=</span><span class="mf">0.85</span><span class="p">,</span> <span class="n">x_axis</span><span class="o">=</span><span class="s2">"period"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="example-script-one-event">Example script: one event</h2>
 <p>For a single event it is quicker to work directly on the waveforms with <code>dop_e</code>:</p>
@@ -2956,21 +2956,21 @@
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.polarization.dop</span><span class="w"> </span><span class="kn">import</span> <span class="n">three_component_groups</span>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.polarization.ellipticity</span><span class="w"> </span><span class="kn">import</span> <span class="n">dop_e</span>
 <a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>
-<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="n">inv</span> <span class="o">=</span> <span class="n">read_inventory</span><span class="p">(</span><span class="s2">&quot;IU.ANMO.xml&quot;</span><span class="p">)</span>
-<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="n">st</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="s2">&quot;IU.ANMO.00.LH*&quot;</span><span class="p">)</span>
-<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="n">st</span><span class="o">.</span><span class="n">detrend</span><span class="p">(</span><span class="s2">&quot;demean&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="n">inv</span> <span class="o">=</span> <span class="n">read_inventory</span><span class="p">(</span><span class="s2">"IU.ANMO.xml"</span><span class="p">)</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="n">st</span> <span class="o">=</span> <span class="n">read</span><span class="p">(</span><span class="s2">"IU.ANMO.00.LH*"</span><span class="p">)</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="n">st</span><span class="o">.</span><span class="n">detrend</span><span class="p">(</span><span class="s2">"demean"</span><span class="p">)</span>
 <a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="n">st</span><span class="o">.</span><span class="n">taper</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
-<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="n">st</span><span class="o">.</span><span class="n">remove_response</span><span class="p">(</span><span class="n">inv</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="s2">&quot;VEL&quot;</span><span class="p">,</span> <span class="n">pre_filt</span><span class="o">=</span><span class="p">(</span><span class="mf">0.004</span><span class="p">,</span> <span class="mf">0.006</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">))</span>
-<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="n">st</span><span class="o">.</span><span class="n">trim</span><span class="p">(</span><span class="n">UTCDateTime</span><span class="p">(</span><span class="s2">&quot;2011-03-11T06:16:23&quot;</span><span class="p">),</span> <span class="n">UTCDateTime</span><span class="p">(</span><span class="s2">&quot;2011-03-11T06:44:00&quot;</span><span class="p">))</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="n">st</span><span class="o">.</span><span class="n">remove_response</span><span class="p">(</span><span class="n">inv</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="s2">"VEL"</span><span class="p">,</span> <span class="n">pre_filt</span><span class="o">=</span><span class="p">(</span><span class="mf">0.004</span><span class="p">,</span> <span class="mf">0.006</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">))</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="n">st</span><span class="o">.</span><span class="n">trim</span><span class="p">(</span><span class="n">UTCDateTime</span><span class="p">(</span><span class="s2">"2011-03-11T06:16:23"</span><span class="p">),</span> <span class="n">UTCDateTime</span><span class="p">(</span><span class="s2">"2011-03-11T06:44:00"</span><span class="p">))</span>
 <a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>
 <a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="n">groups</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">three_component_groups</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="n">inventory</span><span class="o">=</span><span class="n">inv</span><span class="p">)</span>
 <a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="k">for</span> <span class="n">z</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
 <a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a>    <span class="n">res</span> <span class="o">=</span> <span class="n">dop_e</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">n</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">z</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">delta</span><span class="p">,</span> <span class="n">reftime</span><span class="o">=</span><span class="n">z</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">starttime</span><span class="p">,</span>
 <a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a>                <span class="n">f1</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span> <span class="n">f2</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">nfreq</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">flog</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dopm</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a>    <span class="n">c</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">hv_curve</span><span class="p">()</span>
-<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>    <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">nn</span><span class="p">,</span> <span class="n">med</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">&quot;freq&quot;</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">&quot;n&quot;</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">&quot;median&quot;</span><span class="p">]):</span>
-<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">f</span><span class="si">:</span><span class="s2">7.1f</span><span class="si">}</span><span class="s2"> s  n=</span><span class="si">{</span><span class="n">nn</span><span class="si">:</span><span class="s2">5d</span><span class="si">}</span><span class="s2">  H/V=</span><span class="si">{</span><span class="n">med</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>    <span class="n">res</span><span class="o">.</span><span class="n">write_azi_dopm</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">z</span><span class="o">.</span><span class="n">id</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">.azi_dopm.asc&quot;</span><span class="p">,</span> <span class="n">hv</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a>    <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">nn</span><span class="p">,</span> <span class="n">med</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="s2">"freq"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"n"</span><span class="p">],</span> <span class="n">c</span><span class="p">[</span><span class="s2">"median"</span><span class="p">]):</span>
+<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">f</span><span class="si">:</span><span class="s2">7.1f</span><span class="si">}</span><span class="s2"> s  n=</span><span class="si">{</span><span class="n">nn</span><span class="si">:</span><span class="s2">5d</span><span class="si">}</span><span class="s2">  H/V=</span><span class="si">{</span><span class="n">med</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a>    <span class="n">res</span><span class="o">.</span><span class="n">write_azi_dopm</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">z</span><span class="o">.</span><span class="n">id</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">.azi_dopm.asc"</span><span class="p">,</span> <span class="n">hv</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </code></pre></div>
 
 
@@ -3061,10 +3061,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       
