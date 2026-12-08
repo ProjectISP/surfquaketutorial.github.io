@@ -1,4 +1,4 @@
-# <span style="color:darkcyan;"> **Event Analysis: Moment Tensor Inversion Tutorial 10** </span>
+# <span style="color:darkcyan;"> **Event Analysis: Moment Tensor Inversion** </span>
 
 In [Tutorial 8](focmec_tutorial.md) we found the focal mechanisms of the Granada earthquakes from the **first-motion polarities**, and in [Tutorial 9](source_tutorial.md) their size from the **S-wave spectra**. Both methods use only a small part of the seismogram: the sign of the first P motion or the amplitude spectrum of a few seconds of S waves. In this last tutorial we use the **whole waveform**: we look for the **moment tensor** that, propagated through an Earth model, reproduces the long-period ground motion recorded at regional stations. The moment tensor gives at the same time the mechanism, the seismic moment and the position and time of the **centroid**, the "centre of mass" of the rupture.
 

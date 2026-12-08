@@ -1,4 +1,4 @@
-# <span style="color:darkcyan;"> **Event Analysis: Association and Location Tutorial 6** </span>
+# <span style="color:darkcyan;"> **Event Analysis: Association and Location** </span>
 
 At the end of [Tutorial 5](picking_tutorial.md) we had the folder `tutorial5/picks` full of arrival times: the daily folder `20210126` with one file per station and phase, `nll_picks.txt` with all the picks and `nll_picks_polarities.txt` with the first-motion polarities of PolarCAP. That is a lot of information, but it is still a list of **loose picks**: PhaseNet picked every station alone and has no idea which pick belongs to which earthquake, or where the earthquakes are. In this tutorial we will answer those two questions with the commands `associate` and `locate`:
 

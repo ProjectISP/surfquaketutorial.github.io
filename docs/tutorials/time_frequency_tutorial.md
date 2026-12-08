@@ -1,4 +1,4 @@
-# <span style="color:darkcyan;"> **Time-Frequency Analysis Tutorial 2** </span>
+# <span style="color:darkcyan;"> **Time-Frequency Analysis** </span>
 
 In this tutorial, we will learn how to work with the commands: `quick` and `specplot` to compute, save and plot the spectrum, the spectrogram and the Continuous Wavelet Transform (CWT) of your seismic waveforms.
 

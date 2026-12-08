@@ -1,4 +1,4 @@
-# <span style="color:darkcyan;"> **Array Processing: Cross-Correlation and Coherence Tutorial 4 (Part 2)** </span>
+# <span style="color:darkcyan;"> **Array Processing: Cross-Correlation and Coherence** </span>
 
 In the [Beamforming Tutorial](beamforming_tutorial.md), we found the direction and the slowness of the P wave of the North Korea nuclear test by testing all the possible plane waves on the ILAR array. In this tutorial, we will look at the same data from a different angle: we will **compare the stations two by two**. Because ILAR is a small array, the P wave looks almost the same at all its stations, and only arrives a little earlier or later. Measuring how similar two waveforms are, and how much one is delayed with respect to the other, is the job of the **cross-correlation** in the time domain, and of the **cross-spectrum** and the **coherence** in the frequency domain.
 

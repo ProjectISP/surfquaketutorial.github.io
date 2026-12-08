@@ -1,4 +1,4 @@
-# <span style="color:darkcyan;"> **Array Processing: Beamforming Tutorial 3** </span>
+# <span style="color:darkcyan;"> **Array Processing: Beamforming** </span>
 
 In this tutorial, we will learn how to work with the commands: `explore`, `info`, `quick` and `beamplot` to estimate the back-azimuth and the apparent slowness of a teleseismic P wave recorded by a seismic array.
 

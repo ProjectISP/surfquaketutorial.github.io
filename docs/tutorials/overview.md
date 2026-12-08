@@ -78,7 +78,7 @@ This is a single chain, run on the same 90 minutes of the **Granada seismic sequ
 | [Source parameters](source_tutorial.md)  | `source` | Granada, 26 Jan 2021 |
 | [Moment tensor inversion](mti_tutorial.md)  | `mti` | Granada, 26 Jan 2021 |
 | [Receiver Functions](rf_tutorial.md)  | `rf_*` | TRANSCORBE deployment |
-| Ambient noise & Dispersion curves (wonking on it) | `ant_*` | USGS sattions TUC ANMO ARSSD 01-01-2025 30-06-2025 |
+| [Ambient noise & Dispersion curves](ant_tutorial.md) | `ant_*` | USGS sations TUC, ANMO & WVT 01-01-2025 30-06-2025 |
 
 All the data are in the [test_surfquake repository](https://github.com/rcabdia/test_surfquake){: target="_blank" rel="noopener noreferrer" }. Each tutorial says which folders to download.
 

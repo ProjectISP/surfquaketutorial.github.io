@@ -1,4 +1,4 @@
-# <span style="color:darkcyan;"> **Crustal Structure: Receiver Functions Tutorial 11** </span>
+# <span style="color:darkcyan;"> **Crustal Structure: Receiver Functions** </span>
 
 The event-analysis tutorials studied **local** earthquakes: where they are and how they broke. In this tutorial we turn the point of view around and use **distant** earthquakes to look at the Earth **beneath the stations**. When a teleseismic P wave crosses a sharp velocity contrast under a station, such as the Moho, part of its energy is converted into an S wave. The **receiver function** isolates these conversions, and their delay after the direct P tells us at which depth the contrast is.
 

@@ -1,4 +1,4 @@
-# <span style="color:darkcyan;"> **Event Analysis: CWT Characteristic Functions and Coincidence Trigger Tutorial 7** </span>
+# <span style="color:darkcyan;"> **Event Analysis: CWT Characteristic Functions and Coincidence Trigger** </span>
 
 In [Tutorial 5](picking_tutorial.md) PhaseNet picked every station of the Granada network, and in [Tutorial 6](location_tutorial.md) the associator REAL grouped the picks into earthquakes and NonLinLoc located them. In this tutorial we look at the same 90 minutes of data from a different point of view. Instead of starting from the picks, we start from the **waveforms**: we transform every trace into a **characteristic function** (CF) that grows when an earthquake arrives, and we declare an event when the CFs of several stations grow **at the same time**. This is the **coincidence trigger**. At the end, we use the detected events to split the picks of Tutorial 5 into events, as an alternative to the associator.
 

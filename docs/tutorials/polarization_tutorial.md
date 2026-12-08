@@ -1,4 +1,4 @@
-# <span style="color:darkcyan;"> **Three-Component Analysis: Rotation and Polarization Tutorial 3** </span>
+# <span style="color:darkcyan;"> **Three-Component Analysis: Rotation and Polarization** </span>
 
 A seismometer records the ground motion in three fixed directions: **Z** (up), **N** (north) and **E** (east). These directions are chosen by the installer, not by the earthquake: a P or an S wave arriving from the south-west is split between N and E, and it is difficult to see what kind of motion it produces. In this tutorial, we will learn how to work with the commands `processing` and the interactive commands `rotate` and `pm` to:
 

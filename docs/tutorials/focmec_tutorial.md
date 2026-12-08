@@ -1,4 +1,4 @@
-# <span style="color:darkcyan;"> **Event Analysis: Focal Mechanisms from First-Motion Polarities Tutorial 8** </span>
+# <span style="color:darkcyan;"> **Event Analysis: Focal Mechanisms from First-Motion Polarities** </span>
 
 This tutorial closes the chain that started in [Tutorial 5](picking_tutorial.md):
 

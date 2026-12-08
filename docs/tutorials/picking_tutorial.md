@@ -1,4 +1,4 @@
-# <span style="color:darkcyan;"> **Event Analysis: Automatic Phase Picking and First-Motion Polarities Tutorial 5** </span>
+# <span style="color:darkcyan;"> **Event Analysis: Automatic Phase Picking and First-Motion Polarities** </span>
 
 In the previous tutorials, we always knew **when** the earthquakes happened: the event file told surfquake where to cut. In real life, the first problem is the opposite: we have hours or days of continuous data, and we need to find the **arrival times of the P and S waves** of every earthquake inside it. Doing it by hand is impossible when a seismic sequence produces hundreds of events. In this tutorial, we will learn how to work with the commands `project`, `pick`, `polarity` and `quick` to:
 
