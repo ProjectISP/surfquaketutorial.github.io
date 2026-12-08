@@ -62,9 +62,7 @@ Imagine noise sources all around two stations A and B. A wave from a source that
 
 If the noise sources were evenly distributed, both branches would be symmetric. In reality the noise comes mainly from the oceans, so one branch is usually stronger. The arrival time of the packets, $t = \Delta / U$, gives the group velocity $U$ for an inter-station distance $\Delta$.
 
-![Figure 1](img/TANT_scheme.png)
-
-**Figure 1.** <!-- FILL: sketch of two stations, noise sources around them, and the causal and acausal branches of the stacked correlation. -->
+![Figure 1](img/ANT_scheme.png)
 
 The processing in surfquake follows Bensen et al. (2007) and has four commands:
 
@@ -94,11 +92,6 @@ surfquake ant_create_dict -d ./tutorial_ant/data -i ./tutorial_ant/metadata/IU_s
 
 In this tutorial we use only the vertical component, so we keep only the Z channel. With the vertical component, the EGFs contain **Rayleigh waves**.
 
-The output of the command is:
-
-```
-<!-- FILL: terminal output, number of files and networks found. -->
-```
 
 ---
 
@@ -127,23 +120,23 @@ and edit it:
     "project_file": "./tutorial_ant/project/data_dict.pkl",
     "inventory_file": "./tutorial_ant/metadata/IU_stations.xml",
     "output_path": "./tutorial_ant/matrices",
-    "processing_window": 3600,
+    "processing_window": 1800,
     "f1": 0.005,
     "f2": 0.008,
     "f3": 0.4,
     "f4": 0.45,
     "remove_response": true,
     "units": "VEL",
-    "waterlevel": 60.0,
+    "waterlevel": 90.0,
     "decimate": true,
-    "new_sampling_rate": 1.0,
+    "new_sampling_rate": 5.0,
     "time_norm": true,
     "method": "running avarage",
-    "timewindow": 50.0,
+    "timewindow": 35.0,
     "whiten": true,
     "freqbandwidth": 0.02,
     "prefilter": true,
-    "filter_freqmin": 0.008,
+    "filter_freqmin": 0.01,
     "filter_freqmax": 0.4,
     "filter_corners": 4
 }
@@ -169,16 +162,6 @@ Run it:
 surfquake ant_process_matrix -c ./tutorial_ant/configs/process_matrix.json
 ```
 
-The output folder `matrices` has one file per station and channel.
-
-```
-<!-- FILL: terminal output. -->
-```
-
-![Figure 2](img/TANT_preprocessing.png)
-
-**Figure 2.** <!-- FILL: one day of ANMO before and after response removal, time normalization and whitening, in time and frequency. -->
-
 ---
 
 ## Step 4: Cross-correlate and stack
@@ -201,23 +184,23 @@ surfquake ant_cross_stack --generate ./tutorial_ant/configs/cross_stack.json
 {
     "input_path": "./tutorial_ant/matrices",
     "output_path": "./tutorial_ant/stacks",
-    "channels": ["Z"],
+    "channels": ["Z", "N", "E"],
     "stations": [],
     "stack": "Linear",
     "power": 2.0,
-    "autocorr": false,
+    "autocorr": true,
     "min_distance": 3000.0,
     "daily_stacks": true,
-    "overlap": 75.0,
-    "workers": null,
-    "rotate": false,
-    "rotate_daily": false
+    "overlap": 50.0,
+    "workers": 4,
+    "rotate": true,
+    "rotate_daily": true
 }
 ```
 
-- `channels` the last letter of the channels to correlate: `["Z"]` gives the ZZ correlations.
+- `channels` the last letter of the channels to correlate: `["Z", "N", "E"]` gives all possible correlations.
 - `stations` an empty list means all the stations.
-- `autocorr` false: we do not want the autocorrelations.
+- `autocorr` true: we want also the autocorrelations.
 - `min_distance` is, despite its name, the **maximum** distance between two stations, in km. The default is 1000 km, which would leave out the two long pairs of this tutorial, so we raise it to 3000 km.
 - `daily_stacks` true: besides the full stack, surfquake saves the stacks of short groups of days. We need them for the clock analysis (Step 7). Each partial stack uses 20 consecutive days, and `overlap` sets the step between them: with 75 %, a new partial stack starts every 5 days. Groups with gaps are skipped.
 - `rotate` and `rotate_daily` rotate the horizontal correlations to RR and TT. We only use Z here.
@@ -228,16 +211,11 @@ Run it:
 surfquake ant_cross_stack -c ./tutorial_ant/configs/cross_stack.json
 ```
 
-```
-<!-- FILL: terminal output. -->
-```
-
 At the end, the files are organized by component in the folder `stacks`:
 
 - `stack/ZZ/IU.ANMO_TUC.ZZ.h5`, ... the full stacks: one HDF5 file per pair. These are the **EGFs**.
 - `stack_daily/ZZ/IU.ANMO_TUC.ZZ_daily`, ... the partial stacks of every pair.
 
-<!-- FILL: check and correct the exact file names. -->
 
 !!! tip
     The H5 files are ordinary waveforms for surfquake, with the geometry of the pair (distance, azimuth, back-azimuth) in the header. Try `PWS` and compare: the EGFs of the long pairs are usually cleaner.
@@ -246,22 +224,36 @@ At the end, the files are organized by component in the folder `stacks`:
 
 ## Step 5: Look at the EGFs
 
+
+```bash
+surfquake make_config -c plotting_config -o "./"
+```
+
+Edit the `plotting_config.yaml to prepare with EGFs mode.
+
+```
+  record_option: egf
+  scale_factor: 350
+```
+
 Open the EGFs with the plotting tool:
 
 ```bash
-surfquake quick -w "./tutorial_ant/stacks/stack/ZZ/*.h5"
+surfquake quick -w "./stacks/stack/ZZ/*" --plot_config "./configs/plotting_config.yaml" 
 ```
 
-![Figure 3](img/TANT_egfs.png)
+![EGFs Vertical Components Cross-Section](img/ANT_egfs.png)
 
-**Figure 3.** <!-- FILL: the three ZZ EGFs sorted by distance, filtered between e.g. 10 and 50 s, with lines for 2.5 and 4 km/s on both branches. -->
+Isolate the corresponding files for ZZ, TT and RR from ANMO-TUC and the run quick.
+
+![EGFs 3-Components Acausal part, Raleigh & Love](img/ANT_3Components.png)
 
 Things to look at:
 
 - **Move-out.** The wave packets arrive later on the longer pairs. Their arrival time divided by the distance gives velocities around 3 km/s, the velocity of Rayleigh waves in the crust and upper mantle.
-- **Symmetry.** <!-- FILL: which branch is stronger for each pair, and what that tells about the direction of the noise (coming mainly from the Pacific / the Atlantic / the Gulf of Mexico). -->
+- **Symmetry.** Acausal part is the strongest, it tells about the direction of the noise (coming mainly from the Pacific / the Atlantic / the Gulf of Mexico). 
 - **Dispersion.** Long periods arrive before short periods: the packet is dispersed. This is what we measure in the next step.
-- **Signal-to-noise ratio.** <!-- FILL: compare the noise before the packets with the amplitude of the packets for each pair, and the effect of Linear vs PWS. -->
+- **Signal-to-noise ratio.** Might be you would like to compute PWS for the pongest cross-pairs to try increase the SNR of the EGFs.
 
 ---
 
@@ -279,7 +271,7 @@ There are two velocities:
 Run it for all the EGFs of the folder:
 
 ```bash
-surfquake cwt_aftan -i ./tutorial_ant/stacks/stack/ZZ -o ./tutorial_ant/dispersion --tmin 5 --tmax 100 --vmin 2.0 --vmax 5.0 --branch fold --ref ak135_earth --wave rayleigh --plot
+surfquake cwt_aftan -i ./stacks/stack/ZZ -o ./dispersion --tmin 10 --tmax 40 --vmin 2.0 --vmax 4.5 --branch acausal --wave rayleigh --plot
 ```
 
 - `-i` a folder (all the `*.h5` files are processed) or a single file.
@@ -303,18 +295,11 @@ The output of each pair is:
 - `<pair>.phv_auto.disp`: period, wavenumber and phase velocity.
 - `<pair>.pdf`: the FTAN map with the curves.
 
-![Figure 4](img/TANT_ftan_short.png)
+![Figure 4](img/ANT_aftan.png)
 
-**Figure 4.** <!-- FILL: FTAN map and dispersion curves of ANMO–TUC. -->
-
-![Figure 5](img/TANT_ftan_long.png)
-
-**Figure 5.** <!-- FILL: FTAN map and dispersion curves of a long pair (ANMO–WVT or TUC–WVT). -->
 
 !!! warning
     A measurement is only reliable if the stations are separated by **at least about three wavelengths**: $\Delta \geq 3\,\lambda = 3\,c\,T$. For a velocity around 3.5 km/s, the longest reliable period is about $T_{max} \approx \Delta / 10$ (with $\Delta$ in km). For the short pair ANMO–TUC this limit is much shorter than for the long pairs. Cut each curve at its own $T_{max}$.
-
-<!-- FILL: compare the three curves and the reference model. Where are they faster or slower than AK135, and why (crust thickness, the Basin and Range in the west vs the stable interior in the east). -->
 
 ---
 
@@ -345,18 +330,18 @@ surfquake ant_clock --generate ./tutorial_ant/configs/clock.json
     "stations": [],
     "metadata": null,
     "freqmin": 0.05,
-    "freqmax": 0.2,
+    "freqmax": 0.08,
     "corners": 4,
     "reference": "mean",
     "ref_iterations": 1,
-    "max_lag": 5.0,
+    "max_lag": 2.0,
     "mode": "branches",
-    "vmin": 2.0,
-    "vmax": 4.5,
+    "vmin": null,
+    "vmax": null,
     "min_cc": 0.5,
     "deg_min": 1,
-    "deg_max": 4,
-    "outlier_k": 3.0,
+    "deg_max": 2,
+    "outlier_k": 1.0,
     "weighted": true,
     "plot": true
 }
@@ -375,20 +360,12 @@ Run it:
 surfquake ant_clock -c ./tutorial_ant/configs/clock.json
 ```
 
-```
-<!-- FILL: terminal output: one line per pair with the degree, R2, std and outliers. -->
-```
-
 The output folder has, for each pair, a pickle with the results (the same keys that ISP uses), a PNG with the shifts and the polynomial, and the file `clock_summary.txt` with one line per pair: degree, $R^2$, standard error, number of inliers and outliers, and the coefficients of the polynomial in ascending order ($c_0, c_1, \dots$).
 
-![Figure 6](img/TANT_clock.png)
+The three stations of this tutorial have GPS clocks, so the shifts should be close to zero and the best polynomial a flat line.
 
-**Figure 6.** <!-- FILL: shifts of the partial stacks of the three pairs against time, with the chosen polynomial and the outliers. -->
+![Figure 6](img/ANT_clock.png)
 
-The three stations of this tutorial have GPS clocks, so the shifts should be close to zero and the best polynomial a flat line. <!-- FILL: values obtained (std in ms) — this is the precision of the method with these data. -->
-
-!!! tip
-    <!-- FILL (optional): an exercise with an artificial drift, e.g. shift the data of WVT by a linear drift, run Steps 3, 4 and 7 again, and check that ant_clock recovers it in the two pairs with WVT but not in ANMO–TUC. -->
 
 ---
 
@@ -464,15 +441,22 @@ surfquake ant_clock -c $BASE/configs/clock.json
 - `cwt_aftan` measures the **group and phase velocity** of the surface waves; each pair is reliable only up to periods of about one tenth of its distance in km.
 - The **partial stacks** of the same pair must not change with time; a time shift that is the same on both branches is a **clock error**, and `ant_clock` fits it with a polynomial.
 
-<!-- FILL: next steps — e.g. more stations and tomography, horizontal components (RR, TT, Love waves), OBS clocks. -->
 
 ---
 
 ## References
 
+
 - Bensen, G. D., et al. "Processing seismic ambient noise data to obtain reliable broad-band surface wave dispersion measurements." *Geophysical Journal International* 169.3 (2007): 1239–1260.
+
 - Kennett, B. L. N., E. R. Engdahl, and R. Buland. "Constraints on seismic velocities in the Earth from traveltimes." *Geophysical Journal International* 122.1 (1995): 108–124.
+
 - Levshin, A. L., and M. H. Ritzwoller. "Automated detection, extraction, and measurement of regional surface waves." *Pure and Applied Geophysics* 158.8 (2001): 1531–1545.
+
 - Schimmel, Martin, and Hans Paulssen. "Noise reduction and detection of weak, coherent signals through phase-weighted stacks." *Geophysical Journal International* 130.2 (1997): 497–505.
+
 - Shapiro, Nikolai M., and Michel Campillo. "Emergence of broadband Rayleigh waves from correlations of the ambient seismic noise." *Geophysical Research Letters* 31.7 (2004): L07614.
+
 - Stehly, L., M. Campillo, and N. M. Shapiro. "Traveltime measurements from noise correlation: stability and detection of instrumental time-shifts." *Geophysical Journal International* 171.1 (2007): 223–230.
+
+---
