@@ -2684,8 +2684,7 @@
 <li>the <strong>acausal branch</strong> (negative lags): waves going from B to A.</li>
 </ul>
 <p>If the noise sources were evenly distributed, both branches would be symmetric. In reality the noise comes mainly from the oceans, so one branch is usually stronger. The arrival time of the packets, <span class="arithmatex">\(t = \Delta / U\)</span>, gives the group velocity <span class="arithmatex">\(U\)</span> for an inter-station distance <span class="arithmatex">\(\Delta\)</span>.</p>
-<p><img alt="Figure 1" src="img/TANT_scheme.png" /></p>
-<p><strong>Figure 1.</strong> <!-- FILL: sketch of two stations, noise sources around them, and the causal and acausal branches of the stacked correlation. --></p>
+<p><img alt="Figure 1" src="../img/ANT_scheme.png" /></p>
 <p>The processing in surfquake follows Bensen et al. (2007) and has four commands:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ant_create_dict  --&gt;  ant_process_matrix  --&gt;  ant_cross_stack  --&gt;  cwt_aftan  (dispersion)
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>                                                     |
@@ -2706,9 +2705,6 @@
 <li><code>-w</code> number of parallel workers (by default, all the CPUs but one).</li>
 </ul>
 <p>In this tutorial we use only the vertical component, so we keep only the Z channel. With the vertical component, the EGFs contain <strong>Rayleigh waves</strong>.</p>
-<p>The output of the command is:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>&lt;!-- FILL: terminal output, number of files and networks found. --&gt;
-</code></pre></div>
 <hr />
 <h2 id="step-3-pre-process-the-noise-and-compute-the-spectral-matrices">Step 3: Pre-process the noise and compute the spectral matrices</h2>
 <p>This is the most important step: the quality of the EGFs depends on it. For each station and channel, <code>ant_process_matrix</code>:</p>
@@ -2722,33 +2718,33 @@
 <li>Computes the Fourier transform of every window and saves the result, the <strong>spectral matrix</strong>, in a pickle file.</li>
 </ol>
 <p>The parameters are given in a JSON file. Create the template:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>surfquake<span class="w"> </span>ant_process_matrix<span class="w"> </span>--generate<span class="w"> </span>./tutorial_ant/configs/process_matrix.json
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>surfquake<span class="w"> </span>ant_process_matrix<span class="w"> </span>--generate<span class="w"> </span>./tutorial_ant/configs/process_matrix.json
 </code></pre></div>
 <p>and edit it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">"project_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/project/data_dict.pkl"</span><span class="p">,</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">"inventory_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/metadata/IU_stations.xml"</span><span class="p">,</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">"output_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/matrices"</span><span class="p">,</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="nt">"processing_window"</span><span class="p">:</span><span class="w"> </span><span class="mi">3600</span><span class="p">,</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="nt">"f1"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.005</span><span class="p">,</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">"f2"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.008</span><span class="p">,</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="nt">"f3"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="nt">"f4"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.45</span><span class="p">,</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="nt">"remove_response"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="nt">"units"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VEL"</span><span class="p">,</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">    </span><span class="nt">"waterlevel"</span><span class="p">:</span><span class="w"> </span><span class="mf">60.0</span><span class="p">,</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="nt">"decimate"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">    </span><span class="nt">"new_sampling_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="nt">"time_norm"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"running avarage"</span><span class="p">,</span>
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">    </span><span class="nt">"timewindow"</span><span class="p">:</span><span class="w"> </span><span class="mf">50.0</span><span class="p">,</span>
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">    </span><span class="nt">"whiten"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">    </span><span class="nt">"freqbandwidth"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="nt">"prefilter"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">    </span><span class="nt">"filter_freqmin"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.008</span><span class="p">,</span>
-<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">    </span><span class="nt">"filter_freqmax"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span>
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">    </span><span class="nt">"filter_corners"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span>
-<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="nt">"project_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/project/data_dict.pkl"</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">"inventory_file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/metadata/IU_stations.xml"</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">"output_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/matrices"</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="nt">"processing_window"</span><span class="p">:</span><span class="w"> </span><span class="mi">1800</span><span class="p">,</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nt">"f1"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.005</span><span class="p">,</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nt">"f2"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.008</span><span class="p">,</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="nt">"f3"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="nt">"f4"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.45</span><span class="p">,</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="nt">"remove_response"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="nt">"units"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VEL"</span><span class="p">,</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="nt">"waterlevel"</span><span class="p">:</span><span class="w"> </span><span class="mf">90.0</span><span class="p">,</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="nt">"decimate"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span><span class="nt">"new_sampling_rate"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">    </span><span class="nt">"time_norm"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">    </span><span class="nt">"method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"running avarage"</span><span class="p">,</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">    </span><span class="nt">"timewindow"</span><span class="p">:</span><span class="w"> </span><span class="mf">35.0</span><span class="p">,</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">    </span><span class="nt">"whiten"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">    </span><span class="nt">"freqbandwidth"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">    </span><span class="nt">"prefilter"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="w">    </span><span class="nt">"filter_freqmin"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.01</span><span class="p">,</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">    </span><span class="nt">"filter_freqmax"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">    </span><span class="nt">"filter_corners"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="p">}</span>
 </code></pre></div>
 <!-- FILL: adjust the values to the ones you finally used. -->
 
@@ -2766,13 +2762,8 @@
 <p>When both time normalization <code>1 bit</code> and whitening are selected, surfquake applies the whitening first and then the 1-bit normalization.</p>
 </div>
 <p>Run it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>surfquake<span class="w"> </span>ant_process_matrix<span class="w"> </span>-c<span class="w"> </span>./tutorial_ant/configs/process_matrix.json
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>surfquake<span class="w"> </span>ant_process_matrix<span class="w"> </span>-c<span class="w"> </span>./tutorial_ant/configs/process_matrix.json
 </code></pre></div>
-<p>The output folder <code>matrices</code> has one file per station and channel.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>&lt;!-- FILL: terminal output. --&gt;
-</code></pre></div>
-<p><img alt="Figure 2" src="img/TANT_preprocessing.png" /></p>
-<p><strong>Figure 2.</strong> <!-- FILL: one day of ANMO before and after response removal, time normalization and whitening, in time and frequency. --></p>
 <hr />
 <h2 id="step-4-cross-correlate-and-stack">Step 4: Cross-correlate and stack</h2>
 <p>Now <code>ant_cross_stack</code> takes the spectral matrices, finds the common days of every pair, multiplies the spectra of the two stations (one of them conjugated) and goes back to the time domain. The correlations of all the windows are then <strong>stacked</strong>:</p>
@@ -2783,61 +2774,64 @@
 </ul>
 <p>The parameter <code>power</code> is the exponent of PWS and n-root stacks.</p>
 <p>Create the template and edit it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>surfquake<span class="w"> </span>ant_cross_stack<span class="w"> </span>--generate<span class="w"> </span>./tutorial_ant/configs/cross_stack.json
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>surfquake<span class="w"> </span>ant_cross_stack<span class="w"> </span>--generate<span class="w"> </span>./tutorial_ant/configs/cross_stack.json
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">{</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="nt">"input_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/matrices"</span><span class="p">,</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="nt">"output_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/stacks"</span><span class="p">,</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="nt">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Z"</span><span class="p">],</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span><span class="nt">"stations"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="nt">"stack"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Linear"</span><span class="p">,</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="nt">"power"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="nt">"autocorr"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">    </span><span class="nt">"min_distance"</span><span class="p">:</span><span class="w"> </span><span class="mf">3000.0</span><span class="p">,</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">    </span><span class="nt">"daily_stacks"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">    </span><span class="nt">"overlap"</span><span class="p">:</span><span class="w"> </span><span class="mf">75.0</span><span class="p">,</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="nt">"workers"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">    </span><span class="nt">"rotate"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">    </span><span class="nt">"rotate_daily"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="nt">"input_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/matrices"</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="nt">"output_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/stacks"</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="nt">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"Z"</span><span class="p">,</span><span class="w"> </span><span class="s2">"N"</span><span class="p">,</span><span class="w"> </span><span class="s2">"E"</span><span class="p">],</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="nt">"stations"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="nt">"stack"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Linear"</span><span class="p">,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">    </span><span class="nt">"power"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="nt">"autocorr"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="nt">"min_distance"</span><span class="p">:</span><span class="w"> </span><span class="mf">3000.0</span><span class="p">,</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">    </span><span class="nt">"daily_stacks"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">    </span><span class="nt">"overlap"</span><span class="p">:</span><span class="w"> </span><span class="mf">50.0</span><span class="p">,</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">    </span><span class="nt">"workers"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">    </span><span class="nt">"rotate"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">    </span><span class="nt">"rotate_daily"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
-<li><code>channels</code> the last letter of the channels to correlate: <code>["Z"]</code> gives the ZZ correlations.</li>
+<li><code>channels</code> the last letter of the channels to correlate: <code>["Z", "N", "E"]</code> gives all possible correlations.</li>
 <li><code>stations</code> an empty list means all the stations.</li>
-<li><code>autocorr</code> false: we do not want the autocorrelations.</li>
+<li><code>autocorr</code> true: we want also the autocorrelations.</li>
 <li><code>min_distance</code> is, despite its name, the <strong>maximum</strong> distance between two stations, in km. The default is 1000 km, which would leave out the two long pairs of this tutorial, so we raise it to 3000 km.</li>
 <li><code>daily_stacks</code> true: besides the full stack, surfquake saves the stacks of short groups of days. We need them for the clock analysis (Step 7). Each partial stack uses 20 consecutive days, and <code>overlap</code> sets the step between them: with 75 %, a new partial stack starts every 5 days. Groups with gaps are skipped.</li>
 <li><code>rotate</code> and <code>rotate_daily</code> rotate the horizontal correlations to RR and TT. We only use Z here.</li>
 </ul>
 <p>Run it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>surfquake<span class="w"> </span>ant_cross_stack<span class="w"> </span>-c<span class="w"> </span>./tutorial_ant/configs/cross_stack.json
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>&lt;!-- FILL: terminal output. --&gt;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>surfquake<span class="w"> </span>ant_cross_stack<span class="w"> </span>-c<span class="w"> </span>./tutorial_ant/configs/cross_stack.json
 </code></pre></div>
 <p>At the end, the files are organized by component in the folder <code>stacks</code>:</p>
 <ul>
 <li><code>stack/ZZ/IU.ANMO_TUC.ZZ.h5</code>, ... the full stacks: one HDF5 file per pair. These are the <strong>EGFs</strong>.</li>
 <li><code>stack_daily/ZZ/IU.ANMO_TUC.ZZ_daily</code>, ... the partial stacks of every pair.</li>
 </ul>
-<!-- FILL: check and correct the exact file names. -->
-
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>The H5 files are ordinary waveforms for surfquake, with the geometry of the pair (distance, azimuth, back-azimuth) in the header. Try <code>PWS</code> and compare: the EGFs of the long pairs are usually cleaner.</p>
 </div>
 <hr />
 <h2 id="step-5-look-at-the-egfs">Step 5: Look at the EGFs</h2>
-<p>Open the EGFs with the plotting tool:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">"./tutorial_ant/stacks/stack/ZZ/*.h5"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>plotting_config<span class="w"> </span>-o<span class="w"> </span><span class="s2">"./"</span>
 </code></pre></div>
-<p><img alt="Figure 3" src="img/TANT_egfs.png" /></p>
-<p><strong>Figure 3.</strong> <!-- FILL: the three ZZ EGFs sorted by distance, filtered between e.g. 10 and 50 s, with lines for 2.5 and 4 km/s on both branches. --></p>
+<p>Edit the `plotting_config.yaml to prepare with EGFs mode.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>  record_option: egf
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  scale_factor: 350
+</code></pre></div>
+<p>Open the EGFs with the plotting tool:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">"./stacks/stack/ZZ/*"</span><span class="w"> </span>--plot_config<span class="w"> </span><span class="s2">"./configs/plotting_config.yaml"</span><span class="w"> </span>
+</code></pre></div>
+<p><img alt="EGFs Vertical Components Cross-Section" src="../img/ANT_egfs.png" /></p>
+<p>Isolate the corresponding files for ZZ, TT and RR from ANMO-TUC and the run quick.</p>
+<p><img alt="EGFs 3-Components Acausal part, Raleigh &amp; Love" src="../img/ANT_3Components.png" /></p>
 <p>Things to look at:</p>
 <ul>
 <li><strong>Move-out.</strong> The wave packets arrive later on the longer pairs. Their arrival time divided by the distance gives velocities around 3 km/s, the velocity of Rayleigh waves in the crust and upper mantle.</li>
-<li><strong>Symmetry.</strong> <!-- FILL: which branch is stronger for each pair, and what that tells about the direction of the noise (coming mainly from the Pacific / the Atlantic / the Gulf of Mexico). --></li>
+<li><strong>Symmetry.</strong> Acausal part is the strongest, it tells about the direction of the noise (coming mainly from the Pacific / the Atlantic / the Gulf of Mexico). </li>
 <li><strong>Dispersion.</strong> Long periods arrive before short periods: the packet is dispersed. This is what we measure in the next step.</li>
-<li><strong>Signal-to-noise ratio.</strong> <!-- FILL: compare the noise before the packets with the amplitude of the packets for each pair, and the effect of Linear vs PWS. --></li>
+<li><strong>Signal-to-noise ratio.</strong> Might be you would like to compute PWS for the pongest cross-pairs to try increase the SNR of the EGFs.</li>
 </ul>
 <hr />
 <h2 id="step-6-dispersion-curves">Step 6: Dispersion curves</h2>
@@ -2849,7 +2843,7 @@
 </ul>
 <p><code>cwt_aftan</code> measures both with a <strong>Frequency-Time ANalysis</strong> (FTAN; Levshin and Ritzwoller, 2001). The EGF is decomposed with a bank of narrow-band filters, here Complex Morlet wavelets (the Continuous Wavelet Transform). For each period, the time of the maximum of the envelope gives the group velocity <span class="arithmatex">\(U = \Delta / t\)</span>. The map of the envelope against period and velocity is the <strong>FTAN map</strong>, and its ridge is the group-velocity curve. The phase velocity is then measured from the instantaneous phase along the ridge; it has a <span class="arithmatex">\(2\pi\)</span> ambiguity, which is solved with a reference model.</p>
 <p>Run it for all the EGFs of the folder:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>surfquake<span class="w"> </span>cwt_aftan<span class="w"> </span>-i<span class="w"> </span>./tutorial_ant/stacks/stack/ZZ<span class="w"> </span>-o<span class="w"> </span>./tutorial_ant/dispersion<span class="w"> </span>--tmin<span class="w"> </span><span class="m">5</span><span class="w"> </span>--tmax<span class="w"> </span><span class="m">100</span><span class="w"> </span>--vmin<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--vmax<span class="w"> </span><span class="m">5</span>.0<span class="w"> </span>--branch<span class="w"> </span>fold<span class="w"> </span>--ref<span class="w"> </span>ak135_earth<span class="w"> </span>--wave<span class="w"> </span>rayleigh<span class="w"> </span>--plot
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>surfquake<span class="w"> </span>cwt_aftan<span class="w"> </span>-i<span class="w"> </span>./stacks/stack/ZZ<span class="w"> </span>-o<span class="w"> </span>./dispersion<span class="w"> </span>--tmin<span class="w"> </span><span class="m">10</span><span class="w"> </span>--tmax<span class="w"> </span><span class="m">40</span><span class="w"> </span>--vmin<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--vmax<span class="w"> </span><span class="m">4</span>.5<span class="w"> </span>--branch<span class="w"> </span>acausal<span class="w"> </span>--wave<span class="w"> </span>rayleigh<span class="w"> </span>--plot
 </code></pre></div>
 <ul>
 <li><code>-i</code> a folder (all the <code>*.h5</code> files are processed) or a single file.</li>
@@ -2873,16 +2867,11 @@
 <li><code>&lt;pair&gt;.phv_auto.disp</code>: period, wavenumber and phase velocity.</li>
 <li><code>&lt;pair&gt;.pdf</code>: the FTAN map with the curves.</li>
 </ul>
-<p><img alt="Figure 4" src="img/TANT_ftan_short.png" /></p>
-<p><strong>Figure 4.</strong> <!-- FILL: FTAN map and dispersion curves of ANMO–TUC. --></p>
-<p><img alt="Figure 5" src="img/TANT_ftan_long.png" /></p>
-<p><strong>Figure 5.</strong> <!-- FILL: FTAN map and dispersion curves of a long pair (ANMO–WVT or TUC–WVT). --></p>
+<p><img alt="Figure 4" src="../img/ANT_aftan.png" /></p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>A measurement is only reliable if the stations are separated by <strong>at least about three wavelengths</strong>: <span class="arithmatex">\(\Delta \geq 3\,\lambda = 3\,c\,T\)</span>. For a velocity around 3.5 km/s, the longest reliable period is about <span class="arithmatex">\(T_{max} \approx \Delta / 10\)</span> (with <span class="arithmatex">\(\Delta\)</span> in km). For the short pair ANMO–TUC this limit is much shorter than for the long pairs. Cut each curve at its own <span class="arithmatex">\(T_{max}\)</span>.</p>
 </div>
-<!-- FILL: compare the three curves and the reference model. Where are they faster or slower than AK135, and why (crust thickness, the Basin and Range in the west vs the stable interior in the east). -->
-
 <hr />
 <h2 id="step-7-clock-synchronization">Step 7: Clock synchronization</h2>
 <p>The EGF does not change from one month to the next: the Earth between the stations is the same. So if we compare the partial stacks of different dates with the full stack, they should be identical. If the clock of one station drifts, all the correlations of that pair are <strong>shifted</strong> in time by the clock error (Stehly et al., 2007). This is very useful for stations without GPS, such as ocean bottom seismometers, whose clocks can drift by seconds during a deployment.</p>
@@ -2895,30 +2884,30 @@
 </ol>
 <p>A positive shift means that the partial stack arrives <strong>late</strong> with respect to the reference. Note that a pair only gives the <strong>relative</strong> error between the clocks of its two stations.</p>
 <p>Create the template and edit it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>surfquake<span class="w"> </span>ant_clock<span class="w"> </span>--generate<span class="w"> </span>./tutorial_ant/configs/clock.json
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>surfquake<span class="w"> </span>ant_clock<span class="w"> </span>--generate<span class="w"> </span>./tutorial_ant/configs/clock.json
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">{</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="nt">"input_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/stacks/stack_daily"</span><span class="p">,</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="nt">"output_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/clock"</span><span class="p">,</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="nt">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"ZZ"</span><span class="p">],</span>
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="nt">"stations"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">    </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">    </span><span class="nt">"freqmin"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span>
-<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">    </span><span class="nt">"freqmax"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span>
-<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">    </span><span class="nt">"corners"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
-<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">    </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mean"</span><span class="p">,</span>
-<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">    </span><span class="nt">"ref_iterations"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">    </span><span class="nt">"max_lag"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span>
-<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="w">    </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"branches"</span><span class="p">,</span>
-<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="w">    </span><span class="nt">"vmin"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
-<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="w">    </span><span class="nt">"vmax"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.5</span><span class="p">,</span>
-<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="w">    </span><span class="nt">"min_cc"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
-<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="w">    </span><span class="nt">"deg_min"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="w">    </span><span class="nt">"deg_max"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
-<a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a><span class="w">    </span><span class="nt">"outlier_k"</span><span class="p">:</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span>
-<a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a><span class="w">    </span><span class="nt">"weighted"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
-<a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a><span class="w">    </span><span class="nt">"plot"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
-<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="nt">"input_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/stacks/stack_daily"</span><span class="p">,</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="nt">"output_path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./tutorial_ant/clock"</span><span class="p">,</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="nt">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"ZZ"</span><span class="p">],</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="nt">"stations"</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">    </span><span class="nt">"freqmin"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span><span class="p">,</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">    </span><span class="nt">"freqmax"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.08</span><span class="p">,</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">    </span><span class="nt">"corners"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">    </span><span class="nt">"reference"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mean"</span><span class="p">,</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">    </span><span class="nt">"ref_iterations"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="w">    </span><span class="nt">"max_lag"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="w">    </span><span class="nt">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"branches"</span><span class="p">,</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="w">    </span><span class="nt">"vmin"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="w">    </span><span class="nt">"vmax"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="w">    </span><span class="nt">"min_cc"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="w">    </span><span class="nt">"deg_min"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="w">    </span><span class="nt">"deg_max"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="w">    </span><span class="nt">"outlier_k"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span>
+<a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="w">    </span><span class="nt">"weighted"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="w">    </span><span class="nt">"plot"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a><span class="p">}</span>
 </code></pre></div>
 <ul>
 <li><code>input_path</code> the folder of the partial stacks. Sub-folders are searched too.</li>
@@ -2929,114 +2918,107 @@
 <li><code>metadata</code> an inventory with the known clock skews of OBS, written in the description of the station as in ISP. Not needed here.</li>
 </ul>
 <p>Run it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>surfquake<span class="w"> </span>ant_clock<span class="w"> </span>-c<span class="w"> </span>./tutorial_ant/configs/clock.json
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>&lt;!-- FILL: terminal output: one line per pair with the degree, R2, std and outliers. --&gt;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>surfquake<span class="w"> </span>ant_clock<span class="w"> </span>-c<span class="w"> </span>./tutorial_ant/configs/clock.json
 </code></pre></div>
 <p>The output folder has, for each pair, a pickle with the results (the same keys that ISP uses), a PNG with the shifts and the polynomial, and the file <code>clock_summary.txt</code> with one line per pair: degree, <span class="arithmatex">\(R^2\)</span>, standard error, number of inliers and outliers, and the coefficients of the polynomial in ascending order (<span class="arithmatex">\(c_0, c_1, \dots\)</span>).</p>
-<p><img alt="Figure 6" src="img/TANT_clock.png" /></p>
-<p><strong>Figure 6.</strong> <!-- FILL: shifts of the partial stacks of the three pairs against time, with the chosen polynomial and the outliers. --></p>
-<p>The three stations of this tutorial have GPS clocks, so the shifts should be close to zero and the best polynomial a flat line. <!-- FILL: values obtained (std in ms) — this is the precision of the method with these data. --></p>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<!-- FILL (optional): an exercise with an artificial drift, e.g. shift the data of WVT by a linear drift, run Steps 3, 4 and 7 again, and check that ant_clock recovers it in the two pairs with WVT but not in ANMO–TUC. -->
-</div>
+<p>The three stations of this tutorial have GPS clocks, so the shifts should be close to zero and the best polynomial a flat line.</p>
+<p><img alt="Figure 6" src="../img/ANT_clock.png" /></p>
 <hr />
 <h2 id="step-8-run-everything-from-python-and-from-a-bash-script">Step 8: Run everything from Python and from a bash script</h2>
 <h3 id="python">Python</h3>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-18-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-18-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-18-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-18-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-18-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-18-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-18-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-18-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-18-10">10</a></span>
-<span class="normal"><a href="#__codelineno-18-11">11</a></span>
-<span class="normal"><a href="#__codelineno-18-12">12</a></span>
-<span class="normal"><a href="#__codelineno-18-13">13</a></span>
-<span class="normal"><a href="#__codelineno-18-14">14</a></span>
-<span class="normal"><a href="#__codelineno-18-15">15</a></span>
-<span class="normal"><a href="#__codelineno-18-16">16</a></span>
-<span class="normal"><a href="#__codelineno-18-17">17</a></span>
-<span class="normal"><a href="#__codelineno-18-18">18</a></span>
-<span class="normal"><a href="#__codelineno-18-19">19</a></span>
-<span class="normal"><a href="#__codelineno-18-20">20</a></span>
-<span class="normal"><a href="#__codelineno-18-21">21</a></span>
-<span class="normal"><a href="#__codelineno-18-22">22</a></span>
-<span class="normal"><a href="#__codelineno-18-23">23</a></span>
-<span class="normal"><a href="#__codelineno-18-24">24</a></span>
-<span class="normal"><a href="#__codelineno-18-25">25</a></span>
-<span class="normal"><a href="#__codelineno-18-26">26</a></span>
-<span class="normal"><a href="#__codelineno-18-27">27</a></span>
-<span class="normal"><a href="#__codelineno-18-28">28</a></span>
-<span class="normal"><a href="#__codelineno-18-29">29</a></span>
-<span class="normal"><a href="#__codelineno-18-30">30</a></span>
-<span class="normal"><a href="#__codelineno-18-31">31</a></span>
-<span class="normal"><a href="#__codelineno-18-32">32</a></span>
-<span class="normal"><a href="#__codelineno-18-33">33</a></span>
-<span class="normal"><a href="#__codelineno-18-34">34</a></span>
-<span class="normal"><a href="#__codelineno-18-35">35</a></span>
-<span class="normal"><a href="#__codelineno-18-36">36</a></span>
-<span class="normal"><a href="#__codelineno-18-37">37</a></span>
-<span class="normal"><a href="#__codelineno-18-38">38</a></span>
-<span class="normal"><a href="#__codelineno-18-39">39</a></span>
-<span class="normal"><a href="#__codelineno-18-40">40</a></span>
-<span class="normal"><a href="#__codelineno-18-41">41</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<a id="__codelineno-18-3" name="__codelineno-18-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
-<a id="__codelineno-18-4" name="__codelineno-18-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">obspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_inventory</span>
-<a id="__codelineno-18-5" name="__codelineno-18-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.ant.dbstorage</span><span class="w"> </span><span class="kn">import</span> <span class="n">NoiseOrganize</span>
-<a id="__codelineno-18-6" name="__codelineno-18-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.ant.process_ant</span><span class="w"> </span><span class="kn">import</span> <span class="n">process_ant</span>
-<a id="__codelineno-18-7" name="__codelineno-18-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.ant.crossstack</span><span class="w"> </span><span class="kn">import</span> <span class="n">noisestack</span>
-<a id="__codelineno-18-8" name="__codelineno-18-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.ant.clock_drift</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClockDrift</span><span class="p">,</span> <span class="n">ClockDriftConfig</span>
-<a id="__codelineno-18-9" name="__codelineno-18-9"></a>
-<a id="__codelineno-18-10" name="__codelineno-18-10"></a><span class="n">base</span> <span class="o">=</span> <span class="s2">"./tutorial_ant"</span>
-<a id="__codelineno-18-11" name="__codelineno-18-11"></a><span class="n">inventory</span> <span class="o">=</span> <span class="n">read_inventory</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"metadata"</span><span class="p">,</span> <span class="s2">"IU_stations.xml"</span><span class="p">))</span>
-<a id="__codelineno-18-12" name="__codelineno-18-12"></a>
-<a id="__codelineno-18-13" name="__codelineno-18-13"></a><span class="c1"># Step 2: data dictionary</span>
-<a id="__codelineno-18-14" name="__codelineno-18-14"></a><span class="n">organizer</span> <span class="o">=</span> <span class="n">NoiseOrganize</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span> <span class="n">inventory</span><span class="p">,</span> <span class="n">max_workers</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<a id="__codelineno-18-15" name="__codelineno-18-15"></a><span class="n">data_map</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">organizer</span><span class="o">.</span><span class="n">create_dict</span><span class="p">(</span><span class="n">net_list</span><span class="o">=</span><span class="p">[</span><span class="s2">"IU"</span><span class="p">],</span> <span class="n">sta_list</span><span class="o">=</span><span class="p">[],</span> <span class="n">chn_list</span><span class="o">=</span><span class="p">[</span><span class="s2">"LHZ"</span><span class="p">])</span>
-<a id="__codelineno-18-16" name="__codelineno-18-16"></a>
-<a id="__codelineno-18-17" name="__codelineno-18-17"></a><span class="c1"># Step 3: spectral matrices</span>
-<a id="__codelineno-18-18" name="__codelineno-18-18"></a><span class="n">param_dict</span> <span class="o">=</span> <span class="p">{</span>
-<a id="__codelineno-18-19" name="__codelineno-18-19"></a>    <span class="s2">"processing_window"</span><span class="p">:</span> <span class="mi">3600</span><span class="p">,</span> <span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.005</span><span class="p">,</span> <span class="s2">"f2"</span><span class="p">:</span> <span class="mf">0.008</span><span class="p">,</span> <span class="s2">"f3"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span> <span class="s2">"f4"</span><span class="p">:</span> <span class="mf">0.45</span><span class="p">,</span>
-<a id="__codelineno-18-20" name="__codelineno-18-20"></a>    <span class="s2">"waterlevel"</span><span class="p">:</span> <span class="mf">60.0</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"VEL"</span><span class="p">,</span> <span class="s2">"factor"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">:</span> <span class="s2">"running avarage"</span><span class="p">,</span>
-<a id="__codelineno-18-21" name="__codelineno-18-21"></a>    <span class="s2">"timewindow"</span><span class="p">:</span> <span class="mf">50.0</span><span class="p">,</span> <span class="s2">"freqbandwidth"</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span> <span class="s2">"remove_responseCB"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"decimationCB"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-18-22" name="__codelineno-18-22"></a>    <span class="s2">"time_normalizationCB"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"whitheningCB"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"prefilter"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-<a id="__codelineno-18-23" name="__codelineno-18-23"></a>    <span class="s2">"filter_freqmin"</span><span class="p">:</span> <span class="mf">0.008</span><span class="p">,</span> <span class="s2">"filter_freqmax"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span> <span class="s2">"filter_corners"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
-<a id="__codelineno-18-24" name="__codelineno-18-24"></a><span class="p">}</span>
-<a id="__codelineno-18-25" name="__codelineno-18-25"></a><span class="n">matrices</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"matrices"</span><span class="p">)</span>
-<a id="__codelineno-18-26" name="__codelineno-18-26"></a><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">matrices</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-18-27" name="__codelineno-18-27"></a><span class="n">processor</span> <span class="o">=</span> <span class="n">process_ant</span><span class="p">(</span><span class="n">matrices</span><span class="p">,</span> <span class="n">param_dict</span><span class="p">,</span> <span class="n">inventory</span><span class="p">)</span>
-<a id="__codelineno-18-28" name="__codelineno-18-28"></a><span class="n">processor</span><span class="o">.</span><span class="n">create_all_dict_matrix</span><span class="p">(</span><span class="n">processor</span><span class="o">.</span><span class="n">get_all_values</span><span class="p">(</span><span class="n">data_map</span><span class="p">[</span><span class="s2">"nets"</span><span class="p">]),</span> <span class="n">info</span><span class="p">)</span>
-<a id="__codelineno-18-29" name="__codelineno-18-29"></a>
-<a id="__codelineno-18-30" name="__codelineno-18-30"></a><span class="c1"># Step 4: cross-correlation and stack</span>
-<a id="__codelineno-18-31" name="__codelineno-18-31"></a><span class="n">stacker</span> <span class="o">=</span> <span class="n">noisestack</span><span class="p">(</span><span class="n">input_files_path</span><span class="o">=</span><span class="n">matrices</span><span class="p">,</span> <span class="n">output_files_path</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"stacks"</span><span class="p">),</span>
-<a id="__codelineno-18-32" name="__codelineno-18-32"></a>                     <span class="n">stations</span><span class="o">=</span><span class="p">[],</span> <span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="s2">"Z"</span><span class="p">],</span> <span class="n">stack</span><span class="o">=</span><span class="s2">"Linear"</span><span class="p">,</span> <span class="n">power</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">autocorr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-<a id="__codelineno-18-33" name="__codelineno-18-33"></a>                     <span class="n">min_distance</span><span class="o">=</span><span class="mf">3000.0</span><span class="p">,</span> <span class="n">dailyStacks</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">overlap</span><span class="o">=</span><span class="mf">75.0</span><span class="p">,</span> <span class="n">cpu_count</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
-<a id="__codelineno-18-34" name="__codelineno-18-34"></a><span class="n">stacker</span><span class="o">.</span><span class="n">run_cross_stack</span><span class="p">()</span>
-<a id="__codelineno-18-35" name="__codelineno-18-35"></a><span class="n">stacker</span><span class="o">.</span><span class="n">organize_outputs</span><span class="p">()</span>
-<a id="__codelineno-18-36" name="__codelineno-18-36"></a>
-<a id="__codelineno-18-37" name="__codelineno-18-37"></a><span class="c1"># Step 7: clock drift</span>
-<a id="__codelineno-18-38" name="__codelineno-18-38"></a><span class="n">cfg</span> <span class="o">=</span> <span class="n">ClockDriftConfig</span><span class="p">(</span><span class="n">freqmin</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">freqmax</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">max_lag</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"branches"</span><span class="p">,</span>
-<a id="__codelineno-18-39" name="__codelineno-18-39"></a>                       <span class="n">vmin</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">4.5</span><span class="p">,</span> <span class="n">min_cc</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">deg_min</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">deg_max</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<a id="__codelineno-18-40" name="__codelineno-18-40"></a><span class="n">ClockDrift</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"stacks"</span><span class="p">,</span> <span class="s2">"stack_daily"</span><span class="p">),</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"clock"</span><span class="p">),</span>
-<a id="__codelineno-18-41" name="__codelineno-18-41"></a>                    <span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="s2">"ZZ"</span><span class="p">],</span> <span class="n">stations</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-16-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-16-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-16-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-16-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-16-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-16-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-16-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-16-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-16-10">10</a></span>
+<span class="normal"><a href="#__codelineno-16-11">11</a></span>
+<span class="normal"><a href="#__codelineno-16-12">12</a></span>
+<span class="normal"><a href="#__codelineno-16-13">13</a></span>
+<span class="normal"><a href="#__codelineno-16-14">14</a></span>
+<span class="normal"><a href="#__codelineno-16-15">15</a></span>
+<span class="normal"><a href="#__codelineno-16-16">16</a></span>
+<span class="normal"><a href="#__codelineno-16-17">17</a></span>
+<span class="normal"><a href="#__codelineno-16-18">18</a></span>
+<span class="normal"><a href="#__codelineno-16-19">19</a></span>
+<span class="normal"><a href="#__codelineno-16-20">20</a></span>
+<span class="normal"><a href="#__codelineno-16-21">21</a></span>
+<span class="normal"><a href="#__codelineno-16-22">22</a></span>
+<span class="normal"><a href="#__codelineno-16-23">23</a></span>
+<span class="normal"><a href="#__codelineno-16-24">24</a></span>
+<span class="normal"><a href="#__codelineno-16-25">25</a></span>
+<span class="normal"><a href="#__codelineno-16-26">26</a></span>
+<span class="normal"><a href="#__codelineno-16-27">27</a></span>
+<span class="normal"><a href="#__codelineno-16-28">28</a></span>
+<span class="normal"><a href="#__codelineno-16-29">29</a></span>
+<span class="normal"><a href="#__codelineno-16-30">30</a></span>
+<span class="normal"><a href="#__codelineno-16-31">31</a></span>
+<span class="normal"><a href="#__codelineno-16-32">32</a></span>
+<span class="normal"><a href="#__codelineno-16-33">33</a></span>
+<span class="normal"><a href="#__codelineno-16-34">34</a></span>
+<span class="normal"><a href="#__codelineno-16-35">35</a></span>
+<span class="normal"><a href="#__codelineno-16-36">36</a></span>
+<span class="normal"><a href="#__codelineno-16-37">37</a></span>
+<span class="normal"><a href="#__codelineno-16-38">38</a></span>
+<span class="normal"><a href="#__codelineno-16-39">39</a></span>
+<span class="normal"><a href="#__codelineno-16-40">40</a></span>
+<span class="normal"><a href="#__codelineno-16-41">41</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">obspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_inventory</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.ant.dbstorage</span><span class="w"> </span><span class="kn">import</span> <span class="n">NoiseOrganize</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.ant.process_ant</span><span class="w"> </span><span class="kn">import</span> <span class="n">process_ant</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.ant.crossstack</span><span class="w"> </span><span class="kn">import</span> <span class="n">noisestack</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.ant.clock_drift</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClockDrift</span><span class="p">,</span> <span class="n">ClockDriftConfig</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9"></a>
+<a id="__codelineno-16-10" name="__codelineno-16-10"></a><span class="n">base</span> <span class="o">=</span> <span class="s2">"./tutorial_ant"</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11"></a><span class="n">inventory</span> <span class="o">=</span> <span class="n">read_inventory</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"metadata"</span><span class="p">,</span> <span class="s2">"IU_stations.xml"</span><span class="p">))</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12"></a>
+<a id="__codelineno-16-13" name="__codelineno-16-13"></a><span class="c1"># Step 2: data dictionary</span>
+<a id="__codelineno-16-14" name="__codelineno-16-14"></a><span class="n">organizer</span> <span class="o">=</span> <span class="n">NoiseOrganize</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">),</span> <span class="n">inventory</span><span class="p">,</span> <span class="n">max_workers</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-16-15" name="__codelineno-16-15"></a><span class="n">data_map</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">organizer</span><span class="o">.</span><span class="n">create_dict</span><span class="p">(</span><span class="n">net_list</span><span class="o">=</span><span class="p">[</span><span class="s2">"IU"</span><span class="p">],</span> <span class="n">sta_list</span><span class="o">=</span><span class="p">[],</span> <span class="n">chn_list</span><span class="o">=</span><span class="p">[</span><span class="s2">"LHZ"</span><span class="p">])</span>
+<a id="__codelineno-16-16" name="__codelineno-16-16"></a>
+<a id="__codelineno-16-17" name="__codelineno-16-17"></a><span class="c1"># Step 3: spectral matrices</span>
+<a id="__codelineno-16-18" name="__codelineno-16-18"></a><span class="n">param_dict</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-16-19" name="__codelineno-16-19"></a>    <span class="s2">"processing_window"</span><span class="p">:</span> <span class="mi">3600</span><span class="p">,</span> <span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.005</span><span class="p">,</span> <span class="s2">"f2"</span><span class="p">:</span> <span class="mf">0.008</span><span class="p">,</span> <span class="s2">"f3"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span> <span class="s2">"f4"</span><span class="p">:</span> <span class="mf">0.45</span><span class="p">,</span>
+<a id="__codelineno-16-20" name="__codelineno-16-20"></a>    <span class="s2">"waterlevel"</span><span class="p">:</span> <span class="mf">60.0</span><span class="p">,</span> <span class="s2">"units"</span><span class="p">:</span> <span class="s2">"VEL"</span><span class="p">,</span> <span class="s2">"factor"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">:</span> <span class="s2">"running avarage"</span><span class="p">,</span>
+<a id="__codelineno-16-21" name="__codelineno-16-21"></a>    <span class="s2">"timewindow"</span><span class="p">:</span> <span class="mf">50.0</span><span class="p">,</span> <span class="s2">"freqbandwidth"</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span> <span class="s2">"remove_responseCB"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"decimationCB"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-16-22" name="__codelineno-16-22"></a>    <span class="s2">"time_normalizationCB"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"whitheningCB"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"prefilter"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<a id="__codelineno-16-23" name="__codelineno-16-23"></a>    <span class="s2">"filter_freqmin"</span><span class="p">:</span> <span class="mf">0.008</span><span class="p">,</span> <span class="s2">"filter_freqmax"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span> <span class="s2">"filter_corners"</span><span class="p">:</span> <span class="mi">4</span><span class="p">,</span>
+<a id="__codelineno-16-24" name="__codelineno-16-24"></a><span class="p">}</span>
+<a id="__codelineno-16-25" name="__codelineno-16-25"></a><span class="n">matrices</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"matrices"</span><span class="p">)</span>
+<a id="__codelineno-16-26" name="__codelineno-16-26"></a><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">matrices</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-16-27" name="__codelineno-16-27"></a><span class="n">processor</span> <span class="o">=</span> <span class="n">process_ant</span><span class="p">(</span><span class="n">matrices</span><span class="p">,</span> <span class="n">param_dict</span><span class="p">,</span> <span class="n">inventory</span><span class="p">)</span>
+<a id="__codelineno-16-28" name="__codelineno-16-28"></a><span class="n">processor</span><span class="o">.</span><span class="n">create_all_dict_matrix</span><span class="p">(</span><span class="n">processor</span><span class="o">.</span><span class="n">get_all_values</span><span class="p">(</span><span class="n">data_map</span><span class="p">[</span><span class="s2">"nets"</span><span class="p">]),</span> <span class="n">info</span><span class="p">)</span>
+<a id="__codelineno-16-29" name="__codelineno-16-29"></a>
+<a id="__codelineno-16-30" name="__codelineno-16-30"></a><span class="c1"># Step 4: cross-correlation and stack</span>
+<a id="__codelineno-16-31" name="__codelineno-16-31"></a><span class="n">stacker</span> <span class="o">=</span> <span class="n">noisestack</span><span class="p">(</span><span class="n">input_files_path</span><span class="o">=</span><span class="n">matrices</span><span class="p">,</span> <span class="n">output_files_path</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"stacks"</span><span class="p">),</span>
+<a id="__codelineno-16-32" name="__codelineno-16-32"></a>                     <span class="n">stations</span><span class="o">=</span><span class="p">[],</span> <span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="s2">"Z"</span><span class="p">],</span> <span class="n">stack</span><span class="o">=</span><span class="s2">"Linear"</span><span class="p">,</span> <span class="n">power</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">autocorr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<a id="__codelineno-16-33" name="__codelineno-16-33"></a>                     <span class="n">min_distance</span><span class="o">=</span><span class="mf">3000.0</span><span class="p">,</span> <span class="n">dailyStacks</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">overlap</span><span class="o">=</span><span class="mf">75.0</span><span class="p">,</span> <span class="n">cpu_count</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<a id="__codelineno-16-34" name="__codelineno-16-34"></a><span class="n">stacker</span><span class="o">.</span><span class="n">run_cross_stack</span><span class="p">()</span>
+<a id="__codelineno-16-35" name="__codelineno-16-35"></a><span class="n">stacker</span><span class="o">.</span><span class="n">organize_outputs</span><span class="p">()</span>
+<a id="__codelineno-16-36" name="__codelineno-16-36"></a>
+<a id="__codelineno-16-37" name="__codelineno-16-37"></a><span class="c1"># Step 7: clock drift</span>
+<a id="__codelineno-16-38" name="__codelineno-16-38"></a><span class="n">cfg</span> <span class="o">=</span> <span class="n">ClockDriftConfig</span><span class="p">(</span><span class="n">freqmin</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span> <span class="n">freqmax</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">max_lag</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"branches"</span><span class="p">,</span>
+<a id="__codelineno-16-39" name="__codelineno-16-39"></a>                       <span class="n">vmin</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mf">4.5</span><span class="p">,</span> <span class="n">min_cc</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">deg_min</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">deg_max</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<a id="__codelineno-16-40" name="__codelineno-16-40"></a><span class="n">ClockDrift</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"stacks"</span><span class="p">,</span> <span class="s2">"stack_daily"</span><span class="p">),</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"clock"</span><span class="p">),</span>
+<a id="__codelineno-16-41" name="__codelineno-16-41"></a>                    <span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="s2">"ZZ"</span><span class="p">],</span> <span class="n">stations</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <!-- FILL: check the channel name in chn_list. The dispersion curves (Step 6) are measured with the command line. -->
 
 <h3 id="bash-script">Bash script</h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="ch">#!/bin/bash</span>
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="nv">BASE</span><span class="o">=</span>./tutorial_ant
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
-<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>surfquake<span class="w"> </span>ant_create_dict<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/data<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/IU_stations.xml<span class="w"> </span>-s<span class="w"> </span><span class="nv">$BASE</span>/project/data_dict.pkl<span class="w"> </span>-nt<span class="w"> </span>IU<span class="w"> </span>-ch<span class="w"> </span><span class="s2">"LHZ"</span>
-<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>surfquake<span class="w"> </span>ant_process_matrix<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/process_matrix.json
-<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>surfquake<span class="w"> </span>ant_cross_stack<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/cross_stack.json
-<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>surfquake<span class="w"> </span>cwt_aftan<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/stacks/stack/ZZ<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/dispersion<span class="w"> </span>--tmin<span class="w"> </span><span class="m">5</span><span class="w"> </span>--tmax<span class="w"> </span><span class="m">100</span><span class="w"> </span>--vmin<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--vmax<span class="w"> </span><span class="m">5</span>.0<span class="w"> </span>--branch<span class="w"> </span>fold<span class="w"> </span>--ref<span class="w"> </span>ak135_earth<span class="w"> </span>--wave<span class="w"> </span>rayleigh<span class="w"> </span>--plot
-<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>surfquake<span class="w"> </span>ant_clock<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/clock.json
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="ch">#!/bin/bash</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="nv">BASE</span><span class="o">=</span>./tutorial_ant
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>surfquake<span class="w"> </span>ant_create_dict<span class="w"> </span>-d<span class="w"> </span><span class="nv">$BASE</span>/data<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/IU_stations.xml<span class="w"> </span>-s<span class="w"> </span><span class="nv">$BASE</span>/project/data_dict.pkl<span class="w"> </span>-nt<span class="w"> </span>IU<span class="w"> </span>-ch<span class="w"> </span><span class="s2">"LHZ"</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>surfquake<span class="w"> </span>ant_process_matrix<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/process_matrix.json
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>surfquake<span class="w"> </span>ant_cross_stack<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/cross_stack.json
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>surfquake<span class="w"> </span>cwt_aftan<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/stacks/stack/ZZ<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/dispersion<span class="w"> </span>--tmin<span class="w"> </span><span class="m">5</span><span class="w"> </span>--tmax<span class="w"> </span><span class="m">100</span><span class="w"> </span>--vmin<span class="w"> </span><span class="m">2</span>.0<span class="w"> </span>--vmax<span class="w"> </span><span class="m">5</span>.0<span class="w"> </span>--branch<span class="w"> </span>fold<span class="w"> </span>--ref<span class="w"> </span>ak135_earth<span class="w"> </span>--wave<span class="w"> </span>rayleigh<span class="w"> </span>--plot
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>surfquake<span class="w"> </span>ant_clock<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/clock.json
 </code></pre></div>
 <hr />
 <h2 id="summary">Summary</h2>
@@ -3046,18 +3028,29 @@
 <li><code>cwt_aftan</code> measures the <strong>group and phase velocity</strong> of the surface waves; each pair is reliable only up to periods of about one tenth of its distance in km.</li>
 <li>The <strong>partial stacks</strong> of the same pair must not change with time; a time shift that is the same on both branches is a <strong>clock error</strong>, and <code>ant_clock</code> fits it with a polynomial.</li>
 </ul>
-<!-- FILL: next steps — e.g. more stations and tomography, horizontal components (RR, TT, Love waves), OBS clocks. -->
-
 <hr />
 <h2 id="references">References</h2>
 <ul>
-<li>Bensen, G. D., et al. "Processing seismic ambient noise data to obtain reliable broad-band surface wave dispersion measurements." <em>Geophysical Journal International</em> 169.3 (2007): 1239–1260.</li>
-<li>Kennett, B. L. N., E. R. Engdahl, and R. Buland. "Constraints on seismic velocities in the Earth from traveltimes." <em>Geophysical Journal International</em> 122.1 (1995): 108–124.</li>
-<li>Levshin, A. L., and M. H. Ritzwoller. "Automated detection, extraction, and measurement of regional surface waves." <em>Pure and Applied Geophysics</em> 158.8 (2001): 1531–1545.</li>
-<li>Schimmel, Martin, and Hans Paulssen. "Noise reduction and detection of weak, coherent signals through phase-weighted stacks." <em>Geophysical Journal International</em> 130.2 (1997): 497–505.</li>
-<li>Shapiro, Nikolai M., and Michel Campillo. "Emergence of broadband Rayleigh waves from correlations of the ambient seismic noise." <em>Geophysical Research Letters</em> 31.7 (2004): L07614.</li>
-<li>Stehly, L., M. Campillo, and N. M. Shapiro. "Traveltime measurements from noise correlation: stability and detection of instrumental time-shifts." <em>Geophysical Journal International</em> 171.1 (2007): 223–230.</li>
+<li>
+<p>Bensen, G. D., et al. "Processing seismic ambient noise data to obtain reliable broad-band surface wave dispersion measurements." <em>Geophysical Journal International</em> 169.3 (2007): 1239–1260.</p>
+</li>
+<li>
+<p>Kennett, B. L. N., E. R. Engdahl, and R. Buland. "Constraints on seismic velocities in the Earth from traveltimes." <em>Geophysical Journal International</em> 122.1 (1995): 108–124.</p>
+</li>
+<li>
+<p>Levshin, A. L., and M. H. Ritzwoller. "Automated detection, extraction, and measurement of regional surface waves." <em>Pure and Applied Geophysics</em> 158.8 (2001): 1531–1545.</p>
+</li>
+<li>
+<p>Schimmel, Martin, and Hans Paulssen. "Noise reduction and detection of weak, coherent signals through phase-weighted stacks." <em>Geophysical Journal International</em> 130.2 (1997): 497–505.</p>
+</li>
+<li>
+<p>Shapiro, Nikolai M., and Michel Campillo. "Emergence of broadband Rayleigh waves from correlations of the ambient seismic noise." <em>Geophysical Research Letters</em> 31.7 (2004): L07614.</p>
+</li>
+<li>
+<p>Stehly, L., M. Campillo, and N. M. Shapiro. "Traveltime measurements from noise correlation: stability and detection of instrumental time-shifts." <em>Geophysical Journal International</em> 171.1 (2007): 223–230.</p>
+</li>
 </ul>
+<hr />
 
 
 
