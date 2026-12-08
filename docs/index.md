@@ -13,21 +13,6 @@ The signal processing toolbox is extended with a lage variety of numerical metho
 ---
 
 
-## <span style="color:darkcyan;"> **Cite surfQuake** </span>
-
-
-- [<span style="color:#5DADE2">*Seismological Research Letters paper*</span>](https://pubs.geoscienceworld.org/ssa/srl/article-abstract/doi/10.1785/0220240186/654285/surfQuake-A-New-Python-Toolbox-for-the-Workflow?redirectedFrom=fulltext)
-
----
-
-## <span style="color:darkcyan;"> **Case of Study and Supporting Materials** </span>
-First: [<span style="color:#5DADE2;">Case of study</span>](https://github.com/rcabdia/test_surfquake), contains a full example of using surfQuake with core Library Python scripts, Core Library bash script and expected results. Of course you can try to run the example using the GUI.
-
-Second: [<span style="color:#5DADE2;">Earth Velocity models examples</span>](https://github.com/rcabdia/ProjectISP_3Dmodels). Event Location format and MTI format.
-
----
-
-
 ## <span style="color:darkcyan;"> **Keeping Updated** </span>
 <!DOCTYPE html>
 <html lang="en">
@@ -177,6 +162,23 @@ Second: [<span style="color:#5DADE2;">Earth Velocity models examples</span>](htt
   </ul>
 </div>
 
+
+
+---
+
+
+
+## <span style="color:darkcyan;"> **Case of Study and Supporting Materials** </span>
+First: [<span style="color:#5DADE2;">Case of study</span>](https://github.com/rcabdia/test_surfquake), contains a full example of using surfQuake with core Library Python scripts, Core Library bash script and expected results. Of course you can try to run the example using the GUI.
+
+Second: [<span style="color:#5DADE2;">Earth Velocity models examples</span>](https://github.com/rcabdia/ProjectISP_3Dmodels). Event Location format and MTI format.
+
+---
+
+## <span style="color:darkcyan;"> **Cite surfQuake** </span>
+
+
+- [<span style="color:#5DADE2">*Seismological Research Letters paper*</span>](https://pubs.geoscienceworld.org/ssa/srl/article-abstract/doi/10.1785/0220240186/654285/surfQuake-A-New-Python-Toolbox-for-the-Workflow?redirectedFrom=fulltext)
 
 
 ---
