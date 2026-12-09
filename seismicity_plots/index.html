@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -27,10 +27,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -364,6 +364,26 @@
 
       </a>
     </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../synthetic_seismograms/" class="md-tabs__link">
+          
+  
+  
+  Forward Modelling
+
+        </a>
+      </li>
+    
   
 
       
@@ -2293,6 +2313,123 @@
       
   
   
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Forward Modelling
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Forward Modelling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../synthetic_seismograms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synthetic Seismograms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surface_wave_dispersion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surface-Wave Dispersion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -2314,10 +2451,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
             
   
   
@@ -2335,8 +2472,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3229,24 +3366,24 @@ b = \frac{\log_{10} e}{\bar{M} - \left(M_c - \Delta M / 2\right)}
 <a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.seismic_plot.plot_map</span><span class="w"> </span><span class="kn">import</span> <span class="n">MapConfig</span><span class="p">,</span> <span class="n">SeismicMap</span><span class="p">,</span> <span class="n">load_catalog</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.seismic_plot.cat_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">CatalogStats</span><span class="p">,</span> <span class="n">StatsConfig</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">load_catalog</span><span class="p">(</span><span class="s2">&quot;./catalog/catalog.xml&quot;</span><span class="p">)</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="n">inventory</span> <span class="o">=</span> <span class="n">read_inventory</span><span class="p">(</span><span class="s2">&quot;./metadata/stations.xml&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">load_catalog</span><span class="p">(</span><span class="s2">"./catalog/catalog.xml"</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="n">inventory</span> <span class="o">=</span> <span class="n">read_inventory</span><span class="p">(</span><span class="s2">"./metadata/stations.xml"</span><span class="p">)</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7"></a>
 <a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="c1"># Map (MapConfig() gives the defaults)</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="n">map_cfg</span> <span class="o">=</span> <span class="n">MapConfig</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">&quot;./configs/map_config.ini&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a><span class="n">map_cfg</span> <span class="o">=</span> <span class="n">MapConfig</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"./configs/map_config.ini"</span><span class="p">)</span>
 <a id="__codelineno-5-10" name="__codelineno-5-10"></a><span class="n">sm</span> <span class="o">=</span> <span class="n">SeismicMap</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="n">map_cfg</span><span class="p">,</span> <span class="n">inventory</span><span class="o">=</span><span class="n">inventory</span><span class="p">)</span>
 <a id="__codelineno-5-11" name="__codelineno-5-11"></a><span class="n">sm</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12"></a><span class="n">sm</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;./map.png&quot;</span><span class="p">)</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13"></a><span class="n">sm</span><span class="o">.</span><span class="n">filtered_catalog</span><span class="p">()</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;./catalog_selected.xml&quot;</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;QUAKEML&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a><span class="n">sm</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"./map.png"</span><span class="p">)</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a><span class="n">sm</span><span class="o">.</span><span class="n">filtered_catalog</span><span class="p">()</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"./catalog_selected.xml"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"QUAKEML"</span><span class="p">)</span>
 <a id="__codelineno-5-14" name="__codelineno-5-14"></a>
 <a id="__codelineno-5-15" name="__codelineno-5-15"></a><span class="c1"># Statistics: the filters and the video basemap come from the same file</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16"></a><span class="n">stats_file</span> <span class="o">=</span> <span class="s2">&quot;./configs/stats_config.ini&quot;</span>
-<a id="__codelineno-5-17" name="__codelineno-5-17"></a><span class="n">map_cfg</span> <span class="o">=</span> <span class="n">MapConfig</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">stats_file</span><span class="p">,</span> <span class="n">other_sections</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;Stats&quot;</span><span class="p">,</span> <span class="s2">&quot;Video&quot;</span><span class="p">))</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16"></a><span class="n">stats_file</span> <span class="o">=</span> <span class="s2">"./configs/stats_config.ini"</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17"></a><span class="n">map_cfg</span> <span class="o">=</span> <span class="n">MapConfig</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">stats_file</span><span class="p">,</span> <span class="n">other_sections</span><span class="o">=</span><span class="p">(</span><span class="s2">"Stats"</span><span class="p">,</span> <span class="s2">"Video"</span><span class="p">))</span>
 <a id="__codelineno-5-18" name="__codelineno-5-18"></a><span class="n">cs</span> <span class="o">=</span> <span class="n">CatalogStats</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="n">StatsConfig</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">stats_file</span><span class="p">),</span> <span class="n">map_config</span><span class="o">=</span><span class="n">map_cfg</span><span class="p">)</span>
 <a id="__codelineno-5-19" name="__codelineno-5-19"></a><span class="n">cs</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-<a id="__codelineno-5-20" name="__codelineno-5-20"></a><span class="n">cs</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;./stats.png&quot;</span><span class="p">)</span>                 <span class="c1"># also writes stats_bvalues.csv</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20"></a><span class="n">cs</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"./stats.png"</span><span class="p">)</span>                 <span class="c1"># also writes stats_bvalues.csv</span>
 <a id="__codelineno-5-21" name="__codelineno-5-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">cs</span><span class="o">.</span><span class="n">bvalues</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
-<a id="__codelineno-5-22" name="__codelineno-5-22"></a><span class="n">cs</span><span class="o">.</span><span class="n">video</span><span class="p">(</span><span class="s2">&quot;./evolution.mp4&quot;</span><span class="p">,</span> <span class="n">inventory</span><span class="o">=</span><span class="n">inventory</span><span class="p">)</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22"></a><span class="n">cs</span><span class="o">.</span><span class="n">video</span><span class="p">(</span><span class="s2">"./evolution.mp4"</span><span class="p">,</span> <span class="n">inventory</span><span class="o">=</span><span class="n">inventory</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <p>The functions <code>plot_map(...)</code> and <code>cat_stats(...)</code> of the same modules do everything in one call, as the command line does.</p>
 <hr />
@@ -3349,10 +3486,10 @@ b = \frac{\log_{10} e}{\bar{M} - \left(M_c - \Delta M / 2\right)}
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

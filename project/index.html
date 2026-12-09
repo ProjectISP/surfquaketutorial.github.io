@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -368,6 +368,26 @@
 
       </a>
     </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../synthetic_seismograms/" class="md-tabs__link">
+          
+  
+  
+  Forward Modelling
+
+        </a>
+      </li>
+    
   
 
       
@@ -2462,7 +2482,7 @@
   <span class="md-ellipsis">
     
   
-    Utilities
+    Forward Modelling
   
 
     
@@ -2475,6 +2495,123 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Forward Modelling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../synthetic_seismograms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synthetic Seismograms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../surface_wave_dispersion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surface-Wave Dispersion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2631,13 +2768,13 @@ storing the paths to seismogram files along with their corresponding metadata.</
 <div class="highlight"><pre><span></span><code>Key Arguments:
     -d, --data           [REQUIRED]         Path to waveform data directory (or file pattern)
     -s, --save_path      [REQUIRED]         Directory to save the project file
-    -n, --name           [REQUIRED]         Name of the project (e.g., &quot;my_experiment&quot;)
+    -n, --name           [REQUIRED]         Name of the project (e.g., "my_experiment")
     -v, --verbose        [OPTIONAL]         Print detailed file discovery and indexing logs
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># Interactive help</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>project<span class="w"> </span>-h
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>project<span class="w"> </span>-d<span class="w"> </span><span class="s2">&quot;./testing_data&quot;</span><span class="w"> </span>-s<span class="w"> </span><span class="s2">&quot;./Volumes/LaCie/test_surfquake_core/testing_data/projects&quot;</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">&quot;/surfquake_project_new.pkl&quot;</span><span class="w"> </span>--verbose
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>project<span class="w"> </span>-d<span class="w"> </span><span class="s2">"./testing_data"</span><span class="w"> </span>-s<span class="w"> </span><span class="s2">"./Volumes/LaCie/test_surfquake_core/testing_data/projects"</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"/surfquake_project_new.pkl"</span><span class="w"> </span>--verbose
 </code></pre></div>
 <h2 id="project-from-library"><span style="color:darkcyan;"> <strong>Project from library</strong> </span></h2>
 <h3 id="classes">Classes</h3>
@@ -2647,7 +2784,7 @@ storing the paths to seismogram files along with their corresponding metadata.</
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">root_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]):</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">        </span><span class="sd">"""</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="sd">        SurfProject class is designed to be able to storage the path to seismograms</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="sd">        files plus the file metadata information (i.e. sampling_rate, starttime...)</span>
@@ -2662,49 +2799,49 @@ storing the paths to seismogram files along with their corresponding metadata.</
 <a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="sd">        - search_files(verbose=True, **kwargs): Create a project. It can be used filters by nets,</span>
 <a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="sd">        stations, channels selection and/or filter by timestamp</span>
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="sd">        - filter_project_keys(**kwargs): Filter a project (once is crated) using regular expressions.</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="sd">        """</span>
 </code></pre></div>
 <h3 id="methods">Methods</h3>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/project/surf_project.py"><code>search_files</code></a></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">search_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;NONE&quot;</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">search_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"NONE"</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="sd">"""</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="sd">        Args:</span>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="sd">        - verbose (bool): Description of arg1.</span>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="sd">        - nets (str): String with the name of selected nets to be filtered (i.e., &quot;WM,ES&quot;)</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="sd">        - stations (str): String with the name of selected stations to be filtered (i.e., &quot;ARNO,UCM,EMAL&quot;)</span>
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="sd">        - channels (str): String with the name of selected channels to be filtered (i.e., &quot;HHN,HHZ,HHE&quot;)</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="sd">        - starttime (str &quot;%Y-%m-%d %H:%M:%S&quot; ): String with the reference starttime, upper time spam threshold</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="sd">        (i.e.,&quot;2023-12-10 00:00:00&quot;)</span>
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="sd">        - endtime (str &quot;%Y-%m-%d %H:%M:%S&quot; ): String with the reference endtime, lower time spam threshold</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="sd">        (i.e.,&quot;2023-12-23 00:00:00&quot;)</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="sd">        - nets (str): String with the name of selected nets to be filtered (i.e., "WM,ES")</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="sd">        - stations (str): String with the name of selected stations to be filtered (i.e., "ARNO,UCM,EMAL")</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="sd">        - channels (str): String with the name of selected channels to be filtered (i.e., "HHN,HHZ,HHE")</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="sd">        - starttime (str "%Y-%m-%d %H:%M:%S" ): String with the reference starttime, upper time spam threshold</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="sd">        (i.e.,"2023-12-10 00:00:00")</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="sd">        - endtime (str "%Y-%m-%d %H:%M:%S" ): String with the reference endtime, lower time spam threshold</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="sd">        (i.e.,"2023-12-23 00:00:00")</span>
 <a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>
 <a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="sd">        Returns:</span>
 <a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="sd">        - type: Description of the return value.</span>
-<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="sd">        """</span>
 </code></pre></div>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/project/surf_project.py"><code>filter_project_keys</code></a></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">filter_project_keys</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="sd">"""</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="sd">        Args:</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="sd">        - net (str): String with the name of selected nets to be filtered (i.e., &quot;.&quot;)</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="sd">        - station (str): String with the name of selected stations to be filtered (i.e., &quot;ARNO|UCM|EMAL&quot;)</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="sd">        - channel (str): String with the name of selected channels to be filtered (i.e., &quot;HH.&quot;)</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="sd">        - net (str): String with the name of selected nets to be filtered (i.e., ".")</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="sd">        - station (str): String with the name of selected stations to be filtered (i.e., "ARNO|UCM|EMAL")</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="sd">        - channel (str): String with the name of selected channels to be filtered (i.e., "HH.")</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="sd">        """</span>
 </code></pre></div>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/project/surf_project.py"><code>filter_project_time</code></a></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">filter_project_time</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">starttime</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">endtime</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="sd">        - starttime (str, &quot;%Y-%m-%d %H:%M:%S&quot;): String with the reference starttime, upper time spam threshold</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="sd">        (i.e., &quot;2023-12-10 00:00:00&quot;)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="sd">"""</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="sd">        - starttime (str, "%Y-%m-%d %H:%M:%S"): String with the reference starttime, upper time spam threshold</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="sd">        (i.e., "2023-12-10 00:00:00")</span>
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="sd">        - endtime (str, &quot;%Y-%m-%d %H:%M:%S&quot; ): String with the reference endtime, lower time spam threshold</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="sd">        (i.e., &quot;2023-12-23 00:00:00&quot;)</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="sd">        - endtime (str, "%Y-%m-%d %H:%M:%S" ): String with the reference endtime, lower time spam threshold</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="sd">        (i.e., "2023-12-23 00:00:00")</span>
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="sd">        """</span>
 </code></pre></div>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/project/surf_project.py"><code>save_project</code></a></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">save_project</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path_file_to_storage</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span><span class="o">-&gt;</span><span class="nb">bool</span>
@@ -2751,27 +2888,27 @@ storing the paths to seismogram files along with their corresponding metadata.</
 <a id="__codelineno-9-2" name="__codelineno-9-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.project.surf_project</span><span class="w"> </span><span class="kn">import</span> <span class="n">SurfProject</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <a id="__codelineno-9-4" name="__codelineno-9-4"></a>
-<a id="__codelineno-9-5" name="__codelineno-9-5"></a><span class="n">path_to_data</span> <span class="o">=</span> <span class="s2">&quot;/Volumes/LaCie/test_surfquake_core/testing_data&quot;</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6"></a><span class="n">path_to_project</span> <span class="o">=</span> <span class="s2">&quot;/Volumes/LaCie/test_surfquake_core/testing_data/projects/surfquake_project_new.pkl&quot;</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a><span class="n">path_to_data</span> <span class="o">=</span> <span class="s2">"/Volumes/LaCie/test_surfquake_core/testing_data"</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a><span class="n">path_to_project</span> <span class="o">=</span> <span class="s2">"/Volumes/LaCie/test_surfquake_core/testing_data/projects/surfquake_project_new.pkl"</span>
 <a id="__codelineno-9-7" name="__codelineno-9-7"></a>
-<a id="__codelineno-9-8" name="__codelineno-9-8"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
 <a id="__codelineno-9-9" name="__codelineno-9-9"></a>
 <a id="__codelineno-9-10" name="__codelineno-9-10"></a>    <span class="n">freeze_support</span><span class="p">()</span>
 <a id="__codelineno-9-11" name="__codelineno-9-11"></a>    <span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="p">(</span><span class="n">path_to_data</span><span class="p">)</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12"></a>    <span class="c1">#sp.search_files(starttime=&quot;2022-01-30 23:55:00&quot;, endtime=&quot;2022-02-01 00:30:00&quot;, stations=&quot;SALF,VALC&quot;, channels=&quot;HHZ&quot;)</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12"></a>    <span class="c1">#sp.search_files(starttime="2022-01-30 23:55:00", endtime="2022-02-01 00:30:00", stations="SALF,VALC", channels="HHZ")</span>
 <a id="__codelineno-9-13" name="__codelineno-9-13"></a>    <span class="n">sp</span><span class="o">.</span><span class="n">search_files</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <a id="__codelineno-9-14" name="__codelineno-9-14"></a>    <span class="c1">#sp_original_project = copy.copy()</span>
-<a id="__codelineno-9-15" name="__codelineno-9-15"></a>    <span class="n">sp</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">&quot;SALF|VALC|CEST&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15"></a>    <span class="n">sp</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">"SALF|VALC|CEST"</span><span class="p">)</span>
 <a id="__codelineno-9-16" name="__codelineno-9-16"></a>    <span class="n">sp_original1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<a id="__codelineno-9-17" name="__codelineno-9-17"></a>    <span class="n">sp_original1</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">&quot;SALF&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17"></a>    <span class="n">sp_original1</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">"SALF"</span><span class="p">)</span>
 <a id="__codelineno-9-18" name="__codelineno-9-18"></a>    <span class="n">sp_original2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<a id="__codelineno-9-19" name="__codelineno-9-19"></a>    <span class="n">sp_original2</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">&quot;VALC&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19"></a>    <span class="n">sp_original2</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">"VALC"</span><span class="p">)</span>
 <a id="__codelineno-9-20" name="__codelineno-9-20"></a>
 <a id="__codelineno-9-21" name="__codelineno-9-21"></a>    <span class="n">sp_join</span> <span class="o">=</span> <span class="n">sp_original1</span> <span class="o">+</span> <span class="n">sp_original2</span>
-<a id="__codelineno-9-22" name="__codelineno-9-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;With no filter&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"With no filter"</span><span class="p">)</span>
 <a id="__codelineno-9-23" name="__codelineno-9-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">sp_join</span><span class="p">)</span>
-<a id="__codelineno-9-24" name="__codelineno-9-24"></a>    <span class="n">sp_join</span><span class="o">.</span><span class="n">filter_project_time</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">&quot;2022-01-30 23:55:00&quot;</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">&quot;2022-02-01 00:30:00&quot;</span><span class="p">)</span>
-<a id="__codelineno-9-25" name="__codelineno-9-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;With filter&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-24" name="__codelineno-9-24"></a>    <span class="n">sp_join</span><span class="o">.</span><span class="n">filter_project_time</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">"2022-01-30 23:55:00"</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">"2022-02-01 00:30:00"</span><span class="p">)</span>
+<a id="__codelineno-9-25" name="__codelineno-9-25"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"With filter"</span><span class="p">)</span>
 <a id="__codelineno-9-26" name="__codelineno-9-26"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">sp_join</span><span class="p">)</span>
 <a id="__codelineno-9-27" name="__codelineno-9-27"></a>    <span class="n">sp_join</span><span class="o">.</span><span class="n">save_project</span><span class="p">(</span><span class="n">path_file_to_storage</span><span class="o">=</span><span class="n">path_to_project</span><span class="p">)</span>
 <a id="__codelineno-9-28" name="__codelineno-9-28"></a>    <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
@@ -2782,21 +2919,21 @@ storing the paths to seismogram files along with their corresponding metadata.</
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span>
 </code></pre></div>
 <p>The necessary input to create the sp object is the root path where you have storage the seismogram files. Then, you can proceed to apply the method "search_files". This method includes the possibility of filter the inclusion of files inside the project.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">sp</span><span class="o">.</span><span class="n">search_files</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">&quot;2022-01-30 23:55:00&quot;</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">&quot;2022-02-01 00:30:00&quot;</span><span class="p">,</span> <span class="n">stations</span><span class="o">=</span><span class="s2">&quot;SALF,VALC&quot;</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="s2">&quot;HHZ&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">sp</span><span class="o">.</span><span class="n">search_files</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">"2022-01-30 23:55:00"</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">"2022-02-01 00:30:00"</span><span class="p">,</span> <span class="n">stations</span><span class="o">=</span><span class="s2">"SALF,VALC"</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="s2">"HHZ"</span><span class="p">)</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">sp</span><span class="p">)</span> <span class="c1"># To see the contain of the project</span>
 </code></pre></div>
 <p>Additionally, once the project has been created, you can also filter it by using <a href="https://docs.python.org/3/library/re.html">´regular expressions´</a> net, station, channel using:</p>
 <p>Note: some util Regex info at <a href="https://en.wikipedia.org/wiki/Regular_expression">Wiki Regex</a> and <a href="https://www.educative.io/answers/how-to-implement-wildcards-in-python">Python keywords</a>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">sp</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">&quot;SALF|VALC|CEST&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">sp</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">"SALF|VALC|CEST"</span><span class="p">)</span>
 </code></pre></div></p>
 <p>or filterintg the time spam using:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">sp_join</span><span class="o">.</span><span class="n">ilter_project_time</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">&quot;2022-01-30 23:55:00&quot;</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">&quot;2022-02-01 00:30:00&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">sp_join</span><span class="o">.</span><span class="n">ilter_project_time</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">"2022-01-30 23:55:00"</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">"2022-02-01 00:30:00"</span><span class="p">)</span>
 </code></pre></div>
 <p>Adding projects using "+" symbol</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">sp_original1</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">sp_original1</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">&quot;SALF&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">sp_original1</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">"SALF"</span><span class="p">)</span>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">sp_original2</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">sp_original2</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">&quot;VALC&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">sp_original2</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="n">station</span><span class="o">=</span><span class="s2">"VALC"</span><span class="p">)</span>
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>
 <a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="n">sp_join</span> <span class="o">=</span> <span class="n">sp_original1</span> <span class="o">+</span> <span class="n">sp_original2</span>
 </code></pre></div>
@@ -2895,10 +3032,10 @@ and loading it</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

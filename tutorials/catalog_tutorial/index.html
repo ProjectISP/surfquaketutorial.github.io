@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -368,6 +368,26 @@
 
       </a>
     </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../synthetic_seismograms/" class="md-tabs__link">
+          
+  
+  
+  Forward Modelling
+
+        </a>
+      </li>
+    
   
 
       
@@ -2511,7 +2531,7 @@
   <span class="md-ellipsis">
     
   
-    Utilities
+    Forward Modelling
   
 
     
@@ -2524,6 +2544,123 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Forward Modelling
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../synthetic_seismograms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synthetic Seismograms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../surface_wave_dispersion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Surface-Wave Dispersion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilities
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2877,25 +3014,25 @@
 <a id="__codelineno-14-2" name="__codelineno-14-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.seismic_plot.plot_map</span><span class="w"> </span><span class="kn">import</span> <span class="n">MapConfig</span><span class="p">,</span> <span class="n">SeismicMap</span><span class="p">,</span> <span class="n">load_catalog</span>
 <a id="__codelineno-14-3" name="__codelineno-14-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.seismic_plot.cat_stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">CatalogStats</span><span class="p">,</span> <span class="n">StatsConfig</span>
 <a id="__codelineno-14-4" name="__codelineno-14-4"></a>
-<a id="__codelineno-14-5" name="__codelineno-14-5"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">load_catalog</span><span class="p">(</span><span class="s2">&quot;./andorra/catalog/catalog.xml&quot;</span><span class="p">)</span>
-<a id="__codelineno-14-6" name="__codelineno-14-6"></a><span class="n">inventory</span> <span class="o">=</span> <span class="n">read_inventory</span><span class="p">(</span><span class="s2">&quot;./andorra/metadata/stations.xml&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5"></a><span class="n">catalog</span> <span class="o">=</span> <span class="n">load_catalog</span><span class="p">(</span><span class="s2">"./andorra/catalog/catalog.xml"</span><span class="p">)</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6"></a><span class="n">inventory</span> <span class="o">=</span> <span class="n">read_inventory</span><span class="p">(</span><span class="s2">"./andorra/metadata/stations.xml"</span><span class="p">)</span>
 <a id="__codelineno-14-7" name="__codelineno-14-7"></a>
 <a id="__codelineno-14-8" name="__codelineno-14-8"></a><span class="c1"># Map and filtered catalog</span>
-<a id="__codelineno-14-9" name="__codelineno-14-9"></a><span class="n">map_cfg</span> <span class="o">=</span> <span class="n">MapConfig</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">&quot;./andorra/configs/map_config.ini&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9"></a><span class="n">map_cfg</span> <span class="o">=</span> <span class="n">MapConfig</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="s2">"./andorra/configs/map_config.ini"</span><span class="p">)</span>
 <a id="__codelineno-14-10" name="__codelineno-14-10"></a><span class="n">sm</span> <span class="o">=</span> <span class="n">SeismicMap</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="n">map_cfg</span><span class="p">,</span> <span class="n">inventory</span><span class="o">=</span><span class="n">inventory</span><span class="p">)</span>
 <a id="__codelineno-14-11" name="__codelineno-14-11"></a><span class="nb">print</span><span class="p">(</span><span class="n">sm</span><span class="o">.</span><span class="n">rejected</span><span class="p">)</span>                     <span class="c1"># events left out by each filter</span>
 <a id="__codelineno-14-12" name="__codelineno-14-12"></a><span class="n">sm</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-<a id="__codelineno-14-13" name="__codelineno-14-13"></a><span class="n">sm</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;./andorra/figures/catalog_map.png&quot;</span><span class="p">)</span>
-<a id="__codelineno-14-14" name="__codelineno-14-14"></a><span class="n">sm</span><span class="o">.</span><span class="n">filtered_catalog</span><span class="p">()</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">&quot;./andorra/catalog/catalog_filtered.xml&quot;</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;QUAKEML&quot;</span><span class="p">)</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13"></a><span class="n">sm</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"./andorra/figures/catalog_map.png"</span><span class="p">)</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14"></a><span class="n">sm</span><span class="o">.</span><span class="n">filtered_catalog</span><span class="p">()</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"./andorra/catalog/catalog_filtered.xml"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"QUAKEML"</span><span class="p">)</span>
 <a id="__codelineno-14-15" name="__codelineno-14-15"></a>
 <a id="__codelineno-14-16" name="__codelineno-14-16"></a><span class="c1"># Time evolution, b-value and video</span>
-<a id="__codelineno-14-17" name="__codelineno-14-17"></a><span class="n">stats_file</span> <span class="o">=</span> <span class="s2">&quot;./andorra/configs/stats_config.ini&quot;</span>
+<a id="__codelineno-14-17" name="__codelineno-14-17"></a><span class="n">stats_file</span> <span class="o">=</span> <span class="s2">"./andorra/configs/stats_config.ini"</span>
 <a id="__codelineno-14-18" name="__codelineno-14-18"></a><span class="n">cs</span> <span class="o">=</span> <span class="n">CatalogStats</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span> <span class="n">StatsConfig</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">stats_file</span><span class="p">),</span>
-<a id="__codelineno-14-19" name="__codelineno-14-19"></a>                  <span class="n">map_config</span><span class="o">=</span><span class="n">MapConfig</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">stats_file</span><span class="p">,</span> <span class="n">other_sections</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;Stats&quot;</span><span class="p">,</span> <span class="s2">&quot;Video&quot;</span><span class="p">)))</span>
+<a id="__codelineno-14-19" name="__codelineno-14-19"></a>                  <span class="n">map_config</span><span class="o">=</span><span class="n">MapConfig</span><span class="o">.</span><span class="n">from_file</span><span class="p">(</span><span class="n">stats_file</span><span class="p">,</span> <span class="n">other_sections</span><span class="o">=</span><span class="p">(</span><span class="s2">"Stats"</span><span class="p">,</span> <span class="s2">"Video"</span><span class="p">)))</span>
 <a id="__codelineno-14-20" name="__codelineno-14-20"></a><span class="n">cs</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
-<a id="__codelineno-14-21" name="__codelineno-14-21"></a><span class="n">cs</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">&quot;./andorra/figures/statistics.png&quot;</span><span class="p">)</span>
-<a id="__codelineno-14-22" name="__codelineno-14-22"></a><span class="nb">print</span><span class="p">(</span><span class="n">cs</span><span class="o">.</span><span class="n">bvalues</span><span class="p">[[</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="s2">&quot;error&quot;</span><span class="p">,</span> <span class="s2">&quot;mc&quot;</span><span class="p">,</span> <span class="s2">&quot;n&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
-<a id="__codelineno-14-23" name="__codelineno-14-23"></a><span class="n">cs</span><span class="o">.</span><span class="n">video</span><span class="p">(</span><span class="s2">&quot;./andorra/figures/evolution.mp4&quot;</span><span class="p">,</span> <span class="n">inventory</span><span class="o">=</span><span class="n">inventory</span><span class="p">)</span>
+<a id="__codelineno-14-21" name="__codelineno-14-21"></a><span class="n">cs</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"./andorra/figures/statistics.png"</span><span class="p">)</span>
+<a id="__codelineno-14-22" name="__codelineno-14-22"></a><span class="nb">print</span><span class="p">(</span><span class="n">cs</span><span class="o">.</span><span class="n">bvalues</span><span class="p">[[</span><span class="s2">"time"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"mc"</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">]]</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+<a id="__codelineno-14-23" name="__codelineno-14-23"></a><span class="n">cs</span><span class="o">.</span><span class="n">video</span><span class="p">(</span><span class="s2">"./andorra/figures/evolution.mp4"</span><span class="p">,</span> <span class="n">inventory</span><span class="o">=</span><span class="n">inventory</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="bash-script">Bash script</h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="ch">#!/bin/bash</span>
@@ -3013,10 +3150,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       
