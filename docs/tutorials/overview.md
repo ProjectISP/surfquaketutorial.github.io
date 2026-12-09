@@ -2,7 +2,9 @@
 
 The Tutorial Book is a guided tour of surfquake with real data. Every tutorial uses the command line (and, at the end, Python and a bash script) to solve one problem, step by step, and explains what the results mean and how to judge them. The tutorials build on each other: the first ones teach the tools that all the others use (projects, config files, the interactive plot), and the event-analysis tutorials form a single chain, where the output of one tutorial is the input of the next one.
 
-This page shows how the tutorials fit together, which data each one uses, and which order to follow.
+This page shows how the tutorials fit together, which data each one uses, and which order to follow. 
+
+All the data are in the [test_surfquake repository](https://github.com/rcabdia/test_surfquake){: target="_blank" rel="noopener noreferrer" }.. Each tutorial says which folders to download.
 
 ---
 
@@ -60,6 +62,18 @@ This is a single chain, run on the same 90 minutes of the **Granada seismic sequ
 
 ---
 
+### 6. Receiver Functions
+
+![surfquake workflow](img/surfquake_workflow_rf.png)
+
+---
+
+### 7. Seismic Ambient Noise
+
+![surfquake workflow](img/surfquake_workflow_ant.png)
+
+---
+
 ## The tutorials
 
 | Topic | Main commands | Data |
@@ -80,35 +94,11 @@ This is a single chain, run on the same 90 minutes of the **Granada seismic sequ
 | [Receiver Functions](rf_tutorial.md)  | `rf_*` | TRANSCORBE deployment |
 | [Ambient noise & Dispersion curves](ant_tutorial.md) | `ant_*` | USGS sations TUC, ANMO & WVT 01-01-2025 30-06-2025 |
 
-All the data are in the [test_surfquake repository](https://github.com/rcabdia/test_surfquake){: target="_blank" rel="noopener noreferrer" }. Each tutorial says which folders to download.
-
----
-
-## Which order should I follow?
-
-- **New to surfquake?** Start with Tutorials 1 and 1 (Part 2). They introduce the config files, the projects and the interactive plot, which are used everywhere else.
-- **Signal processing and continuous data:** Tutorial 1 (Part 3), the synthetic signals and Tutorial 2.
-- **Arrays and three-component stations:** Tutorial 3 (polarization), then beamforming, then cross-correlation, which uses the same ILAR data as beamforming.
-- **Earthquake analysis:** Tutorials 5 → 6 → 8 in this order, because each one uses the files of the previous one. Tutorial 7 can be read after 5 or after 6: it detects the same earthquakes from another point of view and compares the results with the associator.
-
-The event-analysis tutorials share one folder, `tutorial5`, which grows from tutorial to tutorial:
-
-```
---tutorial5
-    --data, metadata, configs, project    (Tutorial 5)
-    --picks                               (Tutorial 5: picks and polarities)
-    --associate                           (Tutorial 6: events)
-    --location                            (Tutorial 6: hypocentres)
-    --coincidence                         (Tutorial 7: detections)
-    --focmec, focmec_plots                (Tutorial 8: focal mechanisms)
-```
 
 ---
 
 ## Conventions
 
-- All the commands are run from the folder that contains the tutorial folder (`tutorial1`, `tutorial3`, `tutorial5`...).
 - Every command has its own help: `surfquake <command> -h`. `surfquake capabilities` lists all the commands.
 - Config files are created with `surfquake make_config` and edited by hand. The tutorials show the values used and explain why.
 - The figures in the tutorials come from the same commands. Your numbers can differ slightly with another version of surfquake or of its dependencies.
-- References follow the style: Lastname, First, et al. "Title." Journal Vol.Num (Year): pages.

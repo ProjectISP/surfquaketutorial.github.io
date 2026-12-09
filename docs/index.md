@@ -13,6 +13,21 @@ The signal processing toolbox is extended with a lage variety of numerical metho
 ---
 
 
+## <span style="color:darkcyan;"> **Cite surfQuake** </span>
+
+
+- [<span style="color:#5DADE2">*Seismological Research Letters paper*</span>](https://pubs.geoscienceworld.org/ssa/srl/article-abstract/doi/10.1785/0220240186/654285/surfQuake-A-New-Python-Toolbox-for-the-Workflow?redirectedFrom=fulltext)
+
+---
+
+## <span style="color:darkcyan;"> **Case of Study and Supporting Materials** </span>
+First: [<span style="color:#5DADE2;">Case of study</span>](https://github.com/rcabdia/test_surfquake), contains a full example of using surfQuake with core Library Python scripts, Core Library bash script and expected results. Of course you can try to run the example using the GUI.
+
+Second: [<span style="color:#5DADE2;">Earth Velocity models examples</span>](https://github.com/rcabdia/ProjectISP_3Dmodels). Event Location format and MTI format.
+
+---
+
+
 ## <span style="color:darkcyan;"> **Keeping Updated** </span>
 <!DOCTYPE html>
 <html lang="en">
@@ -107,7 +122,6 @@ The signal processing toolbox is extended with a lage variety of numerical metho
     <li class="sq-branch sq-branch--signal"><span class="sq-node">Signal Processing</span>
       <ul class="sq-leaves">
         <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/processing_overview/">Overview</a></li>
-        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/examples/">Examples</a></li>
         <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/trace_header_documentation/">Trace Header</a></li>
         <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/explore_data/">Data Availability</a></li>
         <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/scripts/">My Scripts</a></li>
@@ -156,29 +170,13 @@ The signal processing toolbox is extended with a lage variety of numerical metho
     <li class="sq-branch sq-branch--utils"><span class="sq-node">Utilities</span>
       <ul class="sq-leaves">
         <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/create_metadata/">Create Metadata</a></li>
-        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/manage_catalog/">Manage Catalog</a></li>
         <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/build_mti/">Build MTI Config</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/manage_catalog/">Manage Catalog</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/seismicity_plots/">Map &amp; Statistics</a></li>
       </ul></li>
   </ul>
 </div>
 
-
-
----
-
-
-
-## <span style="color:darkcyan;"> **Case of Study and Supporting Materials** </span>
-First: [<span style="color:#5DADE2;">Case of study</span>](https://github.com/rcabdia/test_surfquake), contains a full example of using surfQuake with core Library Python scripts, Core Library bash script and expected results. Of course you can try to run the example using the GUI.
-
-Second: [<span style="color:#5DADE2;">Earth Velocity models examples</span>](https://github.com/rcabdia/ProjectISP_3Dmodels). Event Location format and MTI format.
-
----
-
-## <span style="color:darkcyan;"> **Cite surfQuake** </span>
-
-
-- [<span style="color:#5DADE2">*Seismological Research Letters paper*</span>](https://pubs.geoscienceworld.org/ssa/srl/article-abstract/doi/10.1785/0220240186/654285/surfQuake-A-New-Python-Toolbox-for-the-Workflow?redirectedFrom=fulltext)
 
 
 ---
