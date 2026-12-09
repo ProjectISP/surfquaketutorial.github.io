@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1063,6 +1063,34 @@
     
   
     Focal Mechanism (MTI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/catalog_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Catalog
   
 
     
@@ -2525,6 +2553,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../manage_catalog/" class="md-nav__link">
         
   
@@ -2553,14 +2609,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../build_mti/" class="md-nav__link">
+      <a href="../seismicity_plots/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build MTI Config
+    Map & Statistics
   
 
     
@@ -2741,20 +2797,20 @@ RMS_THRESH [avarage ratio signal / noise]. If MIN_DIST and MAX_DIST automaticall
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">BayesianIsolaCore</span><span class="p">:</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">project</span><span class="p">:</span> <span class="n">SurfProject</span><span class="p">,</span> <span class="n">inventory_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>                 <span class="n">output_directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">save_plots</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">        </span><span class="sd">"""</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="sd">        :param project: SurfProject object</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="sd">        :param inventory_file: File to the metadata file</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="sd">        :param output_directory: Root path to the output directory where inversion results will be saved</span>
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="sd">        :param save_plots: if figures summarizing the results for each inversion are desired</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="sd">        """</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="sd">        &quot;&quot;&quot;</span>
 </code></pre></div></p>
 <h3 id="methods">Methods</h3>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/moment_tensor/sq_isola_tools/sq_bayesian_isola.py"><code>run_inversion</code></a>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># instance method</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">run_inversion</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">mti_config</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">MomentTensorInversionConfig</span><span class="p">],</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="sd">    This method should be to loop over config files and run the inversion.</span>
 <a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="sd">    Previously it is needed to load the project and metadata.</span>
 <a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
@@ -2764,16 +2820,16 @@ RMS_THRESH [avarage ratio signal / noise]. If MIN_DIST and MAX_DIST automaticall
 <a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
 <a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="sd">    Returns:</span>
 <a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="sd">    """</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="sd">    &quot;&quot;&quot;</span>
 </code></pre></div></p>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/moment_tensor/mti_parse.py"><code>read_isola_result</code></a>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">def</span><span class="w"> </span><span class="nf">read_isola_result</span><span class="p">(</span><span class="n">file</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MomentTensorResult</span><span class="p">:</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="sd">    Reads the ISOLA-ObsPy output inversion.json file.</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="sd">    :param file: The location of inversion.json from isola.</span>
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="sd">    :return: Dict</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="sd">    """</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="sd">    &quot;&quot;&quot;</span>
 </code></pre></div></p>
 <h3 id="example-using-library">Example using library</h3>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
@@ -2836,23 +2892,23 @@ RMS_THRESH [avarage ratio signal / noise]. If MIN_DIST and MAX_DIST automaticall
 <a id="__codelineno-8-9" name="__codelineno-8-9"></a>
 <a id="__codelineno-8-10" name="__codelineno-8-10"></a>    <span class="k">for</span> <span class="n">foldername</span><span class="p">,</span> <span class="n">subfolders</span><span class="p">,</span> <span class="n">filenames</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="n">root_folder</span><span class="p">):</span>
 <a id="__codelineno-8-11" name="__codelineno-8-11"></a>        <span class="k">for</span> <span class="n">filename</span> <span class="ow">in</span> <span class="n">filenames</span><span class="p">:</span>
-<a id="__codelineno-8-12" name="__codelineno-8-12"></a>            <span class="k">if</span> <span class="n">filename</span> <span class="o">==</span> <span class="s2">"iversion.json"</span><span class="p">:</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12"></a>            <span class="k">if</span> <span class="n">filename</span> <span class="o">==</span> <span class="s2">&quot;iversion.json&quot;</span><span class="p">:</span>
 <a id="__codelineno-8-13" name="__codelineno-8-13"></a>                <span class="n">iversion_json_files</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">foldername</span><span class="p">,</span> <span class="n">filename</span><span class="p">))</span>
 <a id="__codelineno-8-14" name="__codelineno-8-14"></a>
 <a id="__codelineno-8-15" name="__codelineno-8-15"></a>    <span class="k">return</span> <span class="n">iversion_json_files</span>
 <a id="__codelineno-8-16" name="__codelineno-8-16"></a>
-<a id="__codelineno-8-17" name="__codelineno-8-17"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
 <a id="__codelineno-8-18" name="__codelineno-8-18"></a>    <span class="n">cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>
-<a id="__codelineno-8-19" name="__codelineno-8-19"></a>    <span class="n">resource_root</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cwd</span><span class="p">,</span> <span class="s2">"mti"</span><span class="p">)</span>
-<a id="__codelineno-8-20" name="__codelineno-8-20"></a>    <span class="n">inventory_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">resource_root</span><span class="p">,</span> <span class="s2">"inventories"</span><span class="p">,</span> <span class="s2">"inv_surfquakecore.xml"</span><span class="p">)</span>
-<a id="__codelineno-8-21" name="__codelineno-8-21"></a>    <span class="n">data_dir_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">resource_root</span><span class="p">,</span> <span class="s2">"waveforms"</span><span class="p">)</span>
-<a id="__codelineno-8-22" name="__codelineno-8-22"></a>    <span class="n">path_to_project</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">resource_root</span><span class="p">,</span> <span class="s2">"project"</span><span class="p">)</span>
-<a id="__codelineno-8-23" name="__codelineno-8-23"></a>    <span class="n">path_to_configfiles</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">resource_root</span><span class="p">,</span> <span class="s2">"list_earthquakes"</span><span class="p">)</span>
-<a id="__codelineno-8-24" name="__codelineno-8-24"></a>    <span class="n">working_directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">resource_root</span><span class="p">,</span> <span class="s2">"working_directory"</span><span class="p">)</span>
-<a id="__codelineno-8-25" name="__codelineno-8-25"></a>    <span class="n">output_directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">resource_root</span><span class="p">,</span> <span class="s2">"output_directory"</span><span class="p">)</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19"></a>    <span class="n">resource_root</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cwd</span><span class="p">,</span> <span class="s2">&quot;mti&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20"></a>    <span class="n">inventory_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">resource_root</span><span class="p">,</span> <span class="s2">&quot;inventories&quot;</span><span class="p">,</span> <span class="s2">&quot;inv_surfquakecore.xml&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21"></a>    <span class="n">data_dir_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">resource_root</span><span class="p">,</span> <span class="s2">&quot;waveforms&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22"></a>    <span class="n">path_to_project</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">resource_root</span><span class="p">,</span> <span class="s2">&quot;project&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23"></a>    <span class="n">path_to_configfiles</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">resource_root</span><span class="p">,</span> <span class="s2">&quot;list_earthquakes&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-24" name="__codelineno-8-24"></a>    <span class="n">working_directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">resource_root</span><span class="p">,</span> <span class="s2">&quot;working_directory&quot;</span><span class="p">)</span>
+<a id="__codelineno-8-25" name="__codelineno-8-25"></a>    <span class="n">output_directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">resource_root</span><span class="p">,</span> <span class="s2">&quot;output_directory&quot;</span><span class="p">)</span>
 <a id="__codelineno-8-26" name="__codelineno-8-26"></a>
 <a id="__codelineno-8-27" name="__codelineno-8-27"></a>    <span class="c1"># Load the Project</span>
-<a id="__codelineno-8-28" name="__codelineno-8-28"></a>    <span class="n">project_name</span> <span class="o">=</span> <span class="s2">"mti_project.pkl"</span>
+<a id="__codelineno-8-28" name="__codelineno-8-28"></a>    <span class="n">project_name</span> <span class="o">=</span> <span class="s2">&quot;mti_project.pkl&quot;</span>
 <a id="__codelineno-8-29" name="__codelineno-8-29"></a>    <span class="n">path_to_project</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">path_to_project</span><span class="p">,</span> <span class="n">project_name</span><span class="p">)</span>
 <a id="__codelineno-8-30" name="__codelineno-8-30"></a>    <span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="p">(</span><span class="n">path_to_project</span><span class="p">)</span>
 <a id="__codelineno-8-31" name="__codelineno-8-31"></a>    <span class="n">sp</span><span class="o">.</span><span class="n">search_files</span><span class="p">(</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -2865,7 +2921,7 @@ RMS_THRESH [avarage ratio signal / noise]. If MIN_DIST and MAX_DIST automaticall
 <a id="__codelineno-8-38" name="__codelineno-8-38"></a>
 <a id="__codelineno-8-39" name="__codelineno-8-39"></a>    <span class="c1"># Run Inversion</span>
 <a id="__codelineno-8-40" name="__codelineno-8-40"></a>    <span class="n">bic</span><span class="o">.</span><span class="n">run_inversion</span><span class="p">(</span><span class="n">mti_config</span><span class="o">=</span><span class="n">path_to_configfiles</span><span class="p">)</span>
-<a id="__codelineno-8-41" name="__codelineno-8-41"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"Finished Inversion"</span><span class="p">)</span>
+<a id="__codelineno-8-41" name="__codelineno-8-41"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Finished Inversion&quot;</span><span class="p">)</span>
 <a id="__codelineno-8-42" name="__codelineno-8-42"></a>    <span class="n">iversion_json_files</span> <span class="o">=</span> <span class="n">list_files_with_iversion_json</span><span class="p">(</span><span class="n">output_directory</span><span class="p">)</span>
 <a id="__codelineno-8-43" name="__codelineno-8-43"></a>
 <a id="__codelineno-8-44" name="__codelineno-8-44"></a>    <span class="k">for</span> <span class="n">result_file</span> <span class="ow">in</span> <span class="n">iversion_json_files</span><span class="p">:</span>
@@ -2879,8 +2935,8 @@ RMS_THRESH [avarage ratio signal / noise]. If MIN_DIST and MAX_DIST automaticall
 <p>Alternatively, if you want you would prefer crate moment tensor config objects rather than point to a folder with .ini files. Then, crate objects like this:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">mti_configs</span> <span class="o">=</span> <span class="p">[]</span> <span class="c1"># Create an empty list to storage mti configurations</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">date_str</span> <span class="o">=</span> <span class="s2">"28/02/2022 02:07:59.433"</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">origin_date</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">date_str</span><span class="p">,</span> <span class="s1">'</span><span class="si">%d</span><span class="s1">/%m/%Y %H:%M:%S.</span><span class="si">%f</span><span class="s1">'</span><span class="p">)</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">date_str</span> <span class="o">=</span> <span class="s2">&quot;28/02/2022 02:07:59.433&quot;</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">origin_date</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">date_str</span><span class="p">,</span> <span class="s1">&#39;</span><span class="si">%d</span><span class="s1">/%m/%Y %H:%M:%S.</span><span class="si">%f</span><span class="s1">&#39;</span><span class="p">)</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># still implementing test</span>
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">mti_config1</span> <span class="o">=</span> <span class="n">MomentTensorInversionConfig</span><span class="p">(</span>
 <a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">origin_date</span><span class="o">=</span><span class="n">origin_date</span><span class="p">,</span>
@@ -2888,10 +2944,10 @@ RMS_THRESH [avarage ratio signal / noise]. If MIN_DIST and MAX_DIST automaticall
 <a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="n">longitude</span><span class="o">=</span><span class="mf">1.4505</span><span class="p">,</span>
 <a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="n">depth_km</span><span class="o">=</span><span class="mf">5.75</span><span class="p">,</span>
 <a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="n">magnitude</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="n">stations</span><span class="o">=</span><span class="p">[</span><span class="n">StationConfig</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"TEST1"</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="s2">"NNH"</span><span class="p">,</span> <span class="s2">"NNZ"</span><span class="p">,</span> <span class="s2">"NNE"</span><span class="p">]),</span> 
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="n">StationConfig</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"TEST2"</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="s2">"NNH"</span><span class="p">,</span> <span class="s2">"NNZ"</span><span class="p">,</span> <span class="s2">"NNE"</span><span class="p">])],</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="n">stations</span><span class="o">=</span><span class="p">[</span><span class="n">StationConfig</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;TEST1&quot;</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;NNH&quot;</span><span class="p">,</span> <span class="s2">&quot;NNZ&quot;</span><span class="p">,</span> <span class="s2">&quot;NNE&quot;</span><span class="p">]),</span> 
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="n">StationConfig</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">&quot;TEST2&quot;</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;NNH&quot;</span><span class="p">,</span> <span class="s2">&quot;NNZ&quot;</span><span class="p">,</span> <span class="s2">&quot;NNE&quot;</span><span class="p">])],</span>
 <a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    <span class="n">inversion_parameters</span><span class="o">=</span><span class="n">InversionParameters</span><span class="p">(</span>
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>        <span class="n">earth_model_file</span><span class="o">=</span><span class="s2">"earthmodel/Iberia.txt"</span><span class="p">,</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>        <span class="n">earth_model_file</span><span class="o">=</span><span class="s2">&quot;earthmodel/Iberia.txt&quot;</span><span class="p">,</span>
 <a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>        <span class="n">location_unc</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
 <a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>        <span class="n">time_unc</span><span class="o">=</span><span class="mf">.2</span><span class="p">,</span>
 <a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>        <span class="n">depth_unc</span><span class="o">=</span><span class="mf">3.</span><span class="p">,</span>
@@ -2899,7 +2955,7 @@ RMS_THRESH [avarage ratio signal / noise]. If MIN_DIST and MAX_DIST automaticall
 <a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>        <span class="n">rupture_velocity</span><span class="o">=</span><span class="mf">2500.</span><span class="p">,</span>
 <a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>        <span class="n">min_dist</span><span class="o">=</span><span class="mf">10.</span><span class="p">,</span>
 <a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>        <span class="n">max_dist</span><span class="o">=</span><span class="mf">300.</span><span class="p">,</span>
-<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>        <span class="n">source_type</span><span class="o">=</span><span class="s1">'PointSource'</span>
+<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>        <span class="n">source_type</span><span class="o">=</span><span class="s1">&#39;PointSource&#39;</span>
 <a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>    <span class="p">),</span>
 <a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a><span class="p">)</span>
 <a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a>
@@ -3012,10 +3068,10 @@ RMS_THRESH [avarage ratio signal / noise]. If MIN_DIST and MAX_DIST automaticall
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1063,6 +1063,34 @@
     
   
     Focal Mechanism (MTI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/catalog_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Catalog
   
 
     
@@ -2469,6 +2497,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../manage_catalog/" class="md-nav__link">
         
   
@@ -2497,14 +2553,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../build_mti/" class="md-nav__link">
+      <a href="../seismicity_plots/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build MTI Config
+    Map & Statistics
   
 
     
@@ -2598,8 +2654,8 @@
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">            </span>--picking_file<span class="w">            </span><span class="o">[</span>OPTIONAL<span class="o">]</span><span class="w"> </span>If<span class="w"> </span><span class="nb">set</span><span class="w"> </span>a<span class="w"> </span>picking<span class="w"> </span>file,<span class="w"> </span>this<span class="w"> </span>will<span class="w"> </span>be<span class="w"> </span>separated<span class="w"> </span>accoring<span class="w"> </span>to<span class="w"> </span>found<span class="w"> </span>events<span class="w"> </span>inside<span class="w"> </span>cluster
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
 <a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>Usage<span class="w"> </span>Example:
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">            </span>&gt;<span class="w"> </span>surfquake<span class="w"> </span>trigg<span class="w"> </span>-p<span class="w"> </span>./project.pkl<span class="w">  </span>-c<span class="w"> </span>config.yaml<span class="w"> </span>-o<span class="w"> </span>./output_folder<span class="w"> </span>-ch<span class="w"> </span><span class="s2">"HHZ"</span><span class="w"> </span>--min_date<span class="w"> </span><span class="s2">"2024-01-01 00:00:00"</span><span class="w"> </span>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">            </span>--max_date<span class="w"> </span><span class="s2">"2024-01-04 00:00:00"</span><span class="w"> </span>--span_seconds<span class="w">  </span><span class="m">86400</span><span class="w"> </span>--picking_file<span class="w"> </span>./pick.txt<span class="w"> </span>--plot
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">            </span>&gt;<span class="w"> </span>surfquake<span class="w"> </span>trigg<span class="w"> </span>-p<span class="w"> </span>./project.pkl<span class="w">  </span>-c<span class="w"> </span>config.yaml<span class="w"> </span>-o<span class="w"> </span>./output_folder<span class="w"> </span>-ch<span class="w"> </span><span class="s2">&quot;HHZ&quot;</span><span class="w"> </span>--min_date<span class="w"> </span><span class="s2">&quot;2024-01-01 00:00:00&quot;</span><span class="w"> </span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">            </span>--max_date<span class="w"> </span><span class="s2">&quot;2024-01-04 00:00:00&quot;</span><span class="w"> </span>--span_seconds<span class="w">  </span><span class="m">86400</span><span class="w"> </span>--picking_file<span class="w"> </span>./pick.txt<span class="w"> </span>--plot
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
 <a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">            </span>&gt;<span class="w"> </span>surfquake<span class="w"> </span>trigg<span class="w"> </span>-h<span class="w"> </span><span class="c1"># request help</span>
 </code></pre></div>
@@ -2624,7 +2680,7 @@
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">projects</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">coincidence_config</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">CoincidenceConfig</span><span class="p">],</span> <span class="n">picking_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>                 <span class="n">output_folder</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">        </span><span class="sd">"""</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="sd">        Attributes:</span>
@@ -2636,7 +2692,7 @@
 <a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
 <a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="sd">        Methods:</span>
 <a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="sd">        - optimized_project_processing(self)</span>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="sd">        """</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="sd">        &quot;&quot;&quot;</span>
 </code></pre></div>
 <h2 id="examples-scripts"><span style="color:darkcyan;"> <strong>Examples Scripts</strong> </span></h2>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
@@ -2721,26 +2777,26 @@
 <a id="__codelineno-5-5" name="__codelineno-5-5"></a>
 <a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="k">def</span><span class="w"> </span><span class="nf">parse_datetime</span><span class="p">(</span><span class="n">dt_str</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">datetime</span><span class="p">:</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7"></a>    <span class="c1"># try with microseconds, fall back if not present</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8"></a>    <span class="k">for</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S.</span><span class="si">%f</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S"</span><span class="p">):</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a>    <span class="k">for</span> <span class="n">fmt</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S.</span><span class="si">%f</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot;%Y-%m-</span><span class="si">%d</span><span class="s2"> %H:%M:%S&quot;</span><span class="p">):</span>
 <a id="__codelineno-5-9" name="__codelineno-5-9"></a>        <span class="k">try</span><span class="p">:</span>
 <a id="__codelineno-5-10" name="__codelineno-5-10"></a>            <span class="k">return</span> <span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">dt_str</span><span class="p">,</span> <span class="n">fmt</span><span class="p">)</span>
 <a id="__codelineno-5-11" name="__codelineno-5-11"></a>        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
 <a id="__codelineno-5-12" name="__codelineno-5-12"></a>            <span class="k">continue</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13"></a>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Date string not in expected format: </span><span class="si">{</span><span class="n">dt_str</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a>    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Date string not in expected format: </span><span class="si">{</span><span class="n">dt_str</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <a id="__codelineno-5-14" name="__codelineno-5-14"></a>
 <a id="__codelineno-5-15" name="__codelineno-5-15"></a><span class="k">def</span><span class="w"> </span><span class="nf">make_abs</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <a id="__codelineno-5-16" name="__codelineno-5-16"></a>    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">if</span> <span class="n">path</span> <span class="k">else</span> <span class="kc">None</span>
 <a id="__codelineno-5-17" name="__codelineno-5-17"></a>
 <a id="__codelineno-5-18" name="__codelineno-5-18"></a>
-<a id="__codelineno-5-19" name="__codelineno-5-19"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
 <a id="__codelineno-5-20" name="__codelineno-5-20"></a>
-<a id="__codelineno-5-21" name="__codelineno-5-21"></a>    <span class="n">project_file</span> <span class="o">=</span> <span class="s2">"./project.pkl"</span>
-<a id="__codelineno-5-22" name="__codelineno-5-22"></a>    <span class="n">config_file</span> <span class="o">=</span> <span class="s2">"./config.ini"</span>
-<a id="__codelineno-5-23" name="__codelineno-5-23"></a>    <span class="n">picking_file</span> <span class="o">=</span> <span class="s2">"./nll_picks.txt"</span> <span class="c1"># output of surfquake pick or surfquake polarity</span>
-<a id="__codelineno-5-24" name="__codelineno-5-24"></a>    <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">"./"</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21"></a>    <span class="n">project_file</span> <span class="o">=</span> <span class="s2">&quot;./project.pkl&quot;</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22"></a>    <span class="n">config_file</span> <span class="o">=</span> <span class="s2">&quot;./config.ini&quot;</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23"></a>    <span class="n">picking_file</span> <span class="o">=</span> <span class="s2">&quot;./nll_picks.txt&quot;</span> <span class="c1"># output of surfquake pick or surfquake polarity</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24"></a>    <span class="n">output_folder</span> <span class="o">=</span> <span class="s2">&quot;./&quot;</span>
 <a id="__codelineno-5-25" name="__codelineno-5-25"></a>
 <a id="__codelineno-5-26" name="__codelineno-5-26"></a>    <span class="n">net</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-5-27" name="__codelineno-5-27"></a>    <span class="n">channel</span> <span class="o">=</span> <span class="s2">"HHZ|BHZ"</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27"></a>    <span class="n">channel</span> <span class="o">=</span> <span class="s2">&quot;HHZ|BHZ&quot;</span>
 <a id="__codelineno-5-28" name="__codelineno-5-28"></a>    <span class="n">station</span> <span class="o">=</span> <span class="kc">None</span>
 <a id="__codelineno-5-29" name="__codelineno-5-29"></a>    <span class="n">span_seconds</span> <span class="o">=</span> <span class="mi">86400</span> <span class="c1"># 1 day in seconds</span>
 <a id="__codelineno-5-30" name="__codelineno-5-30"></a>    <span class="n">min_date</span> <span class="o">=</span> <span class="kc">None</span> <span class="c1"># example 2024-01-01 00:00:00</span>
@@ -2752,20 +2808,20 @@
 <a id="__codelineno-5-36" name="__codelineno-5-36"></a>    <span class="c1"># --- Apply key filters ---</span>
 <a id="__codelineno-5-37" name="__codelineno-5-37"></a>    <span class="n">filters</span> <span class="o">=</span> <span class="p">{}</span>
 <a id="__codelineno-5-38" name="__codelineno-5-38"></a>    <span class="k">if</span> <span class="n">net</span><span class="p">:</span>
-<a id="__codelineno-5-39" name="__codelineno-5-39"></a>        <span class="n">filters</span><span class="p">[</span><span class="s2">"net"</span><span class="p">]</span> <span class="o">=</span> <span class="n">net</span>
+<a id="__codelineno-5-39" name="__codelineno-5-39"></a>        <span class="n">filters</span><span class="p">[</span><span class="s2">&quot;net&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">net</span>
 <a id="__codelineno-5-40" name="__codelineno-5-40"></a>    <span class="k">if</span> <span class="n">station</span><span class="p">:</span>
-<a id="__codelineno-5-41" name="__codelineno-5-41"></a>        <span class="n">filters</span><span class="p">[</span><span class="s2">"station"</span><span class="p">]</span> <span class="o">=</span> <span class="n">station</span>
+<a id="__codelineno-5-41" name="__codelineno-5-41"></a>        <span class="n">filters</span><span class="p">[</span><span class="s2">&quot;station&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">station</span>
 <a id="__codelineno-5-42" name="__codelineno-5-42"></a>    <span class="k">if</span> <span class="n">channel</span><span class="p">:</span>
-<a id="__codelineno-5-43" name="__codelineno-5-43"></a>        <span class="n">filters</span><span class="p">[</span><span class="s2">"channel"</span><span class="p">]</span> <span class="o">=</span> <span class="n">channel</span>
+<a id="__codelineno-5-43" name="__codelineno-5-43"></a>        <span class="n">filters</span><span class="p">[</span><span class="s2">&quot;channel&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">channel</span>
 <a id="__codelineno-5-44" name="__codelineno-5-44"></a>    <span class="k">if</span> <span class="n">filters</span><span class="p">:</span>
-<a id="__codelineno-5-45" name="__codelineno-5-45"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[INFO] Filtering project by: </span><span class="si">{</span><span class="n">filters</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-5-45" name="__codelineno-5-45"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[INFO] Filtering project by: </span><span class="si">{</span><span class="n">filters</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <a id="__codelineno-5-46" name="__codelineno-5-46"></a>        <span class="n">sp</span><span class="o">.</span><span class="n">filter_project_keys</span><span class="p">(</span><span class="o">**</span><span class="n">filters</span><span class="p">)</span>
 <a id="__codelineno-5-47" name="__codelineno-5-47"></a>
 <a id="__codelineno-5-48" name="__codelineno-5-48"></a>
 <a id="__codelineno-5-49" name="__codelineno-5-49"></a>    <span class="c1"># --- Decide between time segment or split ---</span>
 <a id="__codelineno-5-50" name="__codelineno-5-50"></a>    <span class="n">info</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">get_project_basic_info</span><span class="p">()</span>
-<a id="__codelineno-5-51" name="__codelineno-5-51"></a>    <span class="n">min_date_info</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="s2">"Start"</span><span class="p">]</span>
-<a id="__codelineno-5-52" name="__codelineno-5-52"></a>    <span class="n">max_date_info</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="s2">"End"</span><span class="p">]</span>
+<a id="__codelineno-5-51" name="__codelineno-5-51"></a>    <span class="n">min_date_info</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="s2">&quot;Start&quot;</span><span class="p">]</span>
+<a id="__codelineno-5-52" name="__codelineno-5-52"></a>    <span class="n">max_date_info</span> <span class="o">=</span> <span class="n">info</span><span class="p">[</span><span class="s2">&quot;End&quot;</span><span class="p">]</span>
 <a id="__codelineno-5-53" name="__codelineno-5-53"></a>    <span class="n">dt1</span> <span class="o">=</span> <span class="n">parse_datetime</span><span class="p">(</span><span class="n">min_date_info</span><span class="p">)</span>
 <a id="__codelineno-5-54" name="__codelineno-5-54"></a>    <span class="n">dt2</span> <span class="o">=</span> <span class="n">parse_datetime</span><span class="p">(</span><span class="n">max_date_info</span><span class="p">)</span>
 <a id="__codelineno-5-55" name="__codelineno-5-55"></a>
@@ -2775,12 +2831,12 @@
 <a id="__codelineno-5-59" name="__codelineno-5-59"></a>        <span class="n">subprojects</span> <span class="o">=</span> <span class="p">[</span><span class="n">sp</span><span class="p">]</span>
 <a id="__codelineno-5-60" name="__codelineno-5-60"></a>
 <a id="__codelineno-5-61" name="__codelineno-5-61"></a>    <span class="k">else</span><span class="p">:</span>
-<a id="__codelineno-5-62" name="__codelineno-5-62"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[INFO] Splitting into subprojects every </span><span class="si">{</span><span class="n">parsed_args</span><span class="o">.</span><span class="n">span_seconds</span><span class="si">}</span><span class="s2"> seconds"</span><span class="p">)</span>
+<a id="__codelineno-5-62" name="__codelineno-5-62"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[INFO] Splitting into subprojects every </span><span class="si">{</span><span class="n">parsed_args</span><span class="o">.</span><span class="n">span_seconds</span><span class="si">}</span><span class="s2"> seconds&quot;</span><span class="p">)</span>
 <a id="__codelineno-5-63" name="__codelineno-5-63"></a>        <span class="n">subprojects</span> <span class="o">=</span> <span class="n">sp</span><span class="o">.</span><span class="n">split_by_time_spans</span><span class="p">(</span>
 <a id="__codelineno-5-64" name="__codelineno-5-64"></a>            <span class="n">span_seconds</span><span class="o">=</span><span class="n">span_seconds</span><span class="p">,</span>
 <a id="__codelineno-5-65" name="__codelineno-5-65"></a>            <span class="n">min_date</span><span class="o">=</span><span class="n">min_date</span><span class="p">,</span>
 <a id="__codelineno-5-66" name="__codelineno-5-66"></a>            <span class="n">max_date</span><span class="o">=</span><span class="n">max_date</span><span class="p">,</span>
-<a id="__codelineno-5-67" name="__codelineno-5-67"></a>            <span class="n">file_selection_mode</span><span class="o">=</span><span class="s2">"overlap_threshold"</span><span class="p">,</span>
+<a id="__codelineno-5-67" name="__codelineno-5-67"></a>            <span class="n">file_selection_mode</span><span class="o">=</span><span class="s2">&quot;overlap_threshold&quot;</span><span class="p">,</span>
 <a id="__codelineno-5-68" name="__codelineno-5-68"></a>            <span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-5-69" name="__codelineno-5-69"></a>
 <a id="__codelineno-5-70" name="__codelineno-5-70"></a>    <span class="n">config_file</span> <span class="o">=</span> <span class="n">make_abs</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
@@ -2880,10 +2936,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

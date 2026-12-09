@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1234,6 +1234,34 @@
     
   
     Focal Mechanism (MTI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalog_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Catalog
   
 
     
@@ -2523,6 +2551,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../manage_catalog/" class="md-nav__link">
         
   
@@ -2551,14 +2607,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../build_mti/" class="md-nav__link">
+      <a href="../../seismicity_plots/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build MTI Config
+    Map & Statistics
   
 
     
@@ -2741,7 +2797,7 @@
 <span class="normal"><a href="#__codelineno-1-70">70</a></span>
 <span class="normal"><a href="#__codelineno-1-71">71</a></span>
 <span class="normal"><a href="#__codelineno-1-72">72</a></span>
-<span class="normal"><a href="#__codelineno-1-73">73</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="sd">"""</span>
+<span class="normal"><a href="#__codelineno-1-73">73</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="sd">&quot;&quot;&quot;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="sd">download_iu.py - Download continuous data of IU stations in daily MiniSEED files,</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="sd">together with the StationXML metadata (including the instrument response).</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4"></a>
@@ -2749,7 +2805,7 @@
 <a id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="sd">    python download_iu.py</span>
 <a id="__codelineno-1-7" name="__codelineno-1-7"></a>
 <a id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="sd">Edit the parameters below to change the stations, the channels or the days.</span>
-<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="sd">"""</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="sd">&quot;&quot;&quot;</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10"></a>
 <a id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <a id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="kn">from</span><span class="w"> </span><span class="nn">obspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTCDateTime</span>
@@ -2757,16 +2813,16 @@
 <a id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="kn">from</span><span class="w"> </span><span class="nn">obspy.clients.fdsn.header</span><span class="w"> </span><span class="kn">import</span> <span class="n">FDSNNoDataException</span>
 <a id="__codelineno-1-15" name="__codelineno-1-15"></a>
 <a id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="c1"># ---------------------------------------------------------------- parameters</span>
-<a id="__codelineno-1-17" name="__codelineno-1-17"></a><span class="n">DATA_CENTER</span> <span class="o">=</span> <span class="s2">"IRIS"</span>          <span class="c1"># FDSN data center (with recent ObsPy you can also use "EARTHSCOPE")</span>
-<a id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="n">NETWORK</span> <span class="o">=</span> <span class="s2">"IU"</span>                <span class="c1"># Global Seismographic Network (IRIS/USGS)</span>
-<a id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="n">STATIONS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"ANMO"</span><span class="p">,</span> <span class="s2">"HRV"</span><span class="p">,</span> <span class="s2">"KONO"</span><span class="p">,</span> <span class="s2">"PAB"</span><span class="p">,</span> <span class="s2">"TATO"</span><span class="p">]</span>
-<a id="__codelineno-1-20" name="__codelineno-1-20"></a><span class="n">LOCATION</span> <span class="o">=</span> <span class="s2">"00"</span>               <span class="c1"># primary broadband sensor</span>
-<a id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="n">CHANNEL</span> <span class="o">=</span> <span class="s2">"BH?"</span>               <span class="c1"># broadband, high gain, three components (use "BHZ" for a faster download)</span>
-<a id="__codelineno-1-22" name="__codelineno-1-22"></a><span class="n">START</span> <span class="o">=</span> <span class="n">UTCDateTime</span><span class="p">(</span><span class="s2">"2024-01-01"</span><span class="p">)</span>   <span class="c1"># first day (00:00:00 UTC)</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17"></a><span class="n">DATA_CENTER</span> <span class="o">=</span> <span class="s2">&quot;IRIS&quot;</span>          <span class="c1"># FDSN data center (with recent ObsPy you can also use &quot;EARTHSCOPE&quot;)</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="n">NETWORK</span> <span class="o">=</span> <span class="s2">&quot;IU&quot;</span>                <span class="c1"># Global Seismographic Network (IRIS/USGS)</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="n">STATIONS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;ANMO&quot;</span><span class="p">,</span> <span class="s2">&quot;HRV&quot;</span><span class="p">,</span> <span class="s2">&quot;KONO&quot;</span><span class="p">,</span> <span class="s2">&quot;PAB&quot;</span><span class="p">,</span> <span class="s2">&quot;TATO&quot;</span><span class="p">]</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20"></a><span class="n">LOCATION</span> <span class="o">=</span> <span class="s2">&quot;00&quot;</span>               <span class="c1"># primary broadband sensor</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="n">CHANNEL</span> <span class="o">=</span> <span class="s2">&quot;BH?&quot;</span>               <span class="c1"># broadband, high gain, three components (use &quot;BHZ&quot; for a faster download)</span>
+<a id="__codelineno-1-22" name="__codelineno-1-22"></a><span class="n">START</span> <span class="o">=</span> <span class="n">UTCDateTime</span><span class="p">(</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">)</span>   <span class="c1"># first day (00:00:00 UTC)</span>
 <a id="__codelineno-1-23" name="__codelineno-1-23"></a><span class="n">NDAYS</span> <span class="o">=</span> <span class="mi">3</span>                     <span class="c1"># number of days</span>
 <a id="__codelineno-1-24" name="__codelineno-1-24"></a>
-<a id="__codelineno-1-25" name="__codelineno-1-25"></a><span class="n">OUT_DATA</span> <span class="o">=</span> <span class="s2">"./tutorial_daily/data"</span>
-<a id="__codelineno-1-26" name="__codelineno-1-26"></a><span class="n">OUT_META</span> <span class="o">=</span> <span class="s2">"./tutorial_daily/metadata"</span>
+<a id="__codelineno-1-25" name="__codelineno-1-25"></a><span class="n">OUT_DATA</span> <span class="o">=</span> <span class="s2">&quot;./tutorial_daily/data&quot;</span>
+<a id="__codelineno-1-26" name="__codelineno-1-26"></a><span class="n">OUT_META</span> <span class="o">=</span> <span class="s2">&quot;./tutorial_daily/metadata&quot;</span>
 <a id="__codelineno-1-27" name="__codelineno-1-27"></a><span class="c1"># ---------------------------------------------------------------------------</span>
 <a id="__codelineno-1-28" name="__codelineno-1-28"></a>
 <a id="__codelineno-1-29" name="__codelineno-1-29"></a>
@@ -2777,12 +2833,12 @@
 <a id="__codelineno-1-34" name="__codelineno-1-34"></a>    <span class="n">end</span> <span class="o">=</span> <span class="n">START</span> <span class="o">+</span> <span class="n">NDAYS</span> <span class="o">*</span> <span class="mi">86400</span>
 <a id="__codelineno-1-35" name="__codelineno-1-35"></a>
 <a id="__codelineno-1-36" name="__codelineno-1-36"></a>    <span class="c1"># 1. Metadata with the instrument response</span>
-<a id="__codelineno-1-37" name="__codelineno-1-37"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[INFO] Downloading metadata of </span><span class="si">{</span><span class="n">NETWORK</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">STATIONS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<a id="__codelineno-1-38" name="__codelineno-1-38"></a>    <span class="n">inv</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_stations</span><span class="p">(</span><span class="n">network</span><span class="o">=</span><span class="n">NETWORK</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">STATIONS</span><span class="p">),</span> <span class="n">location</span><span class="o">=</span><span class="n">LOCATION</span><span class="p">,</span>
-<a id="__codelineno-1-39" name="__codelineno-1-39"></a>                              <span class="n">channel</span><span class="o">=</span><span class="n">CHANNEL</span><span class="p">,</span> <span class="n">starttime</span><span class="o">=</span><span class="n">START</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="n">end</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"response"</span><span class="p">)</span>
-<a id="__codelineno-1-40" name="__codelineno-1-40"></a>    <span class="n">meta_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">OUT_META</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">NETWORK</span><span class="si">}</span><span class="s2">_stations.xml"</span><span class="p">)</span>
-<a id="__codelineno-1-41" name="__codelineno-1-41"></a>    <span class="n">inv</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">meta_file</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"STATIONXML"</span><span class="p">)</span>
-<a id="__codelineno-1-42" name="__codelineno-1-42"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[INFO] Metadata saved to </span><span class="si">{</span><span class="n">meta_file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-37" name="__codelineno-1-37"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[INFO] Downloading metadata of </span><span class="si">{</span><span class="n">NETWORK</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">STATIONS</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-38" name="__codelineno-1-38"></a>    <span class="n">inv</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_stations</span><span class="p">(</span><span class="n">network</span><span class="o">=</span><span class="n">NETWORK</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">STATIONS</span><span class="p">),</span> <span class="n">location</span><span class="o">=</span><span class="n">LOCATION</span><span class="p">,</span>
+<a id="__codelineno-1-39" name="__codelineno-1-39"></a>                              <span class="n">channel</span><span class="o">=</span><span class="n">CHANNEL</span><span class="p">,</span> <span class="n">starttime</span><span class="o">=</span><span class="n">START</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="n">end</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">&quot;response&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-40" name="__codelineno-1-40"></a>    <span class="n">meta_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">OUT_META</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">NETWORK</span><span class="si">}</span><span class="s2">_stations.xml&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-41" name="__codelineno-1-41"></a>    <span class="n">inv</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">meta_file</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;STATIONXML&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-42" name="__codelineno-1-42"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[INFO] Metadata saved to </span><span class="si">{</span><span class="n">meta_file</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <a id="__codelineno-1-43" name="__codelineno-1-43"></a>
 <a id="__codelineno-1-44" name="__codelineno-1-44"></a>    <span class="c1"># 2. One file per channel and day: NET.STA.LOC.CHA.D.YEAR.JDAY</span>
 <a id="__codelineno-1-45" name="__codelineno-1-45"></a>    <span class="k">for</span> <span class="n">day</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">NDAYS</span><span class="p">):</span>
@@ -2792,27 +2848,27 @@
 <a id="__codelineno-1-49" name="__codelineno-1-49"></a>            <span class="k">try</span><span class="p">:</span>
 <a id="__codelineno-1-50" name="__codelineno-1-50"></a>                <span class="n">st</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_waveforms</span><span class="p">(</span><span class="n">NETWORK</span><span class="p">,</span> <span class="n">sta</span><span class="p">,</span> <span class="n">LOCATION</span><span class="p">,</span> <span class="n">CHANNEL</span><span class="p">,</span> <span class="n">t1</span><span class="p">,</span> <span class="n">t2</span><span class="p">)</span>
 <a id="__codelineno-1-51" name="__codelineno-1-51"></a>            <span class="k">except</span> <span class="n">FDSNNoDataException</span><span class="p">:</span>
-<a id="__codelineno-1-52" name="__codelineno-1-52"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[WARN] No data for </span><span class="si">{</span><span class="n">NETWORK</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">sta</span><span class="si">}</span><span class="s2"> on </span><span class="si">{</span><span class="n">t1</span><span class="o">.</span><span class="n">date</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-52" name="__codelineno-1-52"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[WARN] No data for </span><span class="si">{</span><span class="n">NETWORK</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">sta</span><span class="si">}</span><span class="s2"> on </span><span class="si">{</span><span class="n">t1</span><span class="o">.</span><span class="n">date</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <a id="__codelineno-1-53" name="__codelineno-1-53"></a>                <span class="k">continue</span>
 <a id="__codelineno-1-54" name="__codelineno-1-54"></a>            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-<a id="__codelineno-1-55" name="__codelineno-1-55"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[WARN] Download failed for </span><span class="si">{</span><span class="n">NETWORK</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">sta</span><span class="si">}</span><span class="s2"> on </span><span class="si">{</span><span class="n">t1</span><span class="o">.</span><span class="n">date</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="__codelineno-1-55" name="__codelineno-1-55"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[WARN] Download failed for </span><span class="si">{</span><span class="n">NETWORK</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">sta</span><span class="si">}</span><span class="s2"> on </span><span class="si">{</span><span class="n">t1</span><span class="o">.</span><span class="n">date</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 <a id="__codelineno-1-56" name="__codelineno-1-56"></a>                <span class="k">continue</span>
 <a id="__codelineno-1-57" name="__codelineno-1-57"></a>
 <a id="__codelineno-1-58" name="__codelineno-1-58"></a>            <span class="n">gaps</span> <span class="o">=</span> <span class="n">st</span><span class="o">.</span><span class="n">get_gaps</span><span class="p">()</span>
 <a id="__codelineno-1-59" name="__codelineno-1-59"></a>            <span class="k">if</span> <span class="n">gaps</span><span class="p">:</span>
-<a id="__codelineno-1-60" name="__codelineno-1-60"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[INFO] </span><span class="si">{</span><span class="n">NETWORK</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">sta</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">t1</span><span class="o">.</span><span class="n">date</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">gaps</span><span class="p">)</span><span class="si">}</span><span class="s2"> gap(s), filled by interpolation"</span><span class="p">)</span>
-<a id="__codelineno-1-61" name="__codelineno-1-61"></a>            <span class="n">st</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="s2">"interpolate"</span><span class="p">)</span>
+<a id="__codelineno-1-60" name="__codelineno-1-60"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[INFO] </span><span class="si">{</span><span class="n">NETWORK</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">sta</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">t1</span><span class="o">.</span><span class="n">date</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">gaps</span><span class="p">)</span><span class="si">}</span><span class="s2"> gap(s), filled by interpolation&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-61" name="__codelineno-1-61"></a>            <span class="n">st</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="s2">&quot;interpolate&quot;</span><span class="p">)</span>
 <a id="__codelineno-1-62" name="__codelineno-1-62"></a>            <span class="n">st</span><span class="o">.</span><span class="n">trim</span><span class="p">(</span><span class="n">t1</span><span class="p">,</span> <span class="n">t2</span> <span class="o">-</span> <span class="mf">1e-6</span><span class="p">,</span> <span class="n">nearest_sample</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>   <span class="c1"># exactly one day: [00:00, 24:00)</span>
 <a id="__codelineno-1-63" name="__codelineno-1-63"></a>
 <a id="__codelineno-1-64" name="__codelineno-1-64"></a>            <span class="k">for</span> <span class="n">tr</span> <span class="ow">in</span> <span class="n">st</span><span class="p">:</span>
-<a id="__codelineno-1-65" name="__codelineno-1-65"></a>                <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tr</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">.D.</span><span class="si">{</span><span class="n">t1</span><span class="o">.</span><span class="n">year</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">t1</span><span class="o">.</span><span class="n">julday</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">"</span>
-<a id="__codelineno-1-66" name="__codelineno-1-66"></a>                <span class="n">tr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">OUT_DATA</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"MSEED"</span><span class="p">)</span>
-<a id="__codelineno-1-67" name="__codelineno-1-67"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[INFO] </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">tr</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">npts</span><span class="si">}</span><span class="s2"> samples at </span><span class="si">{</span><span class="n">tr</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">sampling_rate</span><span class="si">}</span><span class="s2"> Hz"</span><span class="p">)</span>
+<a id="__codelineno-1-65" name="__codelineno-1-65"></a>                <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">tr</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">.D.</span><span class="si">{</span><span class="n">t1</span><span class="o">.</span><span class="n">year</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">t1</span><span class="o">.</span><span class="n">julday</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">&quot;</span>
+<a id="__codelineno-1-66" name="__codelineno-1-66"></a>                <span class="n">tr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">OUT_DATA</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;MSEED&quot;</span><span class="p">)</span>
+<a id="__codelineno-1-67" name="__codelineno-1-67"></a>                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;[INFO] </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">tr</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">npts</span><span class="si">}</span><span class="s2"> samples at </span><span class="si">{</span><span class="n">tr</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">sampling_rate</span><span class="si">}</span><span class="s2"> Hz&quot;</span><span class="p">)</span>
 <a id="__codelineno-1-68" name="__codelineno-1-68"></a>
-<a id="__codelineno-1-69" name="__codelineno-1-69"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"[INFO] Download complete"</span><span class="p">)</span>
+<a id="__codelineno-1-69" name="__codelineno-1-69"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;[INFO] Download complete&quot;</span><span class="p">)</span>
 <a id="__codelineno-1-70" name="__codelineno-1-70"></a>
 <a id="__codelineno-1-71" name="__codelineno-1-71"></a>
-<a id="__codelineno-1-72" name="__codelineno-1-72"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-1-72" name="__codelineno-1-72"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
 <a id="__codelineno-1-73" name="__codelineno-1-73"></a>    <span class="n">main</span><span class="p">()</span>
 </code></pre></div></td></tr></table></div>
 <p>What does it do?</p>
@@ -2869,19 +2925,19 @@ V(f) = \frac{C(f)}{I(f)}
 <p>Create the file <code>./tutorial_daily/configs/response_config.yaml</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">Analysis</span><span class="p">:</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">process_1</span><span class="p">:</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'rmean'</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">'linear'</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;rmean&#39;</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;linear&#39;</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">process_2</span><span class="p">:</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'taper'</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">'cosine'</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;taper&#39;</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;cosine&#39;</span>
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="nt">max_percentage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
 <a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">  </span><span class="nt">process_3</span><span class="p">:</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'remove_response'</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="nt">units</span><span class="p">:</span><span class="w"> </span><span class="s">'VEL'</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;remove_response&#39;</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="nt">units</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;VEL&#39;</span>
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="nt">water_level</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
 <a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="nt">pre_filt</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.002</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.004</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">8.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">10.0</span><span class="p p-Indicator">]</span>
 <a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">  </span><span class="nt">process_4</span><span class="p">:</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'resample'</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;resample&#39;</span>
 <a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">    </span><span class="nt">sampling_rate</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5.0</span>
 <a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">    </span><span class="nt">pre_filter</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">True</span>
 </code></pre></div>
@@ -2906,11 +2962,11 @@ V(f) = \frac{C(f)}{I(f)}
 <h2 id="step-6-process-one-day-interactively">Step 6: Process one day interactively</h2>
 <p><code>processing_daily</code> is designed for continuous data: it divides the project into <strong>time spans</strong> (one day by default, <code>--span_seconds 86400</code>), and for each span reads the files of all the stations, processes them and, optionally, plots and saves them. Only one day is in memory at a time.</p>
 <p>Create the plotting configuration:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>plotting_config<span class="w"> </span>-o<span class="w"> </span><span class="s2">"./tutorial_daily/configs"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>plotting_config<span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;./tutorial_daily/configs&quot;</span>
 </code></pre></div>
 <p>and set <code>traces_per_fig: 3</code> in it, so each page shows the three components of one station.</p>
 <p>Let's first check the processing on the first day:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>surfquake<span class="w"> </span>processing_daily<span class="w"> </span>-p<span class="w"> </span>./tutorial_daily/project/iu_raw<span class="w"> </span>-i<span class="w"> </span>./tutorial_daily/metadata/IU_stations.xml<span class="w"> </span>-c<span class="w"> </span>./tutorial_daily/configs/response_config.yaml<span class="w"> </span>--min_date<span class="w"> </span><span class="s2">"2024-01-01 00:00:00"</span><span class="w"> </span>--max_date<span class="w"> </span><span class="s2">"2024-01-02 00:00:00"</span><span class="w"> </span>--plot_config<span class="w"> </span>./tutorial_daily/configs/plotting_config.yaml<span class="w"> </span>-f
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>surfquake<span class="w"> </span>processing_daily<span class="w"> </span>-p<span class="w"> </span>./tutorial_daily/project/iu_raw<span class="w"> </span>-i<span class="w"> </span>./tutorial_daily/metadata/IU_stations.xml<span class="w"> </span>-c<span class="w"> </span>./tutorial_daily/configs/response_config.yaml<span class="w"> </span>--min_date<span class="w"> </span><span class="s2">&quot;2024-01-01 00:00:00&quot;</span><span class="w"> </span>--max_date<span class="w"> </span><span class="s2">&quot;2024-01-02 00:00:00&quot;</span><span class="w"> </span>--plot_config<span class="w"> </span>./tutorial_daily/configs/plotting_config.yaml<span class="w"> </span>-f
 </code></pre></div>
 <ul>
 <li><code>-p</code>: the project.</li>
@@ -2925,7 +2981,7 @@ V(f) = \frac{C(f)}{I(f)}
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>&gt;&gt; sp 0
 </code></pre></div>
 <p>Then, in another terminal, open the raw file of the same channel and plot its spectrum too:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">"./tutorial_daily/data/IU.PAB.00.BHZ.D.2024.001"</span><span class="w"> </span>-f
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;./tutorial_daily/data/IU.PAB.00.BHZ.D.2024.001&quot;</span><span class="w"> </span>-f
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>&gt;&gt; sp 0
 </code></pre></div>
@@ -2935,7 +2991,7 @@ V(f) = \frac{C(f)}{I(f)}
 <li>Between the corners of <code>pre_filt</code>, both spectra have the same shape, because the response of a broadband sensor is flat in velocity: removing it changes the units and the level, not the shape. The <strong>microseism peak</strong> (around 0.1–0.3 Hz) is clear in both.</li>
 </ul>
 <p>When you close the figure, surfquake asks what to do next:</p>
-<div class="highlight"><pre><span></span><code>[Prompt] Finished subproject 0. Type 'c' to continue, 'r' to reprocess this event, or 'e' to exit:
+<div class="highlight"><pre><span></span><code>[Prompt] Finished subproject 0. Type &#39;c&#39; to continue, &#39;r&#39; to reprocess this event, or &#39;e&#39; to exit:
 </code></pre></div>
 <ul>
 <li><code>c</code>: continue with the next span.</li>
@@ -2975,7 +3031,7 @@ IU.ANMO.00.BHZ - Writing processed data to ./tutorial_daily/processed/IU.ANMO.00
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>surfquake<span class="w"> </span>project<span class="w"> </span>-d<span class="w"> </span>./tutorial_daily/processed<span class="w"> </span>-s<span class="w"> </span>./tutorial_daily/project<span class="w"> </span>-n<span class="w"> </span>iu_vel_5hz
 </code></pre></div>
 <p>and look at the vertical components of the first day, now from the processed files:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">"./tutorial_daily/processed/*BHZ.D.2024.001.h5"</span><span class="w"> </span>--plot_config<span class="w"> </span>./tutorial_daily/configs/plotting_config.yaml<span class="w"> </span>-f
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;./tutorial_daily/processed/*BHZ.D.2024.001.h5&quot;</span><span class="w"> </span>--plot_config<span class="w"> </span>./tutorial_daily/configs/plotting_config.yaml<span class="w"> </span>-f
 </code></pre></div>
 <p>Check that:</p>
 <ul>
@@ -2989,7 +3045,7 @@ IU.ANMO.00.BHZ - Writing processed data to ./tutorial_daily/processed/IU.ANMO.00
 <p>Finally, the whole workflow in a <a href="https://projectisp.github.io/surfquaketutorial.github.io/bash_script/" rel="noopener noreferrer" target="_blank">bash script file</a>. Create a file named <code>run_daily.sh</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="ch">#!/bin/bash</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="c1"># Activate your conda environment</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">"</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">&quot;</span>
 <a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>conda<span class="w"> </span>activate<span class="w"> </span>surfquake<span class="w">  </span><span class="c1"># Replace with the name of your environment</span>
 <a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
 <a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="nv">BASE</span><span class="o">=</span>./tutorial_daily
@@ -3111,10 +3167,10 @@ IU.ANMO.00.BHZ - Writing processed data to ./tutorial_daily/processed/IU.ANMO.00
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

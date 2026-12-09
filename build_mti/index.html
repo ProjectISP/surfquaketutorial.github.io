@@ -11,15 +11,17 @@
         <link rel="canonical" href="https://github.com/rcabdia/SurfQuake/build_mti/">
       
       
-        <link rel="prev" href="../manage_catalog/">
+        <link rel="prev" href="../create_metadata/">
       
+      
+        <link rel="next" href="../manage_catalog/">
       
       
         
       
       
       <link rel="icon" href="../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -27,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1061,6 +1063,34 @@
     
   
     Focal Mechanism (MTI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/catalog_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Catalog
   
 
     
@@ -2350,34 +2380,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../manage_catalog/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Manage Catalog
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -2562,6 +2564,62 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manage_catalog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manage Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seismicity_plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Map & Statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2599,7 +2657,7 @@ The only thing you need is a previously crated catalog and a mti.ini files that 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>buildmticonfig<span class="w"> </span>-h
 </code></pre></div>
 <h4 id="run-build-mti-config-files-from-cli">Run Build MTI config files from CLI</h4>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>buildmticonfig<span class="w"> </span>--catalog_file_path<span class="w"> </span>/mti_config_test/catalog_obj.pkl<span class="w"> </span>--mti_config_template<span class="w"> </span>/mti_confis_test/template.ini<span class="w"> </span>--output_folder<span class="w"> </span>/mti_confis_test<span class="w"> </span>--starttime<span class="w"> </span><span class="s2">"30/09/2021, 00:00:00.0"</span><span class="w"> </span>--endtime<span class="w"> </span><span class="s2">"30/09/2022, 00:00:00.0"</span><span class="w"> </span>--lat_min<span class="w"> </span><span class="m">38</span>.0<span class="w"> </span>--lat_max<span class="w"> </span><span class="m">44</span>.0<span class="w"> </span>--lon_min<span class="w"> </span>-2.0<span class="w"> </span>--lon_max<span class="w"> </span><span class="m">4</span>.0<span class="w"> </span>--depth_min<span class="w"> </span>-3.0<span class="w"> </span>--depth_max<span class="w"> </span><span class="m">50</span><span class="w"> </span>--mag_min<span class="w"> </span><span class="m">3</span>.0<span class="w"> </span>--mag_max<span class="w"> </span><span class="m">4</span>.0
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>&gt;&gt;<span class="w"> </span>surfquake<span class="w"> </span>buildmticonfig<span class="w"> </span>--catalog_file_path<span class="w"> </span>/mti_config_test/catalog_obj.pkl<span class="w"> </span>--mti_config_template<span class="w"> </span>/mti_confis_test/template.ini<span class="w"> </span>--output_folder<span class="w"> </span>/mti_confis_test<span class="w"> </span>--starttime<span class="w"> </span><span class="s2">&quot;30/09/2021, 00:00:00.0&quot;</span><span class="w"> </span>--endtime<span class="w"> </span><span class="s2">&quot;30/09/2022, 00:00:00.0&quot;</span><span class="w"> </span>--lat_min<span class="w"> </span><span class="m">38</span>.0<span class="w"> </span>--lat_max<span class="w"> </span><span class="m">44</span>.0<span class="w"> </span>--lon_min<span class="w"> </span>-2.0<span class="w"> </span>--lon_max<span class="w"> </span><span class="m">4</span>.0<span class="w"> </span>--depth_min<span class="w"> </span>-3.0<span class="w"> </span>--depth_max<span class="w"> </span><span class="m">50</span><span class="w"> </span>--mag_min<span class="w"> </span><span class="m">3</span>.0<span class="w"> </span>--mag_max<span class="w"> </span><span class="m">4</span>.0
 </code></pre></div>
 <h3 id="build-mti-config-files-from-library"><span style="color:darkcyan;"><strong>Build MTI config files from Library</strong></span></h3>
 <h4 id="classes">Classes</h4>
@@ -2616,14 +2674,14 @@ The only thing you need is a previously crated catalog and a mti.ini files that 
 <a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">mti_template_configuration</span> <span class="o">=</span> <span class="p">(</span><span class="n">load_mti_configuration</span><span class="p">(</span><span class="n">mti_config</span><span class="p">),)</span>
 <a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
 <a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>        <span class="k">else</span><span class="p">:</span>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mti_config </span><span class="si">{</span><span class="n">mti_config</span><span class="si">}</span><span class="s2"> is not valid. It must be a valid .ini file for "</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>                             <span class="sa">f</span><span class="s2">"MomentTensorInversionConfig"</span><span class="p">)</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;mti_config </span><span class="si">{</span><span class="n">mti_config</span><span class="si">}</span><span class="s2"> is not valid. It must be a valid .ini file for &quot;</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>                             <span class="sa">f</span><span class="s2">&quot;MomentTensorInversionConfig&quot;</span><span class="p">)</span>
 </code></pre></div></p>
 <h4 id="methods">Methods</h4>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/moment_tensor/mti_parse.py"><code>write_mti_ini_file</code></a>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">write_mti_ini_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="sd">"""</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="sd">        starttime :str: starttime to filter the catalog in format %d/%m/%Y, %H:%M:%S.%f</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="sd">        endtime :str: endtime to filter the catalog in format %d/%m/%Y, %H:%M:%S.%f</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="sd">        lat_min:float</span>
@@ -2634,7 +2692,7 @@ The only thing you need is a previously crated catalog and a mti.ini files that 
 <a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="sd">        depth_max:float: km</span>
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="sd">        mag_min:float</span>
 <a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="sd">        mag_max:float</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="sd">        """</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="sd">        &quot;&quot;&quot;</span>
 </code></pre></div></p>
 <h3 id="examples-using-library">Examples using library</h3>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
@@ -2648,12 +2706,12 @@ The only thing you need is a previously crated catalog and a mti.ini files that 
 <span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
 <span class="normal"><a href="#__codelineno-5-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.moment_tensor.mti_parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">BuildMTIConfigs</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="n">catalog_path</span> <span class="o">=</span> <span class="s2">"/Users/admin/Desktop/all_andorra/catalog/catalog_obj.pkl"</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="n">output_path</span> <span class="o">=</span> <span class="s2">"/Users/admin/Desktop/all_andorra/mti_configs_created"</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="n">mti_template_path</span> <span class="o">=</span> <span class="s1">'/Users/admin/Desktop/all_andorra/mti_configs/mti_template.ini'</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="n">catalog_path</span> <span class="o">=</span> <span class="s2">&quot;/Users/admin/Desktop/all_andorra/catalog/catalog_obj.pkl&quot;</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="n">output_path</span> <span class="o">=</span> <span class="s2">&quot;/Users/admin/Desktop/all_andorra/mti_configs_created&quot;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="n">mti_template_path</span> <span class="o">=</span> <span class="s1">&#39;/Users/admin/Desktop/all_andorra/mti_configs/mti_template.ini&#39;</span>
 <a id="__codelineno-5-6" name="__codelineno-5-6"></a>
 <a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="n">bmc</span> <span class="o">=</span> <span class="n">BuildMTIConfigs</span><span class="p">(</span><span class="n">catalog_file_path</span><span class="o">=</span><span class="n">catalog_path</span><span class="p">,</span> <span class="n">mti_config</span><span class="o">=</span><span class="n">mti_template_path</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="n">output_path</span><span class="p">)</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="n">bmc</span><span class="o">.</span><span class="n">write_mti_ini_file</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">"01/01/2021, 00:00:00.0"</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">"30/10/2022, 00:00:00.0"</span><span class="p">,</span> <span class="n">lat_min</span><span class="o">=</span><span class="mf">40.0</span><span class="p">,</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="n">bmc</span><span class="o">.</span><span class="n">write_mti_ini_file</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">&quot;01/01/2021, 00:00:00.0&quot;</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">&quot;30/10/2022, 00:00:00.0&quot;</span><span class="p">,</span> <span class="n">lat_min</span><span class="o">=</span><span class="mf">40.0</span><span class="p">,</span>
 <a id="__codelineno-5-9" name="__codelineno-5-9"></a>                       <span class="n">lat_max</span><span class="o">=</span><span class="mf">44.0</span><span class="p">,</span> <span class="n">lon_min</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">lon_max</span><span class="o">=</span><span class="mf">4.2</span><span class="p">,</span> <span class="n">depth_min</span><span class="o">=-</span><span class="mi">10</span><span class="p">,</span> <span class="n">depth_max</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span>
 <a id="__codelineno-5-10" name="__codelineno-5-10"></a>                       <span class="n">mag_min</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">mag_max</span><span class="o">=</span><span class="mf">4.0</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
@@ -2746,10 +2804,10 @@ The only thing you need is a previously crated catalog and a mti.ini files that 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

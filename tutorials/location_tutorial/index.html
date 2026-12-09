@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1354,6 +1354,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../catalog_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../rf_tutorial/" class="md-nav__link">
         
   
@@ -2623,6 +2651,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../manage_catalog/" class="md-nav__link">
         
   
@@ -2651,14 +2707,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../build_mti/" class="md-nav__link">
+      <a href="../../seismicity_plots/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build MTI Config
+    Map & Statistics
   
 
     
@@ -3431,7 +3487,7 @@ PDF(\mathbf{x}) \propto \exp\left(-\frac{1}{2} \sum_i \frac{r_i^2}{\sigma_i^2}\r
 <a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>    --temp            NonLinLoc control files (useful to check the parameters)
 </code></pre></div>
 <p>The <code>.hyp</code> file is the complete description of one event. The first earthquake, <code>location.20210126.213633.grid0.loc.hyp</code>, starts with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>NLLOC ".../location.20210126.213633.grid0" "LOCATED" "Location completed."
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>NLLOC &quot;.../location.20210126.213633.grid0&quot; &quot;LOCATED&quot; &quot;Location completed.&quot;
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>GEOGRAPHIC  OT 2021 01 26  21 36 32.929264  Lat 37.180219 Long -3.701078 Depth 4.058594
 <a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>QUALITY  Pmax 0.111874 MFmin 0.507633 MFmax 16.0571 RMS 0.126006 Nphs 17 Gap 66.8921 Dist 7.30976 ...
 <a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>STATISTICS  ExpectX 88.574230 Y 88.978468 Z 2.977778  CovXX 0.174849 XY 0.00480035 XZ -0.270439 YY 0.255721 YZ 0.151968 ZZ 3.70839 ...
@@ -3558,26 +3614,26 @@ PDF(\mathbf{x}) \propto \exp\left(-\frac{1}{2} \sum_i \frac{r_i^2}{\sigma_i^2}\r
 <a id="__codelineno-22-2" name="__codelineno-22-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.real.real_core</span><span class="w"> </span><span class="kn">import</span> <span class="n">RealCore</span>
 <a id="__codelineno-22-3" name="__codelineno-22-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.earthquake_location.run_nll</span><span class="w"> </span><span class="kn">import</span> <span class="n">NllManager</span><span class="p">,</span> <span class="n">Nllcatalog</span>
 <a id="__codelineno-22-4" name="__codelineno-22-4"></a>
-<a id="__codelineno-22-5" name="__codelineno-22-5"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
-<a id="__codelineno-22-6" name="__codelineno-22-6"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">"./tutorial5"</span><span class="p">)</span>
-<a id="__codelineno-22-7" name="__codelineno-22-7"></a>    <span class="n">inventory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"metadata"</span><span class="p">,</span> <span class="s2">"ES_network.xml"</span><span class="p">)</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">&quot;./tutorial5&quot;</span><span class="p">)</span>
+<a id="__codelineno-22-7" name="__codelineno-22-7"></a>    <span class="n">inventory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;metadata&quot;</span><span class="p">,</span> <span class="s2">&quot;ES_network.xml&quot;</span><span class="p">)</span>
 <a id="__codelineno-22-8" name="__codelineno-22-8"></a>
 <a id="__codelineno-22-9" name="__codelineno-22-9"></a>    <span class="c1"># 1. Association: the picks folder contains the daily folder and nll_picks_polarities.txt</span>
 <a id="__codelineno-22-10" name="__codelineno-22-10"></a>    <span class="n">rc</span> <span class="o">=</span> <span class="n">RealCore</span><span class="p">(</span><span class="n">inventory</span><span class="p">,</span>
-<a id="__codelineno-22-11" name="__codelineno-22-11"></a>                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"configs"</span><span class="p">,</span> <span class="s2">"real_config.ini"</span><span class="p">),</span>
-<a id="__codelineno-22-12" name="__codelineno-22-12"></a>                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"picks"</span><span class="p">),</span>
-<a id="__codelineno-22-13" name="__codelineno-22-13"></a>                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"associate"</span><span class="p">,</span> <span class="s2">"work"</span><span class="p">),</span>
-<a id="__codelineno-22-14" name="__codelineno-22-14"></a>                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"associate"</span><span class="p">,</span> <span class="s2">"output"</span><span class="p">))</span>
+<a id="__codelineno-22-11" name="__codelineno-22-11"></a>                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;configs&quot;</span><span class="p">,</span> <span class="s2">&quot;real_config.ini&quot;</span><span class="p">),</span>
+<a id="__codelineno-22-12" name="__codelineno-22-12"></a>                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;picks&quot;</span><span class="p">),</span>
+<a id="__codelineno-22-13" name="__codelineno-22-13"></a>                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;associate&quot;</span><span class="p">,</span> <span class="s2">&quot;work&quot;</span><span class="p">),</span>
+<a id="__codelineno-22-14" name="__codelineno-22-14"></a>                  <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;associate&quot;</span><span class="p">,</span> <span class="s2">&quot;output&quot;</span><span class="p">))</span>
 <a id="__codelineno-22-15" name="__codelineno-22-15"></a>    <span class="n">rc</span><span class="o">.</span><span class="n">run_real</span><span class="p">()</span>
 <a id="__codelineno-22-16" name="__codelineno-22-16"></a>
 <a id="__codelineno-22-17" name="__codelineno-22-17"></a>    <span class="c1"># 2. Location with 5 iterations of station corrections</span>
-<a id="__codelineno-22-18" name="__codelineno-22-18"></a>    <span class="n">out</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">,</span> <span class="s2">"local_corr"</span><span class="p">)</span>
-<a id="__codelineno-22-19" name="__codelineno-22-19"></a>    <span class="n">nll_manager</span> <span class="o">=</span> <span class="n">NllManager</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"configs"</span><span class="p">,</span> <span class="s2">"nll_config.ini"</span><span class="p">),</span> <span class="n">inventory</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
+<a id="__codelineno-22-18" name="__codelineno-22-18"></a>    <span class="n">out</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;location&quot;</span><span class="p">,</span> <span class="s2">&quot;local_corr&quot;</span><span class="p">)</span>
+<a id="__codelineno-22-19" name="__codelineno-22-19"></a>    <span class="n">nll_manager</span> <span class="o">=</span> <span class="n">NllManager</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;configs&quot;</span><span class="p">,</span> <span class="s2">&quot;nll_config.ini&quot;</span><span class="p">),</span> <span class="n">inventory</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span>
 <a id="__codelineno-22-20" name="__codelineno-22-20"></a>    <span class="n">nll_manager</span><span class="o">.</span><span class="n">clean_output_folder</span><span class="p">()</span>
 <a id="__codelineno-22-21" name="__codelineno-22-21"></a>    <span class="n">nll_manager</span><span class="o">.</span><span class="n">vel_to_grid</span><span class="p">()</span>      <span class="c1"># velocity grids</span>
 <a id="__codelineno-22-22" name="__codelineno-22-22"></a>    <span class="n">nll_manager</span><span class="o">.</span><span class="n">grid_to_time</span><span class="p">()</span>     <span class="c1"># travel-time grids</span>
 <a id="__codelineno-22-23" name="__codelineno-22-23"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
-<a id="__codelineno-22-24" name="__codelineno-22-24"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">"Location iteration"</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-22-24" name="__codelineno-22-24"></a>        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Location iteration&quot;</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
 <a id="__codelineno-22-25" name="__codelineno-22-25"></a>        <span class="n">nll_manager</span><span class="o">.</span><span class="n">run_nlloc</span><span class="p">(</span><span class="n">num_iter</span><span class="o">=</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
 <a id="__codelineno-22-26" name="__codelineno-22-26"></a>
 <a id="__codelineno-22-27" name="__codelineno-22-27"></a>    <span class="c1"># 3. Summary of all the events</span>
@@ -3590,7 +3646,7 @@ PDF(\mathbf{x}) \propto \exp\left(-\frac{1}{2} \sum_i \frac{r_i^2}{\sigma_i^2}\r
 <p>The whole workflow from Tutorial 5 to here in one <a href="https://projectisp.github.io/surfquaketutorial.github.io/bash_script/" rel="noopener noreferrer" target="_blank">bash script file</a>. Create <code>run_location.sh</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="ch">#!/bin/bash</span>
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="c1"># Activate your conda environment</span>
-<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">"</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">&quot;</span>
 <a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>conda<span class="w"> </span>activate<span class="w"> </span>surfquake<span class="w">  </span><span class="c1"># Replace with the name of your environment</span>
 <a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>
 <a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="nv">BASE</span><span class="o">=</span>./tutorial5
@@ -3716,10 +3772,10 @@ PDF(\mathbf{x}) \propto \exp\left(-\frac{1}{2} \sum_i \frac{r_i^2}{\sigma_i^2}\r
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

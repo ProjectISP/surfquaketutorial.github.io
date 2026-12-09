@@ -14,14 +14,14 @@
         <link rel="prev" href="../source_tutorial/">
       
       
-        <link rel="next" href="../rf_tutorial/">
+        <link rel="next" href="../catalog_tutorial/">
       
       
         
       
       
       <link rel="icon" href="../../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1438,6 +1438,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../catalog_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../rf_tutorial/" class="md-nav__link">
         
   
@@ -2707,6 +2735,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../manage_catalog/" class="md-nav__link">
         
   
@@ -2735,14 +2791,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../build_mti/" class="md-nav__link">
+      <a href="../../seismicity_plots/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build MTI Config
+    Map & Statistics
   
 
     
@@ -2802,7 +2858,7 @@
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    --metadata
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        --ES_network.xml
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    --configs
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        --Iberia.dat                (new: Earth model for the Green's functions)
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        --Iberia.dat                (new: Earth model for the Green&#39;s functions)
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        --mti_template.ini          (new)
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        --mti                       (created by surfquake: one config file per event)
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    --project
@@ -3112,7 +3168,7 @@ M_w = \frac{2}{3}\left(\log_{10} M_0 - 9.1\right)
 </ul>
 <h3 id="generate-one-config-file-per-event">Generate one config file per event</h3>
 <p><code>buildmticonfig</code> selects the events of the catalog and writes a config file for each of them, with the origin and magnitude of the event and everything else from the template:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>surfquake<span class="w"> </span>buildmticonfig<span class="w"> </span>-c<span class="w"> </span>./tutorial5/catalog/catalog_obj.pkl<span class="w"> </span>-t<span class="w"> </span>./tutorial5/configs/mti_template.ini<span class="w"> </span>-o<span class="w"> </span>./tutorial5/configs/mti<span class="w"> </span>-s<span class="w"> </span><span class="s2">"26/01/2021, 21:00:00.0"</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"26/01/2021, 22:30:00.0"</span><span class="w"> </span>-l<span class="w"> </span><span class="m">36</span>.5<span class="w"> </span>-a<span class="w"> </span><span class="m">38</span>.0<span class="w"> </span>-d<span class="w"> </span>-4.5<span class="w"> </span>-k<span class="w"> </span>-3.0<span class="w"> </span>-w<span class="w"> </span>-5<span class="w"> </span>-f<span class="w"> </span><span class="m">30</span><span class="w"> </span>-g<span class="w"> </span><span class="m">3</span>.0<span class="w"> </span>-p<span class="w"> </span><span class="m">7</span>.0
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>surfquake<span class="w"> </span>buildmticonfig<span class="w"> </span>-c<span class="w"> </span>./tutorial5/catalog/catalog_obj.pkl<span class="w"> </span>-t<span class="w"> </span>./tutorial5/configs/mti_template.ini<span class="w"> </span>-o<span class="w"> </span>./tutorial5/configs/mti<span class="w"> </span>-s<span class="w"> </span><span class="s2">&quot;26/01/2021, 21:00:00.0&quot;</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;26/01/2021, 22:30:00.0&quot;</span><span class="w"> </span>-l<span class="w"> </span><span class="m">36</span>.5<span class="w"> </span>-a<span class="w"> </span><span class="m">38</span>.0<span class="w"> </span>-d<span class="w"> </span>-4.5<span class="w"> </span>-k<span class="w"> </span>-3.0<span class="w"> </span>-w<span class="w"> </span>-5<span class="w"> </span>-f<span class="w"> </span><span class="m">30</span><span class="w"> </span>-g<span class="w"> </span><span class="m">3</span>.0<span class="w"> </span>-p<span class="w"> </span><span class="m">7</span>.0
 </code></pre></div>
 <ul>
 <li><code>-c</code> the catalog, <code>-t</code> the template, <code>-o</code> the folder for the config files.</li>
@@ -3169,7 +3225,7 @@ M_w = \frac{2}{3}\left(\log_{10} M_0 - 9.1\right)
 <a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>        --uncertainty.png           mechanisms sampled from the posterior distribution
 <a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>        --noise.png, spectra.png    noise and spectra of the stations
 <a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>        --covariance_matrix.png     the covariance matrix
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        --green                     the Green's functions (--save_green)
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        --green                     the Green&#39;s functions (--save_green)
 <a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>    --26_01_2021_214418
 <a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>    --26_01_2021_215455
 <a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>    --summary_mti.txt               one line per event
@@ -3450,31 +3506,31 @@ M_w = \frac{2}{3}\left(\log_{10} M_0 - 9.1\right)
 <a id="__codelineno-17-4" name="__codelineno-17-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.moment_tensor.mti_parse</span><span class="w"> </span><span class="kn">import</span> <span class="n">BuildMTIConfigs</span><span class="p">,</span> <span class="n">WriteMTI</span><span class="p">,</span> <span class="n">read_isola_result</span>
 <a id="__codelineno-17-5" name="__codelineno-17-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.moment_tensor.sq_isola_tools.sq_bayesian_isola</span><span class="w"> </span><span class="kn">import</span> <span class="n">BayesianIsolaCore</span>
 <a id="__codelineno-17-6" name="__codelineno-17-6"></a>
-<a id="__codelineno-17-7" name="__codelineno-17-7"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
-<a id="__codelineno-17-8" name="__codelineno-17-8"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">"./tutorial5"</span><span class="p">)</span>
-<a id="__codelineno-17-9" name="__codelineno-17-9"></a>    <span class="n">loc_folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"location"</span><span class="p">,</span> <span class="s2">"local_corr"</span><span class="p">,</span> <span class="s2">"loc"</span><span class="p">)</span>
-<a id="__codelineno-17-10" name="__codelineno-17-10"></a>    <span class="n">source_summary</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="s2">"mechanism"</span><span class="p">,</span> <span class="s2">"source_summary.txt"</span><span class="p">)</span>
-<a id="__codelineno-17-11" name="__codelineno-17-11"></a>    <span class="n">inventory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"metadata"</span><span class="p">,</span> <span class="s2">"ES_network.xml"</span><span class="p">)</span>
-<a id="__codelineno-17-12" name="__codelineno-17-12"></a>    <span class="n">configs</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"configs"</span><span class="p">,</span> <span class="s2">"mti"</span><span class="p">)</span>
-<a id="__codelineno-17-13" name="__codelineno-17-13"></a>    <span class="n">output</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"mti"</span><span class="p">)</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8"></a>    <span class="n">base</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="s2">&quot;./tutorial5&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9"></a>    <span class="n">loc_folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;location&quot;</span><span class="p">,</span> <span class="s2">&quot;local_corr&quot;</span><span class="p">,</span> <span class="s2">&quot;loc&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10"></a>    <span class="n">source_summary</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;source&quot;</span><span class="p">,</span> <span class="s2">&quot;mechanism&quot;</span><span class="p">,</span> <span class="s2">&quot;source_summary.txt&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11"></a>    <span class="n">inventory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;metadata&quot;</span><span class="p">,</span> <span class="s2">&quot;ES_network.xml&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12"></a>    <span class="n">configs</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;configs&quot;</span><span class="p">,</span> <span class="s2">&quot;mti&quot;</span><span class="p">)</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13"></a>    <span class="n">output</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;mti&quot;</span><span class="p">)</span>
 <a id="__codelineno-17-14" name="__codelineno-17-14"></a>
 <a id="__codelineno-17-15" name="__codelineno-17-15"></a>    <span class="c1"># 1. Catalog from the locations and the source parameters</span>
-<a id="__codelineno-17-16" name="__codelineno-17-16"></a>    <span class="n">catalog_folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"catalog"</span><span class="p">)</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16"></a>    <span class="n">catalog_folder</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;catalog&quot;</span><span class="p">)</span>
 <a id="__codelineno-17-17" name="__codelineno-17-17"></a>    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">catalog_folder</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-17-18" name="__codelineno-17-18"></a>    <span class="n">BuildCatalog</span><span class="p">(</span><span class="n">loc_folder</span><span class="o">=</span><span class="n">loc_folder</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="n">catalog_folder</span><span class="p">,</span>
 <a id="__codelineno-17-19" name="__codelineno-17-19"></a>                 <span class="n">source_summary_file</span><span class="o">=</span><span class="n">source_summary</span><span class="p">)</span><span class="o">.</span><span class="n">build_catalog_loc</span><span class="p">()</span>
 <a id="__codelineno-17-20" name="__codelineno-17-20"></a>
 <a id="__codelineno-17-21" name="__codelineno-17-21"></a>    <span class="c1"># 2. One config file per event (ML &gt;= 3)</span>
 <a id="__codelineno-17-22" name="__codelineno-17-22"></a>    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">configs</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-17-23" name="__codelineno-17-23"></a>    <span class="n">bmc</span> <span class="o">=</span> <span class="n">BuildMTIConfigs</span><span class="p">(</span><span class="n">catalog_file_path</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">catalog_folder</span><span class="p">,</span> <span class="s2">"catalog_obj.pkl"</span><span class="p">),</span>
-<a id="__codelineno-17-24" name="__codelineno-17-24"></a>                          <span class="n">mti_config</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"configs"</span><span class="p">,</span> <span class="s2">"mti_template.ini"</span><span class="p">),</span>
+<a id="__codelineno-17-23" name="__codelineno-17-23"></a>    <span class="n">bmc</span> <span class="o">=</span> <span class="n">BuildMTIConfigs</span><span class="p">(</span><span class="n">catalog_file_path</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">catalog_folder</span><span class="p">,</span> <span class="s2">&quot;catalog_obj.pkl&quot;</span><span class="p">),</span>
+<a id="__codelineno-17-24" name="__codelineno-17-24"></a>                          <span class="n">mti_config</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;configs&quot;</span><span class="p">,</span> <span class="s2">&quot;mti_template.ini&quot;</span><span class="p">),</span>
 <a id="__codelineno-17-25" name="__codelineno-17-25"></a>                          <span class="n">output_path</span><span class="o">=</span><span class="n">configs</span><span class="p">)</span>
-<a id="__codelineno-17-26" name="__codelineno-17-26"></a>    <span class="n">bmc</span><span class="o">.</span><span class="n">write_mti_ini_file</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">"26/01/2021, 21:00:00.0"</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">"26/01/2021, 22:30:00.0"</span><span class="p">,</span>
+<a id="__codelineno-17-26" name="__codelineno-17-26"></a>    <span class="n">bmc</span><span class="o">.</span><span class="n">write_mti_ini_file</span><span class="p">(</span><span class="n">starttime</span><span class="o">=</span><span class="s2">&quot;26/01/2021, 21:00:00.0&quot;</span><span class="p">,</span> <span class="n">endtime</span><span class="o">=</span><span class="s2">&quot;26/01/2021, 22:30:00.0&quot;</span><span class="p">,</span>
 <a id="__codelineno-17-27" name="__codelineno-17-27"></a>                           <span class="n">lat_min</span><span class="o">=</span><span class="mf">36.5</span><span class="p">,</span> <span class="n">lat_max</span><span class="o">=</span><span class="mf">38.0</span><span class="p">,</span> <span class="n">lon_min</span><span class="o">=-</span><span class="mf">4.5</span><span class="p">,</span> <span class="n">lon_max</span><span class="o">=-</span><span class="mf">3.0</span><span class="p">,</span>
 <a id="__codelineno-17-28" name="__codelineno-17-28"></a>                           <span class="n">depth_min</span><span class="o">=-</span><span class="mf">5.0</span><span class="p">,</span> <span class="n">depth_max</span><span class="o">=</span><span class="mf">30.0</span><span class="p">,</span> <span class="n">mag_min</span><span class="o">=</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">mag_max</span><span class="o">=</span><span class="mf">7.0</span><span class="p">)</span>
 <a id="__codelineno-17-29" name="__codelineno-17-29"></a>
-<a id="__codelineno-17-30" name="__codelineno-17-30"></a>    <span class="c1"># 3. Inversion of all the events, saving the Green's functions</span>
-<a id="__codelineno-17-31" name="__codelineno-17-31"></a>    <span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"project"</span><span class="p">,</span> <span class="s2">"granada"</span><span class="p">))</span>
+<a id="__codelineno-17-30" name="__codelineno-17-30"></a>    <span class="c1"># 3. Inversion of all the events, saving the Green&#39;s functions</span>
+<a id="__codelineno-17-31" name="__codelineno-17-31"></a>    <span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;project&quot;</span><span class="p">,</span> <span class="s2">&quot;granada&quot;</span><span class="p">))</span>
 <a id="__codelineno-17-32" name="__codelineno-17-32"></a>    <span class="n">bic</span> <span class="o">=</span> <span class="n">BayesianIsolaCore</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="n">sp</span><span class="p">,</span> <span class="n">inventory_file</span><span class="o">=</span><span class="n">inventory</span><span class="p">,</span> <span class="n">output_directory</span><span class="o">=</span><span class="n">output</span><span class="p">,</span>
 <a id="__codelineno-17-33" name="__codelineno-17-33"></a>                            <span class="n">save_plots</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">save_green</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-17-34" name="__codelineno-17-34"></a>    <span class="n">bic</span><span class="o">.</span><span class="n">run_inversion</span><span class="p">(</span><span class="n">mti_config</span><span class="o">=</span><span class="n">configs</span><span class="p">)</span>
@@ -3482,18 +3538,18 @@ M_w = \frac{2}{3}\left(\log_{10} M_0 - 9.1\right)
 <a id="__codelineno-17-36" name="__codelineno-17-36"></a>    <span class="c1"># 4. Summary and results of every event</span>
 <a id="__codelineno-17-37" name="__codelineno-17-37"></a>    <span class="n">WriteMTI</span><span class="p">(</span><span class="n">output</span><span class="p">)</span><span class="o">.</span><span class="n">mti_summary</span><span class="p">()</span>
 <a id="__codelineno-17-38" name="__codelineno-17-38"></a>    <span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">output</span><span class="p">)):</span>
-<a id="__codelineno-17-39" name="__codelineno-17-39"></a>        <span class="n">result_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="n">event</span><span class="p">,</span> <span class="s2">"inversion.json"</span><span class="p">)</span>
+<a id="__codelineno-17-39" name="__codelineno-17-39"></a>        <span class="n">result_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="n">event</span><span class="p">,</span> <span class="s2">&quot;inversion.json&quot;</span><span class="p">)</span>
 <a id="__codelineno-17-40" name="__codelineno-17-40"></a>        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">result_file</span><span class="p">):</span>
 <a id="__codelineno-17-41" name="__codelineno-17-41"></a>            <span class="n">result</span> <span class="o">=</span> <span class="n">read_isola_result</span><span class="p">(</span><span class="n">result_file</span><span class="p">)</span>
-<a id="__codelineno-17-42" name="__codelineno-17-42"></a>            <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s2">"scalar"</span><span class="p">][</span><span class="s2">"mw"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"centroid"</span><span class="p">][</span><span class="s2">"vr"</span><span class="p">],</span>
-<a id="__codelineno-17-43" name="__codelineno-17-43"></a>                  <span class="n">result</span><span class="p">[</span><span class="s2">"scalar"</span><span class="p">][</span><span class="s2">"plane_1_strike"</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">"scalar"</span><span class="p">][</span><span class="s2">"plane_1_dip"</span><span class="p">],</span>
-<a id="__codelineno-17-44" name="__codelineno-17-44"></a>                  <span class="n">result</span><span class="p">[</span><span class="s2">"scalar"</span><span class="p">][</span><span class="s2">"plane_1_slip_rake"</span><span class="p">])</span>
+<a id="__codelineno-17-42" name="__codelineno-17-42"></a>            <span class="nb">print</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;scalar&quot;</span><span class="p">][</span><span class="s2">&quot;mw&quot;</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;centroid&quot;</span><span class="p">][</span><span class="s2">&quot;vr&quot;</span><span class="p">],</span>
+<a id="__codelineno-17-43" name="__codelineno-17-43"></a>                  <span class="n">result</span><span class="p">[</span><span class="s2">&quot;scalar&quot;</span><span class="p">][</span><span class="s2">&quot;plane_1_strike&quot;</span><span class="p">],</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;scalar&quot;</span><span class="p">][</span><span class="s2">&quot;plane_1_dip&quot;</span><span class="p">],</span>
+<a id="__codelineno-17-44" name="__codelineno-17-44"></a>                  <span class="n">result</span><span class="p">[</span><span class="s2">&quot;scalar&quot;</span><span class="p">][</span><span class="s2">&quot;plane_1_slip_rake&quot;</span><span class="p">])</span>
 <a id="__codelineno-17-45" name="__codelineno-17-45"></a>
 <a id="__codelineno-17-46" name="__codelineno-17-46"></a>    <span class="c1"># 5. Final catalog with the moment tensors</span>
-<a id="__codelineno-17-47" name="__codelineno-17-47"></a>    <span class="n">final</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">"catalog_final"</span><span class="p">)</span>
+<a id="__codelineno-17-47" name="__codelineno-17-47"></a>    <span class="n">final</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="s2">&quot;catalog_final&quot;</span><span class="p">)</span>
 <a id="__codelineno-17-48" name="__codelineno-17-48"></a>    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">final</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <a id="__codelineno-17-49" name="__codelineno-17-49"></a>    <span class="n">BuildCatalog</span><span class="p">(</span><span class="n">loc_folder</span><span class="o">=</span><span class="n">loc_folder</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="n">final</span><span class="p">,</span> <span class="n">source_summary_file</span><span class="o">=</span><span class="n">source_summary</span><span class="p">,</span>
-<a id="__codelineno-17-50" name="__codelineno-17-50"></a>                 <span class="n">mti_summary_file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="s2">"summary_mti.txt"</span><span class="p">))</span><span class="o">.</span><span class="n">build_catalog_loc</span><span class="p">()</span>
+<a id="__codelineno-17-50" name="__codelineno-17-50"></a>                 <span class="n">mti_summary_file</span><span class="o">=</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output</span><span class="p">,</span> <span class="s2">&quot;summary_mti.txt&quot;</span><span class="p">))</span><span class="o">.</span><span class="n">build_catalog_loc</span><span class="p">()</span>
 </code></pre></div></td></tr></table></div>
 <p><code>run_inversion</code> also accepts a single config file or a <code>MomentTensorInversionConfig</code> object (<a href="https://projectisp.github.io/surfquaketutorial.github.io/mti/" rel="noopener noreferrer" target="_blank">Moment Tensor Inversion</a>). To repeat the inversion with the saved Green's functions, create <code>BayesianIsolaCore</code> with <code>use_precalculated_Green=True</code> and the same output directory.</p>
 <hr />
@@ -3501,7 +3557,7 @@ M_w = \frac{2}{3}\left(\log_{10} M_0 - 9.1\right)
 <p>The whole event-analysis chain of the Tutorial Book, from the continuous data to the moment tensors, in one <a href="https://projectisp.github.io/surfquaketutorial.github.io/bash_script/" rel="noopener noreferrer" target="_blank">bash script file</a>. Create <code>run_mti.sh</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="ch">#!/bin/bash</span>
 <a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="c1"># Activate your conda environment</span>
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">"</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">&quot;</span>
 <a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>conda<span class="w"> </span>activate<span class="w"> </span>surfquake<span class="w">  </span><span class="c1"># Replace with the name of your environment</span>
 <a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
 <a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="nv">BASE</span><span class="o">=</span>./tutorial5
@@ -3523,7 +3579,7 @@ M_w = \frac{2}{3}\left(\log_{10} M_0 - 9.1\right)
 <a id="__codelineno-18-22" name="__codelineno-18-22" href="#__codelineno-18-22"></a>
 <a id="__codelineno-18-23" name="__codelineno-18-23" href="#__codelineno-18-23"></a><span class="c1"># Tutorial 10: moment tensors</span>
 <a id="__codelineno-18-24" name="__codelineno-18-24" href="#__codelineno-18-24"></a>surfquake<span class="w"> </span>buildcatalog<span class="w"> </span>-e<span class="w"> </span><span class="nv">$BASE</span>/location/local_corr/loc<span class="w"> </span>-s<span class="w"> </span><span class="nv">$BASE</span>/source/mechanism/source_summary.txt<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/catalog
-<a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a>surfquake<span class="w"> </span>buildmticonfig<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/catalog/catalog_obj.pkl<span class="w"> </span>-t<span class="w"> </span><span class="nv">$BASE</span>/configs/mti_template.ini<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/configs/mti<span class="w"> </span>-s<span class="w"> </span><span class="s2">"26/01/2021, 21:00:00.0"</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"26/01/2021, 22:30:00.0"</span><span class="w"> </span>-l<span class="w"> </span><span class="m">36</span>.5<span class="w"> </span>-a<span class="w"> </span><span class="m">38</span>.0<span class="w"> </span>-d<span class="w"> </span>-4.5<span class="w"> </span>-k<span class="w"> </span>-3.0<span class="w"> </span>-w<span class="w"> </span>-5<span class="w"> </span>-f<span class="w"> </span><span class="m">30</span><span class="w"> </span>-g<span class="w"> </span><span class="m">3</span>.0<span class="w"> </span>-p<span class="w"> </span><span class="m">7</span>.0
+<a id="__codelineno-18-25" name="__codelineno-18-25" href="#__codelineno-18-25"></a>surfquake<span class="w"> </span>buildmticonfig<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/catalog/catalog_obj.pkl<span class="w"> </span>-t<span class="w"> </span><span class="nv">$BASE</span>/configs/mti_template.ini<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/configs/mti<span class="w"> </span>-s<span class="w"> </span><span class="s2">&quot;26/01/2021, 21:00:00.0&quot;</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;26/01/2021, 22:30:00.0&quot;</span><span class="w"> </span>-l<span class="w"> </span><span class="m">36</span>.5<span class="w"> </span>-a<span class="w"> </span><span class="m">38</span>.0<span class="w"> </span>-d<span class="w"> </span>-4.5<span class="w"> </span>-k<span class="w"> </span>-3.0<span class="w"> </span>-w<span class="w"> </span>-5<span class="w"> </span>-f<span class="w"> </span><span class="m">30</span><span class="w"> </span>-g<span class="w"> </span><span class="m">3</span>.0<span class="w"> </span>-p<span class="w"> </span><span class="m">7</span>.0
 <a id="__codelineno-18-26" name="__codelineno-18-26" href="#__codelineno-18-26"></a>surfquake<span class="w"> </span>mti<span class="w"> </span>-i<span class="w"> </span><span class="nv">$BASE</span>/metadata/ES_network.xml<span class="w"> </span>-p<span class="w"> </span><span class="nv">$BASE</span>/project/granada<span class="w"> </span>-c<span class="w"> </span><span class="nv">$BASE</span>/configs/mti<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/mti<span class="w"> </span>-s<span class="w"> </span>--save_green
 <a id="__codelineno-18-27" name="__codelineno-18-27" href="#__codelineno-18-27"></a>surfquake<span class="w"> </span>buildcatalog<span class="w"> </span>-e<span class="w"> </span><span class="nv">$BASE</span>/location/local_corr/loc<span class="w"> </span>-s<span class="w"> </span><span class="nv">$BASE</span>/source/mechanism/source_summary.txt<span class="w"> </span>-m<span class="w"> </span><span class="nv">$BASE</span>/mti/summary_mti.txt<span class="w"> </span>-o<span class="w"> </span><span class="nv">$BASE</span>/catalog_final
 </code></pre></div>
@@ -3639,10 +3695,10 @@ M_w = \frac{2}{3}\left(\log_{10} M_0 - 9.1\right)
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       

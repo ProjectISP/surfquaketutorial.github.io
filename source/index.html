@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1063,6 +1063,34 @@
     
   
     Focal Mechanism (MTI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/catalog_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Catalog
   
 
     
@@ -2497,6 +2525,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../manage_catalog/" class="md-nav__link">
         
   
@@ -2525,14 +2581,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../build_mti/" class="md-nav__link">
+      <a href="../seismicity_plots/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build MTI Config
+    Map & Statistics
   
 
     
@@ -2607,7 +2663,7 @@
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">project</span><span class="p">:</span> <span class="n">SurfProject</span><span class="p">,</span> <span class="n">locations_directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">inventory_path</span><span class="p">,</span> <span class="n">source_config</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>                 <span class="n">output_directory</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">gui_mod</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">        </span><span class="sd">"""</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="sd">        Manage SourceSpec program to estimate source parameters.</span>
 <a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="sd">        :param project: SurfProject object.</span>
 <a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="sd">        :param inventory_path: Path to metadata file.</span>
@@ -2615,15 +2671,15 @@
 <a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="sd">        :param output_directory: Path to output folder.</span>
 <a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="sd">        :param scale: if regional waveforms will cut with small adapted time windows, else will be cut with a </span>
 <a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="sd">        long time window</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="sd">        """</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="sd">        &quot;&quot;&quot;</span>
 </code></pre></div>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/magnitudes/source_tools.py"><code>ReadSource</code></a>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">ReadSource</span><span class="p">:</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">root_path_to_output</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="sd">"""</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="sd">        The class methods are designed to scan the output of sourcespec</span>
 <a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="sd">        root_path_to_output: Root path where sourcespec output is expected</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="sd">        """</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="sd">        &quot;&quot;&quot;</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">root_path_to_output</span> <span class="o">=</span> <span class="n">root_path_to_output</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">obsfiles</span> <span class="o">=</span> <span class="p">[]</span>
 </code></pre></div></p>
@@ -2637,19 +2693,19 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># ReadSource instance method</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">generate_source_summary</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="sd">    # Generate source parameters summary as dataframe</span>
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="sd">    :return List: List of dictionaries containing source parameters</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="sd">    """</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="sd">    &quot;&quot;&quot;</span>
 </code></pre></div></p>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/magnitudes/source_tools.py"><code>write_summary</code></a>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># ReadSource instance method</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">def</span><span class="w"> </span><span class="nf">write_summary</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">summary</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">summary_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="sd">"""</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="sd">    Transform the summary into txt file using Pandas Dataframe</span>
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="sd">    :param summary: List of dictionaries containing source parameters</span>
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="sd">    :param summary_path: path to file output including the name of the file.</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="sd">    """</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="sd">    &quot;&quot;&quot;</span>
 </code></pre></div></p>
 <h3 id="example-using-library">Example using library</h3>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1"> 1</a></span>
@@ -2689,28 +2745,28 @@
 <a id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.project.surf_project</span><span class="w"> </span><span class="kn">import</span> <span class="n">SurfProject</span>
 <a id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5"></a>
-<a id="__codelineno-9-6" name="__codelineno-9-6"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
 <a id="__codelineno-9-7" name="__codelineno-9-7"></a>
 <a id="__codelineno-9-8" name="__codelineno-9-8"></a>    <span class="n">cwd</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>
 <a id="__codelineno-9-9" name="__codelineno-9-9"></a>    <span class="c1">## Project definition ##</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10"></a>    <span class="n">path_to_project</span> <span class="o">=</span> <span class="s2">"/test_surfquake_core/project"</span>
-<a id="__codelineno-9-11" name="__codelineno-9-11"></a>    <span class="n">project_path_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">path_to_project</span><span class="p">,</span> <span class="s2">"surfquake_project.pkl"</span><span class="p">)</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">"project:"</span><span class="p">,</span> <span class="n">project_path_file</span><span class="p">)</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10"></a>    <span class="n">path_to_project</span> <span class="o">=</span> <span class="s2">&quot;/test_surfquake_core/project&quot;</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11"></a>    <span class="n">project_path_file</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">path_to_project</span><span class="p">,</span> <span class="s2">&quot;surfquake_project.pkl&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;project:&quot;</span><span class="p">,</span> <span class="n">project_path_file</span><span class="p">)</span>
 <a id="__codelineno-9-13" name="__codelineno-9-13"></a>
 <a id="__codelineno-9-14" name="__codelineno-9-14"></a>    <span class="c1"># load the project</span>
 <a id="__codelineno-9-15" name="__codelineno-9-15"></a>    <span class="n">sp_loaded</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="n">path_to_project_file</span><span class="o">=</span><span class="n">project_path_file</span><span class="p">)</span>
 <a id="__codelineno-9-16" name="__codelineno-9-16"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">sp_loaded</span><span class="p">)</span>
 <a id="__codelineno-9-17" name="__codelineno-9-17"></a>
 <a id="__codelineno-9-18" name="__codelineno-9-18"></a>    <span class="c1"># Basic input: working_directory, inventory file path and config_file input</span>
-<a id="__codelineno-9-19" name="__codelineno-9-19"></a>    <span class="n">working_directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cwd</span><span class="p">,</span> <span class="s2">"source_estimations"</span><span class="p">)</span>
-<a id="__codelineno-9-20" name="__codelineno-9-20"></a>    <span class="n">inventory_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">working_directory</span><span class="p">,</span> <span class="s2">"inventories"</span><span class="p">,</span> <span class="s2">"inv_surfquakecore.xml"</span><span class="p">)</span>
-<a id="__codelineno-9-21" name="__codelineno-9-21"></a>    <span class="n">path_to_configfiles</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">working_directory</span><span class="p">,</span> <span class="s2">"config/source_spec.conf"</span><span class="p">)</span>
-<a id="__codelineno-9-22" name="__codelineno-9-22"></a>    <span class="n">locations_directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">working_directory</span><span class="p">,</span> <span class="s2">"locations"</span><span class="p">)</span>
-<a id="__codelineno-9-23" name="__codelineno-9-23"></a>    <span class="n">output_directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">working_directory</span><span class="p">,</span> <span class="s2">"output"</span><span class="p">)</span>
-<a id="__codelineno-9-24" name="__codelineno-9-24"></a>    <span class="n">summary_path</span> <span class="o">=</span> <span class="s1">'/Users/roberto/Documents/SurfQuakeCore/examples/source_estimations/source_summary.txt'</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19"></a>    <span class="n">working_directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cwd</span><span class="p">,</span> <span class="s2">&quot;source_estimations&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20"></a>    <span class="n">inventory_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">working_directory</span><span class="p">,</span> <span class="s2">&quot;inventories&quot;</span><span class="p">,</span> <span class="s2">&quot;inv_surfquakecore.xml&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21"></a>    <span class="n">path_to_configfiles</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">working_directory</span><span class="p">,</span> <span class="s2">&quot;config/source_spec.conf&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22"></a>    <span class="n">locations_directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">working_directory</span><span class="p">,</span> <span class="s2">&quot;locations&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-23" name="__codelineno-9-23"></a>    <span class="n">output_directory</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">working_directory</span><span class="p">,</span> <span class="s2">&quot;output&quot;</span><span class="p">)</span>
+<a id="__codelineno-9-24" name="__codelineno-9-24"></a>    <span class="n">summary_path</span> <span class="o">=</span> <span class="s1">&#39;/Users/roberto/Documents/SurfQuakeCore/examples/source_estimations/source_summary.txt&#39;</span>
 <a id="__codelineno-9-25" name="__codelineno-9-25"></a>
 <a id="__codelineno-9-26" name="__codelineno-9-26"></a>    <span class="c1"># Running stage</span>
-<a id="__codelineno-9-27" name="__codelineno-9-27"></a>    <span class="n">mg</span> <span class="o">=</span> <span class="n">Automag</span><span class="p">(</span><span class="n">sp_loaded</span><span class="p">,</span> <span class="n">locations_directory</span><span class="p">,</span> <span class="n">inventory_path</span><span class="p">,</span> <span class="n">path_to_configfiles</span><span class="p">,</span> <span class="n">output_directory</span><span class="p">,</span> <span class="s2">"regional"</span><span class="p">)</span>
+<a id="__codelineno-9-27" name="__codelineno-9-27"></a>    <span class="n">mg</span> <span class="o">=</span> <span class="n">Automag</span><span class="p">(</span><span class="n">sp_loaded</span><span class="p">,</span> <span class="n">locations_directory</span><span class="p">,</span> <span class="n">inventory_path</span><span class="p">,</span> <span class="n">path_to_configfiles</span><span class="p">,</span> <span class="n">output_directory</span><span class="p">,</span> <span class="s2">&quot;regional&quot;</span><span class="p">)</span>
 <a id="__codelineno-9-28" name="__codelineno-9-28"></a>    <span class="n">mg</span><span class="o">.</span><span class="n">estimate_source_parameters</span><span class="p">()</span>
 <a id="__codelineno-9-29" name="__codelineno-9-29"></a>
 <a id="__codelineno-9-30" name="__codelineno-9-30"></a>    <span class="c1"># Now we can read the output and even write a txt summarizing the results</span>
@@ -2807,10 +2863,10 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

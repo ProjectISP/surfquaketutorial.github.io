@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1063,6 +1063,34 @@
     
   
     Focal Mechanism (MTI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/catalog_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Catalog
   
 
     
@@ -2668,6 +2696,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../manage_catalog/" class="md-nav__link">
         
   
@@ -2696,14 +2752,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../build_mti/" class="md-nav__link">
+      <a href="../seismicity_plots/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build MTI Config
+    Map & Statistics
   
 
     
@@ -3016,7 +3072,7 @@ C_A(t) = \frac{1}{M} \sum_{j=1}^{M} C_j(t)
 <p>Examples:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># one station, stricter threshold, only July 2024</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>surfquake<span class="w"> </span>ccpick<span class="w"> </span>-f<span class="w"> </span>project.pkl<span class="w"> </span>-t<span class="w"> </span>./templates<span class="w"> </span>-o<span class="w"> </span>./picks<span class="w"> </span>-s<span class="w"> </span>EMAL<span class="w"> </span>-th<span class="w"> </span><span class="m">0</span>.8<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--min_date<span class="w"> </span><span class="s2">"2024-07-01 00:00:00"</span><span class="w"> </span>--max_date<span class="w"> </span><span class="s2">"2024-07-31 23:59:59"</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--min_date<span class="w"> </span><span class="s2">&quot;2024-07-01 00:00:00&quot;</span><span class="w"> </span>--max_date<span class="w"> </span><span class="s2">&quot;2024-07-31 23:59:59&quot;</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># small array with slowness test and magnitudes</span>
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>surfquake<span class="w"> </span>ccpick<span class="w"> </span>-f<span class="w"> </span>project.pkl<span class="w"> </span>-t<span class="w"> </span>./templates<span class="w"> </span>-o<span class="w"> </span>./picks<span class="w"> </span>--mode<span class="w"> </span>network<span class="w"> </span><span class="se">\</span>
@@ -3239,15 +3295,15 @@ C_A(t) = \frac{1}{M} \sum_{j=1}^{M} C_j(t)
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.cc_picker</span><span class="w"> </span><span class="kn">import</span> <span class="n">CCPicker</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.phasenet</span><span class="w"> </span><span class="kn">import</span> <span class="n">pick_output</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="s2">"project.pkl"</span><span class="p">)</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">picker</span> <span class="o">=</span> <span class="n">CCPicker</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">project</span><span class="p">,</span> <span class="s2">"./templates"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"network"</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">6.0</span><span class="p">,</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>                  <span class="n">fmin</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fmax</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="s2">"./picks"</span><span class="p">)</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">sp</span> <span class="o">=</span> <span class="n">SurfProject</span><span class="o">.</span><span class="n">load_project</span><span class="p">(</span><span class="s2">&quot;project.pkl&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">picker</span> <span class="o">=</span> <span class="n">CCPicker</span><span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">project</span><span class="p">,</span> <span class="s2">&quot;./templates&quot;</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;network&quot;</span><span class="p">,</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">6.0</span><span class="p">,</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>                  <span class="n">fmin</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fmax</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">output</span><span class="o">=</span><span class="s2">&quot;./picks&quot;</span><span class="p">)</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">picks</span> <span class="o">=</span> <span class="n">picker</span><span class="o">.</span><span class="n">pick</span><span class="p">()</span>                      <span class="c1"># pandas DataFrame, PhaseNet columns</span>
 <a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">pick_output</span><span class="o">.</span><span class="n">save_original_picks</span><span class="p">(</span><span class="n">picks</span><span class="p">,</span> <span class="s2">"./picks"</span><span class="p">)</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">pick_output</span><span class="o">.</span><span class="n">write_nlloc_format</span><span class="p">(</span><span class="n">picks</span><span class="p">,</span> <span class="s2">"./picks"</span><span class="p">)</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="n">pick_output</span><span class="o">.</span><span class="n">convert2real</span><span class="p">(</span><span class="n">picks</span><span class="p">,</span> <span class="s2">"./picks"</span><span class="p">)</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="n">picker</span><span class="o">.</span><span class="n">write_detections</span><span class="p">(</span><span class="s2">"./picks"</span><span class="p">)</span>         <span class="c1"># network mode: ccpick_detections.csv</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">pick_output</span><span class="o">.</span><span class="n">save_original_picks</span><span class="p">(</span><span class="n">picks</span><span class="p">,</span> <span class="s2">&quot;./picks&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="n">pick_output</span><span class="o">.</span><span class="n">write_nlloc_format</span><span class="p">(</span><span class="n">picks</span><span class="p">,</span> <span class="s2">&quot;./picks&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="n">pick_output</span><span class="o">.</span><span class="n">convert2real</span><span class="p">(</span><span class="n">picks</span><span class="p">,</span> <span class="s2">&quot;./picks&quot;</span><span class="p">)</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="n">picker</span><span class="o">.</span><span class="n">write_detections</span><span class="p">(</span><span class="s2">&quot;./picks&quot;</span><span class="p">)</span>         <span class="c1"># network mode: ccpick_detections.csv</span>
 <a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">picker</span><span class="o">.</span><span class="n">detections</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
 </code></pre></div>
 <p>The keyword arguments of <code>CCPicker</code> are the command-line options without dashes (<code>min_ratio</code>, <code>lag_win</code>, <code>pre_pick</code>, ...). <code>inventory</code> takes an ObsPy <code>Inventory</code>, not a file name.</p>
@@ -3362,10 +3418,10 @@ C_A(t) = \frac{1}{M} \sum_{j=1}^{M} C_j(t)
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -1251,6 +1251,34 @@
     
   
     Focal Mechanism (MTI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalog_tutorial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Seismic Catalog
   
 
     
@@ -2540,6 +2568,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../build_mti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build MTI Config
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../manage_catalog/" class="md-nav__link">
         
   
@@ -2568,14 +2624,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../build_mti/" class="md-nav__link">
+      <a href="../../seismicity_plots/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build MTI Config
+    Map & Statistics
   
 
     
@@ -2691,22 +2747,22 @@
 <h2 id="generate-config-files">Generate Config Files</h2>
 <p>The beamforming is a <strong>stream</strong> method, it uses all traces together. Its template is inside the stream configuration file. Let's prepare the necessary files.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-h
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>stream_config<span class="w"> </span>-o<span class="w"> </span><span class="s2">"./tutorial3/configs"</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>plotting_config<span class="w"> </span>-o<span class="w"> </span><span class="s2">"./tutorial3/configs"</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>stream_config<span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;./tutorial3/configs&quot;</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>surfquake<span class="w"> </span>make_config<span class="w"> </span>-c<span class="w"> </span>plotting_config<span class="w"> </span>-o<span class="w"> </span><span class="s2">&quot;./tutorial3/configs&quot;</span>
 </code></pre></div>
 <p>The <a href="https://projectisp.github.io/surfquaketutorial.github.io/plotting_interaction_documentation/" rel="noopener noreferrer" target="_blank">plotting configuration</a> is commented to explain the functionality. The parametrization for signal processing can be found <a href="https://projectisp.github.io/surfquaketutorial.github.io/processing_config/" rel="noopener noreferrer" target="_blank">here for traces</a> and <a href="https://projectisp.github.io/surfquaketutorial.github.io/processing_stream_config/" rel="noopener noreferrer" target="_blank">here for streams</a>.</p>
 <hr />
 <h2 id="explore-your-data">Explore your data</h2>
 <p>First, let's check that all stations have data for the same time span.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>surfquake<span class="w"> </span>explore<span class="w"> </span>-h
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>surfquake<span class="w"> </span>explore<span class="w"> </span>-w<span class="w"> </span><span class="s1">'./tutorial3/data/*'</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>surfquake<span class="w"> </span>explore<span class="w"> </span>-w<span class="w"> </span><span class="s1">&#39;./tutorial3/data/*&#39;</span>
 </code></pre></div>
 <p>You should see 18 stations (IL02 to IL19) recording continuously for two hours, starting at the origin time of the test.</p>
 <p><img alt="Data availability" src="../img/T3_explore.png" /></p>
 <hr />
 <h2 id="look-at-the-files-header">Look at the files header</h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>surfquake<span class="w"> </span>info<span class="w"> </span>-h
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>surfquake<span class="w"> </span>info<span class="w"> </span>-w<span class="w"> </span><span class="s1">'./tutorial3/data/*'</span><span class="w"> </span>-c<span class="w"> </span><span class="m">3</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>surfquake<span class="w"> </span>info<span class="w"> </span>-w<span class="w"> </span><span class="s1">&#39;./tutorial3/data/*&#39;</span><span class="w"> </span>-c<span class="w"> </span><span class="m">3</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>File                 | IM.IL02..SHZ              | IM.IL03..SHZ              | IM.IL04..SHZ
 Network              | IM                        | IM                        | IM
@@ -2724,7 +2780,7 @@ Npts                 | 144001                    | 144001                    | 1
 <h2 id="find-the-p-wave">Find the P wave</h2>
 <p>Let's plot the array and look for the P arrival. We pass the metadata with <code>-i</code>, it will be needed later by the beamforming.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-h
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">"./tutorial3/data/*"</span><span class="w"> </span>-i<span class="w"> </span><span class="s2">"./tutorial3/metadata/dataless.dlsv"</span><span class="w"> </span>--plot_config<span class="w"> </span><span class="s2">"./tutorial3/configs/plotting_config.yaml"</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;./tutorial3/data/*&quot;</span><span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;./tutorial3/metadata/dataless.dlsv&quot;</span><span class="w"> </span>--plot_config<span class="w"> </span><span class="s2">&quot;./tutorial3/configs/plotting_config.yaml&quot;</span>
 </code></pre></div>
 <ul>
 <li>Open an interactive prompt pressing <code>v</code>.</li>
@@ -2794,27 +2850,27 @@ Npts                 | 144001                    | 144001                    | 1
 <p>Make a copy of <code>stream_config.yaml</code> and name it <code>beam_config.yaml</code>. Keep the pre-processing, cut the traces around the P wave and enable the <code>beam</code> step:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">Analysis</span><span class="p">:</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">process_1</span><span class="p">:</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'rmean'</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">'linear'</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;rmean&#39;</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;linear&#39;</span>
 <a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="nt">process_2</span><span class="p">:</span>
-<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'taper'</span>
-<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">'cosine'</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;taper&#39;</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;cosine&#39;</span>
 <a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="nt">max_percentage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
 <a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">  </span><span class="nt">process_3</span><span class="p">:</span>
-<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'cut_stream'</span>
-<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">'absolute'</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;cut_stream&#39;</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;absolute&#39;</span>
 <a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">    </span><span class="nt">start</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2017-09-03T03:38:30</span>
 <a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">    </span><span class="nt">end</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2017-09-03T03:41:30</span>
 <a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">  </span><span class="nt">process_4</span><span class="p">:</span>
-<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'beam'</span>
-<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">'FK'</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">    </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;beam&#39;</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">    </span><span class="nt">method</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;FK&#39;</span>
 <a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">    </span><span class="nt">timewindow</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3.0</span>
 <a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">    </span><span class="nt">overlap</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
 <a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="w">    </span><span class="nt">fmin</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.8</span>
 <a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="w">    </span><span class="nt">fmax</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2.2</span>
 <a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="w">    </span><span class="nt">smax</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
 <a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="w">    </span><span class="nt">slow_grid</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.01</span>
-<a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="w">    </span><span class="nt">output_folder</span><span class="p">:</span><span class="w"> </span><span class="s">'./tutorial3/beam'</span>
+<a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="w">    </span><span class="nt">output_folder</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;./tutorial3/beam&#39;</span>
 </code></pre></div>
 <ul>
 <li><code>cut_stream</code> keeps three minutes around the P wave. Without it, the beamforming would run along the two hours of data.</li>
@@ -2822,18 +2878,18 @@ Npts                 | 144001                    | 144001                    | 1
 <li>The beamforming filters the traces in the band <code>fmin</code>–<code>fmax</code>, so we do not need a <code>filter</code> step.</li>
 </ul>
 <p>Run the <code>quick</code> command in automatic mode. Remember to pass the metadata:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">"./tutorial3/data/*"</span><span class="w"> </span>-i<span class="w"> </span><span class="s2">"./tutorial3/metadata/dataless.dlsv"</span><span class="w"> </span>-c<span class="w"> </span><span class="s2">"./tutorial3/configs/beam_config.yaml"</span><span class="w"> </span>-a
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;./tutorial3/data/*&quot;</span><span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;./tutorial3/metadata/dataless.dlsv&quot;</span><span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;./tutorial3/configs/beam_config.yaml&quot;</span><span class="w"> </span>-a
 </code></pre></div>
 <p>The result is saved in <code>./tutorial3/beam</code> as a binary file named after the year and the julian day of the first trace, <code>2017.246.beam</code>.</p>
 <hr />
 <h2 id="plot-the-results-and-find-the-p-wave-automatically">Plot the results and find the P wave automatically</h2>
 <p>Open the result with the command <code>beamplot</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>surfquake<span class="w"> </span>beamplot<span class="w"> </span>-h
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>surfquake<span class="w"> </span>beamplot<span class="w"> </span>-f<span class="w"> </span><span class="s2">"./tutorial3/beam/2017.246.beam"</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>surfquake<span class="w"> </span>beamplot<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;./tutorial3/beam/2017.246.beam&quot;</span>
 </code></pre></div>
 <p>You will get the same figure as in the interactive section, and you can also open the slowness maps with the keys <code>1</code>–<code>6</code> and <code>e</code>.</p>
 <p>Now let's ask surfquake to find the power peaks that match a P wave. The option <code>--find_solutions</code> accepts the shortcuts <code>regional</code> and <code>teleseismic</code>, or your own slowness ranges in JSON format. The <code>teleseismic</code> shortcut uses 0.04–0.07 s/km for P, and our expected value (0.068 s/km) is very close to the limit, so we define our own range:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>surfquake<span class="w"> </span>beamplot<span class="w"> </span>-f<span class="w"> </span><span class="s2">"./tutorial3/beam/2017.246.beam"</span><span class="w"> </span>--find_solutions<span class="w"> </span><span class="s1">'{"P": [0.05, 0.08]}'</span><span class="w"> </span>--baz_range<span class="w"> </span><span class="m">260</span><span class="w"> </span><span class="m">310</span><span class="w"> </span>--min_power<span class="w"> </span><span class="m">0</span>.6<span class="w"> </span>--write_path<span class="w"> </span><span class="s2">"./tutorial3/beam/solutions.txt"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>surfquake<span class="w"> </span>beamplot<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;./tutorial3/beam/2017.246.beam&quot;</span><span class="w"> </span>--find_solutions<span class="w"> </span><span class="s1">&#39;{&quot;P&quot;: [0.05, 0.08]}&#39;</span><span class="w"> </span>--baz_range<span class="w"> </span><span class="m">260</span><span class="w"> </span><span class="m">310</span><span class="w"> </span>--min_power<span class="w"> </span><span class="m">0</span>.6<span class="w"> </span>--write_path<span class="w"> </span><span class="s2">&quot;./tutorial3/beam/solutions.txt&quot;</span>
 </code></pre></div>
 <ul>
 <li><code>--baz_range</code>: only accept back-azimuths between 260° and 310°.</li>
@@ -2864,11 +2920,11 @@ Npts                 | 144001                    | 144001                    | 1
 <div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="ch">#!/bin/bash</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="c1"># Activate your conda environment</span>
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">"</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nb">eval</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>conda<span class="w"> </span>shell.bash<span class="w"> </span>hook<span class="k">)</span><span class="s2">&quot;</span>
 <a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>conda<span class="w"> </span>activate<span class="w"> </span>surfquake<span class="w">  </span><span class="c1"># Replace with the name of your environment</span>
 <a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
-<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">"./tutorial3/data/*"</span><span class="w"> </span>-i<span class="w"> </span><span class="s2">"./tutorial3/metadata/dataless.dlsv"</span><span class="w"> </span>-c<span class="w"> </span><span class="s2">"./tutorial3/configs/beam_config.yaml"</span><span class="w"> </span>-a
-<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>surfquake<span class="w"> </span>beamplot<span class="w"> </span>-f<span class="w"> </span><span class="s2">"./tutorial3/beam/2017.246.beam"</span><span class="w"> </span>--find_solutions<span class="w"> </span><span class="s1">'{"P": [0.05, 0.08]}'</span><span class="w"> </span>--baz_range<span class="w"> </span><span class="m">260</span><span class="w"> </span><span class="m">310</span><span class="w"> </span>--write_path<span class="w"> </span><span class="s2">"./tutorial3/beam/solutions.txt"</span><span class="w"> </span>--save_path<span class="w"> </span><span class="s2">"./tutorial3/beam/beam.png"</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>surfquake<span class="w"> </span>quick<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;./tutorial3/data/*&quot;</span><span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;./tutorial3/metadata/dataless.dlsv&quot;</span><span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;./tutorial3/configs/beam_config.yaml&quot;</span><span class="w"> </span>-a
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>surfquake<span class="w"> </span>beamplot<span class="w"> </span>-f<span class="w"> </span><span class="s2">&quot;./tutorial3/beam/2017.246.beam&quot;</span><span class="w"> </span>--find_solutions<span class="w"> </span><span class="s1">&#39;{&quot;P&quot;: [0.05, 0.08]}&#39;</span><span class="w"> </span>--baz_range<span class="w"> </span><span class="m">260</span><span class="w"> </span><span class="m">310</span><span class="w"> </span>--write_path<span class="w"> </span><span class="s2">&quot;./tutorial3/beam/solutions.txt&quot;</span><span class="w"> </span>--save_path<span class="w"> </span><span class="s2">&quot;./tutorial3/beam/beam.png&quot;</span>
 </code></pre></div>
 <p>Open a terminal in your working directory and run it:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>chmod<span class="w"> </span>u+x<span class="w"> </span>run_beam.sh
@@ -2963,10 +3019,10 @@ Npts                 | 144001                    | 144001                    | 1
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
       
