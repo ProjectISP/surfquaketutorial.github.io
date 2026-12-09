@@ -1,0 +1,152 @@
+site_name: "SurfQuake"
+site_url: https://github.com/rcabdia/SurfQuake
+nav:
+  - Home: index.md
+  - Installation: install.md
+  - Getting Started:
+      - Seismic Files: seismic_data_files.md
+      - Metadata: metadata.md
+      - Project: project.md
+  - Tutorial Book:
+      - Overview: tutorials/overview.md
+      - Basic Signal Processing 1: tutorials/sp_part1_tutorial.md
+      - Basic Signal Processing 2: tutorials/sp_part2_tutorial.md
+      - Basic Signal Processing 3: tutorials/sp_part3_tutorial.md
+      - Polarization & Rotation: tutorials/polarization_tutorial.md
+      - Time-Frequency Analysis: tutorials/time_frequency_tutorial.md
+      - Beamfoming: tutorials/beamforming_tutorial.md
+      - CrossCorrelation: tutorials/xcorr_tutorial.md
+      - Picking & First Polarity: tutorials/picking_tutorial.md
+      - Coincidence Trigger: tutorials/coincidence_tutorial.md
+      - Assoc & Locate: tutorials/location_tutorial.md
+      - Focal Mechanism (FP): tutorials/focmec_tutorial.md
+      - Source Parameters: tutorials/source_tutorial.md
+      - Focal Mechanism (MTI): tutorials/mti_tutorial.md
+      - Seismic Catalog: tutorials/catalog_tutorial.md
+      - Receiver Functions: tutorials/rf_tutorial.md
+      - Ambient Noise: tutorials/ant_tutorial.md
+  - Signal Processing:
+      - Overview: processing_overview.md
+      - Trace Header: trace_header_documentation.md
+      - Data Availability: explore_data.md
+      - Processing Traces: processing_config.md
+      - Processing Stream: processing_stream_config.md
+      - Particle Motion: particle_motion_documentation.md
+      - Time-Frequency Analysis: spectral_analysis_documentation.md
+      - Beamforming: beamforming_documentation.md
+      - Characteristic Functions: characteristic_functions_documentation.md
+      - Plotting Interaction: plotting_interaction_documentation.md
+      - Generate Test Signals: synthetic_tutorial.md
+      - My Scripts: scripts.md
+      - Bash Script Interaction: bash_script.md
+  - Event Analysis:
+      - Phase Picker: picker.md
+      - Xcorr Picker: xcorr_picker.md
+      - Event Associator:
+            - Clustering Associate: associate.md
+            - Coincidence Trigger: coincidence.md
+      - Event Location: locate.md
+      - Source Parameters: source.md
+      - Focal Mechanism:
+            - First Motion Polarity: focmec.md
+            - Moment Tensor Inversion: mti.md
+
+  - Noise Processing:
+    - PPSD:
+          - DataBase: ppsd_DB.md
+          - Plotting & Statistics: ppsd_plot.md
+    - Ambient Noise Processing: ambient_noise.md
+    - Dispersion Curves Processing: dispersion_curves_processing.md
+    - Rayleigh-wave Ellipticity: ellipticity.md
+
+  - Receiver Functions: receiver_functions.md
+
+  - Utilities:
+      - Create Metadata: create_metadata.md
+      - Build MTI Config: build_mti.md
+      - Manage Catalog: manage_catalog.md
+      - Map & Statistics: seismicity_plots.md
+theme:
+  name: material
+  logo: img/logo.png
+  favicon: img/favicon.png
+  nav_style: dark
+  analytics:
+    gtag: G-ABC123
+  shortcuts:
+    help: 191    # ?
+    next: 78     # n
+    previous: 80 # p
+    search: 83   # s
+  #custom_dir: docs
+  #css: ['docs/custom.css']
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - toc.integrate
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.annotation
+    - content.code.copy
+  language: en
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/toggle-switch-off-outline 
+        name: Switch to dark mode
+      primary: teal
+      accent: purple 
+    - scheme: slate 
+      toggle:
+        icon: material/toggle-switch
+        name: Switch to light mode    
+      primary: teal
+      accent: lime
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - admonition
+  - pymdownx.arithmatex:
+      generic: true
+  - footnotes
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.mark
+  - attr_list
+
+extra:
+  social:
+    - icon: fontawesome/brands/github-alt
+      link: https://github.com/rcabdia/SurfQuake
+    - icon: fontawesome/brands/twitter
+      link: https://twitter.com/ProgramSeismic
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+ 
+extra_css:
+  - stylesheets/surfquake_toolboxes.css 
+#plugins:
+#  - search
+#  - with-pdf:
+#      cover_title: SurfQuake Documentation
+#      cover_subtitle: User Guide
+#      output_path: pdf/SurfQuake.pdf
+#      cover_logo: img/logo.png
+#      enabled_if_env: ENABLE_PDF_EXPORT
+
+#  - pymdownx.emoji:
+#      emoji_index: !!python/name:materialx.emoji.twemoji
+#      emoji_generator: !!python/name:materialx.emoji.to_svg
+
+copyright: |
+  &copy; 2026 <a href="https://robertocabieces.com"  target="_blank" rel="noopener">Roberto Cabieces</a>

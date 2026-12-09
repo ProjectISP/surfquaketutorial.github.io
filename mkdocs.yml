@@ -61,6 +61,10 @@ nav:
 
   - Receiver Functions: receiver_functions.md
 
+  - Forward Modelling:
+      - Synthetic Seismograms: synthetic_seismograms.md
+      - Surface-Wave Dispersion: surface_wave_dispersion.md
+
   - Utilities:
       - Create Metadata: create_metadata.md
       - Build MTI Config: build_mti.md

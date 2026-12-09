@@ -55,6 +55,17 @@ conda activate surfquake
 >> (surfquake) surfquake play # run a small videogame from my childhood
 ```
 
+## Optional: synthetic seismograms
+
+The synthetic seismograms (`surfquake hspec96`, `hpulse96` and `synthetics`) are an optional package, because part of them is Fortran code compiled on your computer. You need a Fortran compiler (Linux: `apt install gfortran`; Mac: `brew install gcc`; or, inside the conda environment, `conda install -c conda-forge gfortran`).
+
+```bash
+>> (surfquake) pip install "surfquake[synth]"
+>> (surfquake) python -c "import fk_synthetics as f; print(f.HAS_HSPEC96)" # True = ready
+```
+
+See [Synthetic Seismograms](https://projectisp.github.io/surfquaketutorial.github.io/synthetic_seismograms/) for details. The forward modelling of surface-wave dispersion (`surfquake surfdisp`) is part of the core package and needs nothing extra.
+
 ## <span style="color:darkcyan;"> **Notes about Processor and OS** </span>
 
 **Linux OS** and **Mac** computers with Intel processors can now run surQuake thanks to testing and programming. 
