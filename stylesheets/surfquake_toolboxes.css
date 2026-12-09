@@ -22,6 +22,7 @@
 .sq-branch--event { --sq-accent:#b76817; --sq-soft:#fff6e8; }
 .sq-branch--noise { --sq-accent:#248354; --sq-soft:#edf8f0; }
 .sq-branch--rf { --sq-accent:#4d5a9c; --sq-soft:#f0f2fb; }
+.sq-branch--forward { --sq-accent:#a5523a; --sq-soft:#fbf1ed; }
 .sq-branch--utils { --sq-accent:#a44675; --sq-soft:#fcf0f5; }
 
 .sq-node { display:block; padding:.35rem .3rem; border-radius:7px; background:var(--sq-accent); color:#fff; font-weight:700; text-align:left; padding-left:.6rem; line-height:1.2; font-size:.76rem; }
@@ -50,6 +51,7 @@
 [data-md-color-scheme="slate"] .sq-branch--event { --sq-accent:#d98f3c; }
 [data-md-color-scheme="slate"] .sq-branch--noise { --sq-accent:#4fae7b; }
 [data-md-color-scheme="slate"] .sq-branch--rf { --sq-accent:#8794d6; }
+[data-md-color-scheme="slate"] .sq-branch--forward { --sq-accent:#d98468; }
 [data-md-color-scheme="slate"] .sq-branch--utils { --sq-accent:#c86b9a; }
 [data-md-color-scheme="slate"] .sq-leaf { color:#eef2f5 !important; }
 [data-md-color-scheme="slate"] .sq-leaf:hover { background:#2b3944; }
