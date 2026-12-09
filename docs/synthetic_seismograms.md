@@ -98,7 +98,14 @@ DIST   DT     NPTS   T0    VRED
 
 ## Depth files (optional)
 
-To compute several source or receiver depths at once, give a file with one depth [km] per line (`-FHS`, `-FHR`). All combinations of distance, source depth and receiver depth are computed in one run.
+To compute several source or receiver depths at once, give a file with one depth [km] per line (`-FHS`, `-FHR`). All combinations of distance, source depth and receiver depth are computed in one run. Example of `sources or receivers` starting at 5 km depth in steps of 5 km and ending in 20.0 km.
+
+```
+5.0
+10.0
+15.0
+20.0
+```
 
 ---
 
