@@ -2774,42 +2774,47 @@
 </tbody>
 </table>
 <h2 id="depth-files-optional">Depth files (optional)</h2>
-<p>To compute several source or receiver depths at once, give a file with one depth [km] per line (<code>-FHS</code>, <code>-FHR</code>). All combinations of distance, source depth and receiver depth are computed in one run.</p>
+<p>To compute several source or receiver depths at once, give a file with one depth [km] per line (<code>-FHS</code>, <code>-FHR</code>). All combinations of distance, source depth and receiver depth are computed in one run. Example of <code>sources or receivers</code> starting at 5 km depth in steps of 5 km and ending in 20.0 km.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>5.0
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>10.0
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>15.0
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>20.0
+</code></pre></div>
 <hr />
 <h1 id="hspec96-cli"><strong>Hspec96 CLI</strong></h1>
 <p>Prepares the run (hprep96) and computes the Green's functions in the frequency domain (hspec96).</p>
 <h2 id="usage">Usage</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>&gt;&gt; surfquake hspec96 -M [model.d] -d [distances.txt] -HS [source depth] --out [folder]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>&gt;&gt; surfquake hspec96 -M [model.d] -d [distances.txt] -HS [source depth] --out [folder]
 </code></pre></div>
 <h2 id="interactive-help">Interactive help</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>&gt;&gt; surfquake hspec96 -h
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>&gt;&gt; surfquake hspec96 -h
 </code></pre></div>
 <h2 id="key-arguments">Key arguments</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>-M  model         [REQUIRED] Earth model (CPS model96)
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>-d  dfile         [REQUIRED] Distance file (DIST DT NPTS T0 VRED per line)
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>-HS hs            [OPTIONAL] Source depth [km] (default 0)
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>-HR hr            [OPTIONAL] Receiver depth [km] (default 0)
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>-FHS srcdep       [OPTIONAL] File of source depths (overrides -HS)
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>-FHR recdep       [OPTIONAL] File of receiver depths (overrides -HR)
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>--out OUT         [OPTIONAL] Output folder (default: current folder). hspec96.dat
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>                  and hspec96.grn are written there
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>Boundary conditions
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>-TF | -TR | -TH   Top: free surface (default), rigid, or half-space
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>-BH | -BF | -BR   Bottom: half-space (default), free surface, or rigid
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>Green's functions
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>-ALL | -EQ | -EX | -SH    All (default), earthquake only, explosion only, SH only
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
-<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>Numerical controls
-<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>-ALP ALPHAT       Time-domain damping (default 2.5), see below
-<a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>-XL xleng         Wavenumber integration length L [km] (default: automatic)
-<a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>-ML mul           Multiplier of the automatic L (&gt;= 1, default 1)
-<a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>-XF XFAC          Upper wavenumber limit, k = XFAC 2 pi f / vmin (default 4)
-<a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>-NDEC NDEC        Decimate the time series (default 1)
-<a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>-CMIN -C1 -C2 -CMAX   Phase-velocity filter band [km/s] (default: no filter)
-<a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>-Z | -R           First sample at T0 + |hs - hr| / VRED  or  T0 + sqrt(r² + z²) / VRED
-<a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>-V                Verbose output
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>-M  model         [REQUIRED] Earth model (CPS model96)
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>-d  dfile         [REQUIRED] Distance file (DIST DT NPTS T0 VRED per line)
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>-HS hs            [OPTIONAL] Source depth [km] (default 0)
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>-HR hr            [OPTIONAL] Receiver depth [km] (default 0)
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>-FHS srcdep       [OPTIONAL] File of source depths (overrides -HS)
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>-FHR recdep       [OPTIONAL] File of receiver depths (overrides -HR)
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>--out OUT         [OPTIONAL] Output folder (default: current folder). hspec96.dat
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>                  and hspec96.grn are written there
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>Boundary conditions
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>-TF | -TR | -TH   Top: free surface (default), rigid, or half-space
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>-BH | -BF | -BR   Bottom: half-space (default), free surface, or rigid
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>Green's functions
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>-ALL | -EQ | -EX | -SH    All (default), earthquake only, explosion only, SH only
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>Numerical controls
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>-ALP ALPHAT       Time-domain damping (default 2.5), see below
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>-XL xleng         Wavenumber integration length L [km] (default: automatic)
+<a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>-ML mul           Multiplier of the automatic L (&gt;= 1, default 1)
+<a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>-XF XFAC          Upper wavenumber limit, k = XFAC 2 pi f / vmin (default 4)
+<a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>-NDEC NDEC        Decimate the time series (default 1)
+<a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>-CMIN -C1 -C2 -CMAX   Phase-velocity filter band [km/s] (default: no filter)
+<a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>-Z | -R           First sample at T0 + |hs - hr| / VRED  or  T0 + sqrt(r² + z²) / VRED
+<a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>-V                Verbose output
 </code></pre></div>
 <h2 id="output">Output</h2>
 <ul>
@@ -2818,9 +2823,9 @@
 <li><code>model96.d</code>: a copy of the model (hspec96 reads the model from the run folder).</li>
 </ul>
 <p>While it runs, hspec96 prints the model, the frequencies being computed and, at the end, the first-arrival times of every distance:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>     r(km)   t0(sec)    hs(km)    hr(km)    Tp(sec)   Tsv(sec)   Tsh(sec)
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>   30.0       0.00       10.0       0.00       5.58       9.66       9.66
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>   60.0       0.00       10.0       0.00       10.4       18.1       18.1
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>     r(km)   t0(sec)    hs(km)    hr(km)    Tp(sec)   Tsv(sec)   Tsh(sec)
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>   30.0       0.00       10.0       0.00       5.58       9.66       9.66
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>   60.0       0.00       10.0       0.00       10.4       18.1       18.1
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Damping and wavenumber sampling</p>
@@ -2831,46 +2836,46 @@
 </ul>
 </div>
 <h2 id="examples-cli">Examples CLI</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a># One source depth, two distances
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>&gt;&gt; surfquake hspec96 -M ./model.d -d ./distances.txt -HS 10 --out ./run
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a># Source depths from a file, earthquake Green's functions only
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>&gt;&gt; surfquake hspec96 -M ./model.d -d ./distances.txt -FHS ./src_depths.txt -EQ --out ./run
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a># Receiver on the sea floor below 2 km of water
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>&gt;&gt; surfquake hspec96 -M ./ocean.d -d ./distances.txt -HS 8 -HR 2 --out ./run_obs
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a># One source depth, two distances
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>&gt;&gt; surfquake hspec96 -M ./model.d -d ./distances.txt -HS 10 --out ./run
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a># Source depths from a file, earthquake Green's functions only
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>&gt;&gt; surfquake hspec96 -M ./model.d -d ./distances.txt -FHS ./src_depths.txt -EQ --out ./run
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a># Receiver on the sea floor below 2 km of water
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>&gt;&gt; surfquake hspec96 -M ./ocean.d -d ./distances.txt -HS 8 -HR 2 --out ./run_obs
 </code></pre></div>
 <hr />
 <h1 id="hpulse96-cli"><strong>Hpulse96 CLI</strong></h1>
 <p>Converts <code>hspec96.grn</code> to time series, convolved with a source time function, and writes one H5 file per Green's function.</p>
 <h2 id="usage_1">Usage</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>&gt;&gt; surfquake hpulse96 [pulse] [-l L] [-D | -V | -A] --grn [hspec96.grn] --out [folder]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>&gt;&gt; surfquake hpulse96 [pulse] [-l L] [-D | -V | -A] --grn [hspec96.grn] --out [folder]
 </code></pre></div>
 <h2 id="key-arguments_1">Key arguments</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Source pulse (one required)
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>-t                Triangular pulse, base 2 L dt
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>-p                Parabolic pulse, base 4 L dt
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>-o                Ohnaka pulse with parameter -a
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>-i                Dirac delta
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>-F RFILE          User pulse file (see below)
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>-l L              Duration parameter (default 1)
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>-a ALPHA          Shape parameter of the Ohnaka pulse (default 1)
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>-D | -V | -A      Displacement, velocity (default) or acceleration
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>-Z                Zero-phase triangular / parabolic pulse
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>-STEP             The source is the integral of the pulse, a step-like moment (default)
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>-IMP              The source is the pulse itself, with unit area
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>-m XMULT          Amplitude multiplier (default 1)
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>--grn GRN         Input hspec96.grn (default ./hspec96.grn)
-<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>--out OUT         Output folder for the H5 files
-<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>--net, --sta      Network and station codes of the traces (default SY, GRN)
-<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>--exact-fft       Use the exact FFT of the Fortran code (slower, same result)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Source pulse (one required)
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>-t                Triangular pulse, base 2 L dt
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>-p                Parabolic pulse, base 4 L dt
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>-o                Ohnaka pulse with parameter -a
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>-i                Dirac delta
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>-F RFILE          User pulse file (see below)
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>-l L              Duration parameter (default 1)
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>-a ALPHA          Shape parameter of the Ohnaka pulse (default 1)
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>-D | -V | -A      Displacement, velocity (default) or acceleration
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>-Z                Zero-phase triangular / parabolic pulse
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>-STEP             The source is the integral of the pulse, a step-like moment (default)
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>-IMP              The source is the pulse itself, with unit area
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>-m XMULT          Amplitude multiplier (default 1)
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>--grn GRN         Input hspec96.grn (default ./hspec96.grn)
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>--out OUT         Output folder for the H5 files
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a>--net, --sta      Network and station codes of the traces (default SY, GRN)
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>--exact-fft       Use the exact FFT of the Fortran code (slower, same result)
 </code></pre></div>
 <p>The pulse duration is set by <code>-l</code>: with <code>dt</code> the sample interval, a triangle has a base of <code>2 L dt</code> and a parabola of <code>4 L dt</code>. Choose it longer than a few samples, otherwise the trace rings at the Nyquist frequency.</p>
 <h2 id="user-pulse-f">User pulse (<code>-F</code>)</h2>
 <p>A text file: the first line is the number of samples and the sample interval, then the samples (any number per line).</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>6 0.25
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>0.0 0.444 0.888 1.333 0.888 0.444
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>6 0.25
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>0.0 0.444 0.888 1.333 0.888 0.444
 </code></pre></div>
 <p>If its sample interval differs from the one of the Green's functions, the pulse is <strong>resampled</strong> keeping its area (a warning is printed).</p>
 <h2 id="output-files">Output files</h2>
@@ -2953,34 +2958,34 @@
 <p>For a model in km, km/s and g/cm³, the Green's functions are in cm (<code>-D</code>), cm/s (<code>-V</code>) or cm/s² (<code>-A</code>) for a moment of 10²⁰ dyne-cm or a force of 10¹⁵ dyne. The pressure in a fluid is in Pa for a moment of 10¹⁶ dyne-cm or a force of 10¹⁴ dyne. <code>surfquake synthetics</code> applies these scalings, so its output is in the same units for the moment or force you give.</p>
 </div>
 <h2 id="examples-cli_1">Examples CLI</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a># Velocity, triangular pulse of 2 x 4 x dt
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>&gt;&gt; surfquake hpulse96 -t -l 4 -V --grn ./run/hspec96.grn --out ./run/green
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a># Displacement, parabolic pulse
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>&gt;&gt; surfquake hpulse96 -p -l 1 -D --grn ./run/hspec96.grn --out ./run/green_disp
-<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
-<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a># Your own source time function
-<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>&gt;&gt; surfquake hpulse96 -F ./stf.txt -V --grn ./run/hspec96.grn --out ./run/green_stf
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a># Velocity, triangular pulse of 2 x 4 x dt
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>&gt;&gt; surfquake hpulse96 -t -l 4 -V --grn ./run/hspec96.grn --out ./run/green
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a># Displacement, parabolic pulse
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>&gt;&gt; surfquake hpulse96 -p -l 1 -D --grn ./run/hspec96.grn --out ./run/green_disp
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a># Your own source time function
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>&gt;&gt; surfquake hpulse96 -F ./stf.txt -V --grn ./run/hspec96.grn --out ./run/green_stf
 </code></pre></div>
 <hr />
 <h1 id="synthetics-cli"><strong>Synthetics CLI</strong></h1>
 <p>Combines the Green's functions into three-component seismograms for a given source and azimuth (the CPS program fmech96).</p>
 <h2 id="usage_2">Usage</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>&gt;&gt; surfquake synthetics [source] --grn "[folder/*]" --out [folder]
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>&gt;&gt; surfquake synthetics [source] --grn "[folder/*]" --out [folder]
 </code></pre></div>
 <h2 id="key-arguments_2">Key arguments</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Source (one required)
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>-DC               Double couple: -S strike -D dip -R rake [degrees]
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>-MT               Moment tensor: -XX -YY -ZZ -XY -XZ -YZ [dyne-cm]
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>-E                Explosion
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>-PF               Point force: -FX (north) -FY (east) -FZ (down) [dyne]
-<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
-<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>-M0 M0 | -MW MW   Scalar moment [dyne-cm] or moment magnitude (default M0 = 1e20)
-<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>-A AZ             Azimuth source -&gt; station [degrees] (default 0)
-<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>-B BAZ            Back-azimuth station -&gt; source [degrees] (needed for Z, N, E)
-<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>-ROT              Output Z, R, T instead of Z, N, E
-<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>--grn PATTERN     [REQUIRED] Green's function files, with wildcards: "./run/green/*"
-<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>--out DIR         Output folder (default synthetic_output)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Source (one required)
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>-DC               Double couple: -S strike -D dip -R rake [degrees]
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>-MT               Moment tensor: -XX -YY -ZZ -XY -XZ -YZ [dyne-cm]
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>-E                Explosion
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>-PF               Point force: -FX (north) -FY (east) -FZ (down) [dyne]
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>-M0 M0 | -MW MW   Scalar moment [dyne-cm] or moment magnitude (default M0 = 1e20)
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>-A AZ             Azimuth source -&gt; station [degrees] (default 0)
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>-B BAZ            Back-azimuth station -&gt; source [degrees] (needed for Z, N, E)
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>-ROT              Output Z, R, T instead of Z, N, E
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>--grn PATTERN     [REQUIRED] Green's function files, with wildcards: "./run/green/*"
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>--out DIR         Output folder (default synthetic_output)
 </code></pre></div>
 <ul>
 <li>Coordinates are <strong>x = north, y = east, z = down</strong>, as in CPS and Aki &amp; Richards.</li>
@@ -2990,23 +2995,23 @@
 </ul>
 <h2 id="output-files_1">Output files</h2>
 <p>One H5 file per component, distance and depth, e.g. <code>SY.GRN.10.Z__r30.000km__hs10.000km__hr0.000km.h5</code>, with the same <code>tr.stats.hpulse96</code> header as the Green's functions. Open them with SurfQuake as any other waveform:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>&gt;&gt; surfquake quick -w "./run/synth/*.h5"
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>&gt;&gt; surfquake quick -w "./run/synth/*.h5"
 </code></pre></div>
 <h2 id="examples-cli_2">Examples CLI</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a># Mw 4.5 thrust, Z N E at azimuth 45 deg
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>&gt;&gt; surfquake synthetics -DC -S 30 -D 60 -R 90 -MW 4.5 -A 45 -B 225 \
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>   --grn "./run/green/*" --out ./run/synth
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
-<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a># Same source, Z R T
-<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>&gt;&gt; surfquake synthetics -DC -S 30 -D 60 -R 90 -MW 4.5 -A 45 -ROT \
-<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>   --grn "./run/green/*" --out ./run/synth_zrt
-<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>
-<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a># Explosion of M0 = 1e21 dyne-cm
-<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>&gt;&gt; surfquake synthetics -E -M0 1e21 -A 0 -ROT --grn "./run/green/*" --out ./run/expl
-<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>
-<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a># Full moment tensor
-<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>&gt;&gt; surfquake synthetics -MT -XX 1e22 -YY -1e22 -ZZ 0 -XY 0 -XZ 0 -YZ 0 -A 120 -B 300 \
-<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>   --grn "./run/green/*" --out ./run/mt
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a># Mw 4.5 thrust, Z N E at azimuth 45 deg
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>&gt;&gt; surfquake synthetics -DC -S 30 -D 60 -R 90 -MW 4.5 -A 45 -B 225 \
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>   --grn "./run/green/*" --out ./run/synth
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a># Same source, Z R T
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>&gt;&gt; surfquake synthetics -DC -S 30 -D 60 -R 90 -MW 4.5 -A 45 -ROT \
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>   --grn "./run/green/*" --out ./run/synth_zrt
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a># Explosion of M0 = 1e21 dyne-cm
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>&gt;&gt; surfquake synthetics -E -M0 1e21 -A 0 -ROT --grn "./run/green/*" --out ./run/expl
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a># Full moment tensor
+<a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>&gt;&gt; surfquake synthetics -MT -XX 1e22 -YY -1e22 -ZZ 0 -XY 0 -XZ 0 -YZ 0 -A 120 -B 300 \
+<a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>   --grn "./run/green/*" --out ./run/mt
 </code></pre></div>
 <hr />
 <h1 id="choosing-the-parameters"><strong>Choosing the parameters</strong></h1>
@@ -3025,65 +3030,65 @@
 <h1 id="python"><strong>Python</strong></h1>
 <h2 id="classes-methods">Classes &amp; Methods</h2>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/fk-synthetics/src/fk_synthetics/runner.py" rel="noopener noreferrer" target="_blank"><code>HSpec96</code></a></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>class HSpec96:
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    def __init__(self, workdir="./run", keep_workdir=True)
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
-<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>        """
-<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>        Methods:
-<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>        - prepare(model_file, distances, src_depth_km=0.0, rec_depth_km=0.0, alp=2.5,
-<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>                  top="TF", bottom="BH", greens="ALL", xl=None, xf=None, ml=None, ndec=1,
-<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>                  src_depth=None, rec_depth=None): write hspec96.dat (hprep96)
-<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>        - run_hspec(hankel=False, A=None, K=False, N=False, extra_args=None,
-<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>                    isolated=True, timeout=None): run hspec96, return the path of hspec96.grn
-<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>        """
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>class HSpec96:
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    def __init__(self, workdir="./run", keep_workdir=True)
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>        """
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>        Methods:
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>        - prepare(model_file, distances, src_depth_km=0.0, rec_depth_km=0.0, alp=2.5,
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>                  top="TF", bottom="BH", greens="ALL", xl=None, xf=None, ml=None, ndec=1,
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>                  src_depth=None, rec_depth=None): write hspec96.dat (hprep96)
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>        - run_hspec(hankel=False, A=None, K=False, N=False, extra_args=None,
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>                    isolated=True, timeout=None): run hspec96, return the path of hspec96.grn
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a>        """
 </code></pre></div>
 <p><code>distances</code> is a list of <code>DistanceSpec(dist_km, dt_s, npts, t0_s=0.0, vred_km_s=0.0)</code>; <code>make_distances(r_ini, r_end, r_step, dt, npts, t0, vred)</code> builds a regular list. Several depths are given as <code>SourceDepths(h_ini, h_end, h_res)</code> and <code>ReceiverDepths(...)</code>. <code>run_hspec</code> runs the Fortran code in a separate process: if hspec96 stops on a bad input, an <code>HSpec96Error</code> with its messages is raised instead of closing Python. <code>fk_synthetics.HAS_HSPEC96</code> tells whether the Fortran kernel is installed.</p>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/fk-synthetics/src/fk_synthetics/hpulse96.py" rel="noopener noreferrer" target="_blank"><code>HPulse96</code></a></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>class HPulse96:
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    def __init__(self, pulse_type="triangular", ntau=1, alpha=1.0, idva=1, xmult=1.0,
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>                 rfile=None, dozero=False, dostep=True, network="SY", station="GRN21",
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>                 outputdir=None)
-<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>
-<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>        """
-<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>        - pulse_type: "triangular", "parabolic", "ohnaka", "dirac" or "user" (needs rfile)
-<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>        - ntau: duration parameter (-l);  idva: 0 displacement, 1 velocity, 2 acceleration
-<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>        - run(grn): Green's functions in time (obspy Stream); grn = read_hspec96_grn(path)
-<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a>        """
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>class HPulse96:
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    def __init__(self, pulse_type="triangular", ntau=1, alpha=1.0, idva=1, xmult=1.0,
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>                 rfile=None, dozero=False, dostep=True, network="SY", station="GRN21",
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>                 outputdir=None)
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>        """
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a>        - pulse_type: "triangular", "parabolic", "ohnaka", "dirac" or "user" (needs rfile)
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>        - ntau: duration parameter (-l);  idva: 0 displacement, 1 velocity, 2 acceleration
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a>        - run(grn): Green's functions in time (obspy Stream); grn = read_hspec96_grn(path)
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a>        """
 </code></pre></div>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/fk-synthetics/src/fk_synthetics/synthetic.py" rel="noopener noreferrer" target="_blank"><code>GreensToSeismogram</code></a></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>GreensToSeismogram().synthesize(st_gf, strike_deg=None, dip_deg=None, rake_deg=None,
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>                                explosion=False, M0=None, Mw=None,
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>                                azimuth_deg=0.0, back_azimuth_deg=None, output="ZNE",
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>                                fx=None, fy=None, fz=None,
-<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>                                Mxx=None, Myy=None, Mzz=None, Mxy=None, Mxz=None, Myz=None,
-<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>                                return_type="list")
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>GreensToSeismogram().synthesize(st_gf, strike_deg=None, dip_deg=None, rake_deg=None,
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>                                explosion=False, M0=None, Mw=None,
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>                                azimuth_deg=0.0, back_azimuth_deg=None, output="ZNE",
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>                                fx=None, fy=None, fz=None,
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>                                Mxx=None, Myy=None, Mzz=None, Mxy=None, Mxz=None, Myz=None,
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>                                return_type="list")
 </code></pre></div>
 <p>Give <strong>one</strong> source family: <code>strike_deg/dip_deg/rake_deg</code>, <code>Mxx...Myz</code>, <code>explosion=True</code> or <code>fx/fy/fz</code>. With <code>return_type="nested_dict"</code> the result is <code>syn[source depth][receiver depth][distance] -&gt; Stream</code>.</p>
 <h2 id="example-script">Example script</h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fk_synthetics.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">HSpec96</span><span class="p">,</span> <span class="n">SourceDepths</span><span class="p">,</span> <span class="n">make_distances</span>
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fk_synthetics.hpulse96</span><span class="w"> </span><span class="kn">import</span> <span class="n">HPulse96</span><span class="p">,</span> <span class="n">read_hspec96_grn</span>
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fk_synthetics.synthetic</span><span class="w"> </span><span class="kn">import</span> <span class="n">GreensToSeismogram</span>
-<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>
-<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
-<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>    <span class="c1"># 1. Green's functions in the frequency domain (hprep96 + hspec96)</span>
-<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>    <span class="n">hs</span> <span class="o">=</span> <span class="n">HSpec96</span><span class="p">(</span><span class="n">workdir</span><span class="o">=</span><span class="s2">"./run"</span><span class="p">)</span>
-<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>    <span class="n">distances</span> <span class="o">=</span> <span class="n">make_distances</span><span class="p">(</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">npts</span><span class="o">=</span><span class="mi">1024</span><span class="p">)</span>   <span class="c1"># 20, 40, ... 100 km</span>
-<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>    <span class="n">hs</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="s2">"./model.d"</span><span class="p">,</span> <span class="n">distances</span><span class="p">,</span>
-<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>               <span class="n">src_depth</span><span class="o">=</span><span class="p">[</span><span class="n">SourceDepths</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)],</span>             <span class="c1"># 5, 10, 15 km</span>
-<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>               <span class="n">rec_depth_km</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
-<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>    <span class="n">grn_file</span> <span class="o">=</span> <span class="n">hs</span><span class="o">.</span><span class="n">run_hspec</span><span class="p">()</span>
-<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>
-<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>    <span class="c1"># 2. Green's functions in time: velocity, triangular pulse</span>
-<a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>    <span class="n">grn</span> <span class="o">=</span> <span class="n">read_hspec96_grn</span><span class="p">(</span><span class="n">grn_file</span><span class="p">)</span>
-<a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>    <span class="n">gf</span> <span class="o">=</span> <span class="n">HPulse96</span><span class="p">(</span><span class="n">pulse_type</span><span class="o">=</span><span class="s2">"triangular"</span><span class="p">,</span> <span class="n">ntau</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">idva</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">grn</span><span class="p">)</span>
-<a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a>
-<a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a>    <span class="c1"># 3. Seismograms of a Mw 4.5 normal fault at azimuth 45 deg</span>
-<a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a>    <span class="n">syn</span> <span class="o">=</span> <span class="n">GreensToSeismogram</span><span class="p">()</span><span class="o">.</span><span class="n">synthesize</span><span class="p">(</span><span class="n">gf</span><span class="p">,</span> <span class="n">strike_deg</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">dip_deg</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">rake_deg</span><span class="o">=-</span><span class="mi">90</span><span class="p">,</span>
-<a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a>                                          <span class="n">Mw</span><span class="o">=</span><span class="mf">4.5</span><span class="p">,</span> <span class="n">azimuth_deg</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">back_azimuth_deg</span><span class="o">=</span><span class="mi">225</span><span class="p">,</span>
-<a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a>                                          <span class="n">output</span><span class="o">=</span><span class="s2">"ZNE"</span><span class="p">,</span> <span class="n">return_type</span><span class="o">=</span><span class="s2">"nested_dict"</span><span class="p">)</span>
-<a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a>    <span class="n">st</span> <span class="o">=</span> <span class="n">syn</span><span class="p">[</span><span class="mf">10.0</span><span class="p">][</span><span class="mf">0.0</span><span class="p">][</span><span class="mf">60.0</span><span class="p">]</span>          <span class="c1"># source depth 10 km, receiver 0 km, 60 km</span>
-<a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">st</span><span class="p">)</span>
-<a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a>    <span class="n">st</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fk_synthetics.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">HSpec96</span><span class="p">,</span> <span class="n">SourceDepths</span><span class="p">,</span> <span class="n">make_distances</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fk_synthetics.hpulse96</span><span class="w"> </span><span class="kn">import</span> <span class="n">HPulse96</span><span class="p">,</span> <span class="n">read_hspec96_grn</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">fk_synthetics.synthetic</span><span class="w"> </span><span class="kn">import</span> <span class="n">GreensToSeismogram</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    <span class="c1"># 1. Green's functions in the frequency domain (hprep96 + hspec96)</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>    <span class="n">hs</span> <span class="o">=</span> <span class="n">HSpec96</span><span class="p">(</span><span class="n">workdir</span><span class="o">=</span><span class="s2">"./run"</span><span class="p">)</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>    <span class="n">distances</span> <span class="o">=</span> <span class="n">make_distances</span><span class="p">(</span><span class="mf">20.0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">npts</span><span class="o">=</span><span class="mi">1024</span><span class="p">)</span>   <span class="c1"># 20, 40, ... 100 km</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a>    <span class="n">hs</span><span class="o">.</span><span class="n">prepare</span><span class="p">(</span><span class="s2">"./model.d"</span><span class="p">,</span> <span class="n">distances</span><span class="p">,</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a>               <span class="n">src_depth</span><span class="o">=</span><span class="p">[</span><span class="n">SourceDepths</span><span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">15.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">)],</span>             <span class="c1"># 5, 10, 15 km</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a>               <span class="n">rec_depth_km</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a>    <span class="n">grn_file</span> <span class="o">=</span> <span class="n">hs</span><span class="o">.</span><span class="n">run_hspec</span><span class="p">()</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a>
+<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a>    <span class="c1"># 2. Green's functions in time: velocity, triangular pulse</span>
+<a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a>    <span class="n">grn</span> <span class="o">=</span> <span class="n">read_hspec96_grn</span><span class="p">(</span><span class="n">grn_file</span><span class="p">)</span>
+<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a>    <span class="n">gf</span> <span class="o">=</span> <span class="n">HPulse96</span><span class="p">(</span><span class="n">pulse_type</span><span class="o">=</span><span class="s2">"triangular"</span><span class="p">,</span> <span class="n">ntau</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">idva</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">grn</span><span class="p">)</span>
+<a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a>
+<a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a>    <span class="c1"># 3. Seismograms of a Mw 4.5 normal fault at azimuth 45 deg</span>
+<a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a>    <span class="n">syn</span> <span class="o">=</span> <span class="n">GreensToSeismogram</span><span class="p">()</span><span class="o">.</span><span class="n">synthesize</span><span class="p">(</span><span class="n">gf</span><span class="p">,</span> <span class="n">strike_deg</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">dip_deg</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">rake_deg</span><span class="o">=-</span><span class="mi">90</span><span class="p">,</span>
+<a id="__codelineno-20-20" name="__codelineno-20-20" href="#__codelineno-20-20"></a>                                          <span class="n">Mw</span><span class="o">=</span><span class="mf">4.5</span><span class="p">,</span> <span class="n">azimuth_deg</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">back_azimuth_deg</span><span class="o">=</span><span class="mi">225</span><span class="p">,</span>
+<a id="__codelineno-20-21" name="__codelineno-20-21" href="#__codelineno-20-21"></a>                                          <span class="n">output</span><span class="o">=</span><span class="s2">"ZNE"</span><span class="p">,</span> <span class="n">return_type</span><span class="o">=</span><span class="s2">"nested_dict"</span><span class="p">)</span>
+<a id="__codelineno-20-22" name="__codelineno-20-22" href="#__codelineno-20-22"></a>    <span class="n">st</span> <span class="o">=</span> <span class="n">syn</span><span class="p">[</span><span class="mf">10.0</span><span class="p">][</span><span class="mf">0.0</span><span class="p">][</span><span class="mf">60.0</span><span class="p">]</span>          <span class="c1"># source depth 10 km, receiver 0 km, 60 km</span>
+<a id="__codelineno-20-23" name="__codelineno-20-23" href="#__codelineno-20-23"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">st</span><span class="p">)</span>
+<a id="__codelineno-20-24" name="__codelineno-20-24" href="#__codelineno-20-24"></a>    <span class="n">st</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
 </code></pre></div>
 
 
