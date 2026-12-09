@@ -167,6 +167,11 @@ Second: [<span style="color:#5DADE2;">Earth Velocity models examples</span>](htt
       <ul class="sq-leaves">
         <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/receiver_functions/">Receiver Functions</a></li>
       </ul></li>
+    <li class="sq-branch sq-branch--forward"><span class="sq-node">Forward Modelling</span>
+      <ul class="sq-leaves">
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/synthetic_seismograms/">Synthetic Seismograms</a></li>
+        <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/surface_wave_dispersion/">Surface-Wave Dispersion</a></li>
+      </ul></li>
     <li class="sq-branch sq-branch--utils"><span class="sq-node">Utilities</span>
       <ul class="sq-leaves">
         <li><a class="sq-leaf" href="https://projectisp.github.io/surfquaketutorial.github.io/create_metadata/">Create Metadata</a></li>
