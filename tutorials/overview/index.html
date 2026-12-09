@@ -831,6 +831,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#6-receiver-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Receiver Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-seismic-ambient-noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Seismic Ambient Noise
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -841,17 +863,6 @@
     <span class="md-ellipsis">
       
         The tutorials
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#which-order-should-i-follow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Which order should I follow?
       
     </span>
   </a>
@@ -2649,7 +2660,8 @@
 
 <h1 id="tutorial-book-overview"><span style="color:darkcyan;"> <strong>Tutorial Book: Overview</strong> </span></h1>
 <p>The Tutorial Book is a guided tour of surfquake with real data. Every tutorial uses the command line (and, at the end, Python and a bash script) to solve one problem, step by step, and explains what the results mean and how to judge them. The tutorials build on each other: the first ones teach the tools that all the others use (projects, config files, the interactive plot), and the event-analysis tutorials form a single chain, where the output of one tutorial is the input of the next one.</p>
-<p>This page shows how the tutorials fit together, which data each one uses, and which order to follow.</p>
+<p>This page shows how the tutorials fit together, which data each one uses, and which order to follow. </p>
+<p>All the data are in the <a href="https://github.com/rcabdia/test_surfquake" rel="noopener noreferrer" target="_blank">test_surfquake repository</a>.. Each tutorial says which folders to download.</p>
 <hr />
 <h2 id="the-workflow">The workflow</h2>
 <p>surfquake covers the whole path from raw waveforms to the source of an earthquake. The diagram shows the commands of each stage and the tutorial where you learn them.
@@ -2692,6 +2704,12 @@
 <li><code>source</code>: SourceSpec estimates the moment magnitude, corner frequency and stress drop, using the locations and the focal mechanism catalog. <em>(tutorial coming soon)</em></li>
 <li><code>mti</code>: the full moment tensor from the waveforms. <em>(tutorial coming soon)</em></li>
 </ol>
+<hr />
+<h3 id="6-receiver-functions">6. Receiver Functions</h3>
+<p><img alt="surfquake workflow" src="../img/surfquake_workflow_rf.png" /></p>
+<hr />
+<h3 id="7-seismic-ambient-noise">7. Seismic Ambient Noise</h3>
+<p><img alt="surfquake workflow" src="../img/surfquake_workflow_ant.png" /></p>
 <hr />
 <h2 id="the-tutorials">The tutorials</h2>
 <table>
@@ -2780,32 +2798,12 @@
 </tr>
 </tbody>
 </table>
-<p>All the data are in the <a href="https://github.com/rcabdia/test_surfquake" rel="noopener noreferrer" target="_blank">test_surfquake repository</a>. Each tutorial says which folders to download.</p>
-<hr />
-<h2 id="which-order-should-i-follow">Which order should I follow?</h2>
-<ul>
-<li><strong>New to surfquake?</strong> Start with Tutorials 1 and 1 (Part 2). They introduce the config files, the projects and the interactive plot, which are used everywhere else.</li>
-<li><strong>Signal processing and continuous data:</strong> Tutorial 1 (Part 3), the synthetic signals and Tutorial 2.</li>
-<li><strong>Arrays and three-component stations:</strong> Tutorial 3 (polarization), then beamforming, then cross-correlation, which uses the same ILAR data as beamforming.</li>
-<li><strong>Earthquake analysis:</strong> Tutorials 5 → 6 → 8 in this order, because each one uses the files of the previous one. Tutorial 7 can be read after 5 or after 6: it detects the same earthquakes from another point of view and compares the results with the associator.</li>
-</ul>
-<p>The event-analysis tutorials share one folder, <code>tutorial5</code>, which grows from tutorial to tutorial:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>--tutorial5
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    --data, metadata, configs, project    (Tutorial 5)
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    --picks                               (Tutorial 5: picks and polarities)
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    --associate                           (Tutorial 6: events)
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    --location                            (Tutorial 6: hypocentres)
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    --coincidence                         (Tutorial 7: detections)
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    --focmec, focmec_plots                (Tutorial 8: focal mechanisms)
-</code></pre></div>
 <hr />
 <h2 id="conventions">Conventions</h2>
 <ul>
-<li>All the commands are run from the folder that contains the tutorial folder (<code>tutorial1</code>, <code>tutorial3</code>, <code>tutorial5</code>...).</li>
 <li>Every command has its own help: <code>surfquake &lt;command&gt; -h</code>. <code>surfquake capabilities</code> lists all the commands.</li>
 <li>Config files are created with <code>surfquake make_config</code> and edited by hand. The tutorials show the values used and explain why.</li>
 <li>The figures in the tutorials come from the same commands. Your numbers can differ slightly with another version of surfquake or of its dependencies.</li>
-<li>References follow the style: Lastname, First, et al. "Title." Journal Vol.Num (Year): pages.</li>
 </ul>
 
 
