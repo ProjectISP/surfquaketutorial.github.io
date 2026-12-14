@@ -70,7 +70,7 @@ Each subplot shows one trace with its id, and the traces are split into **pages*
 | Key / action | What it does |
 |--------------|--------------|
 | `n` / `b` | Next / previous page. |
-| **Double left-click** | Add a pick at that time. The terminal asks for the phase and polarity, e.g. `P,U`, `S,D` or just `Pg`. |
+| **Double left-click** | Add a pick at that time. The terminal asks for the phase and polarity, e.g. `P,U`, `S,D` or just `Pg`. With a multi-event pick file, a third value chooses the event: `P,U,2` (event 2) or `P,U,0` (no event). |
 | `1` / `2` / `3` | Quick **P** pick with polarity `?` / `U` (up) / `D` (down). |
 | `4` / `5` / `6` | Quick **S** pick with polarity `?` / `U` / `D`. |
 | `e` | Pick at the mouse position, typing the phase and polarity in the terminal (as the double click). Not available with the `Qt5Agg` backend. |
@@ -99,6 +99,11 @@ Every pick is stored in the header of its trace, in `trace.stats.picks`, as a di
 ```
 
 They are also written, each time you pick, to the file set by `pick_output_file` (default `./picks.csv`). This file is a phase table in the NonLinLoc observation format (station, component, phase, first motion, date and time, amplitude...), which is the input of `surfquake locate`. A pick file can be loaded back on the plot with `auto_load_pick_file: true` or with the command `load_picks`.
+
+When a pick file is loaded (the SurfQuake pick file, or an ISP / NonLinLoc input such as `nll_input.txt`):
+
+- Only the picks inside the time span of the loaded traces are drawn (narrow it with `pick_start` / `pick_end`, or `load_picks --start --end`). The other picks are not lost: they stay in the file and are written back when the picks are saved, in the same format.
+- **Multi-event files** (e.g. the output of the associator) are supported: each event is drawn with its own colour, a line and a label (`show_events`). A new pick goes to the event whose picks are closer than `event_pick_tolerance` seconds, or to the event you give when picking (`P,U,2`).
 
 See [Trace Header](trace_header_documentation.md) for all the header fields and how to use them in Python.
 
@@ -145,7 +150,7 @@ Press `v` on the figure to open the SurfQuake console in the terminal. It lets y
 
 - `help` lists all the commands; `help <command>` shows its syntax and examples. **Always check `help <command>`**: it is the most up-to-date reference.
 - **Trace indices** refer to the traces of the **current page**: `0` is the first subplot, `1` the second... Several traces: a list (`0,2`) or a range (`1-3`). `all` means all the displayed traces.
-- **Commands that modify the traces** (filter, rmean, taper, normalize, flip, reverse, remove_spikes, wiener, cut, rotate, shift, concat, algebra, xcorr, conv, deconv, runpy, back2future, plot_type) **redraw the figure and return to picking mode**. Look at the result and press `v` again to continue.
+- **Commands that modify the traces** (filter, rmean, taper, normalize, flip, reverse, remove_spikes, wiener, rq, denoise, diff, int, remove_response, synch, cut, rotate, shift, concat, algebra, xcorr, conv, deconv, runpy, back2future, plot_type) **redraw the figure and return to picking mode**. Look at the result and press `v` again to continue. With `show_mode off` the figure is not redrawn and you stay in the prompt, to run several commands and look at the result once.
 - **Analysis commands** (spectrum, spectrogram, cwt, coh, beam, smap, stack, pm) open an auxiliary figure and do not modify the traces. You stay in the prompt.
 - **Close auxiliary figures with `Esc` or `Enter`**, not with the window's close button: otherwise the prompt may freeze and you cannot return to picking mode.
 - The arrow keys recall previous commands; `history` lists them.
@@ -160,6 +165,9 @@ Press `v` on the figure to open the SurfQuake console in the terminal. It lets y
 | `p` | Return to picking mode. |
 | `back2future` / `b2f` | Restore the traces as they were loaded, undoing all the processing. Needs `back2future: true` in the configuration. |
 | `history [N]` | Show the last N commands (default 10). |
+| `show_mode` | <code>show_mode [on&#124;off]</code>: redraw the seismograms after every command that changes the traces (`on`, default) or not (`off`). Without argument, shows the current value. |
+| `macro` / `batch` | `macro <file> [--keep-going]`: run the commands of a text file, one per line, as if you typed them (see [Macros](#macros)). |
+| `pause` | `pause [seconds]`: wait for Enter, or that many seconds. Useful inside a macro to watch it step by step. |
 | `info` | Print the headers of the traces (as `surfquake info`), including picks and event information. |
 | `exit` | Close the interactive session. |
 
@@ -173,6 +181,11 @@ Press `v` on the figure to open the SurfQuake console in the terminal. It lets y
 | `normalize` / `norm` | <code>normalize [--mode trace&#124;global]</code> | `trace`: every trace peaks at 1. `global`: all traces divided by the largest amplitude, keeping relative amplitudes (use it with `sharey: true`). |
 | `remove_spikes` | `remove_spikes [--window <s>] [--sigma <f>]` | Hampel filter: samples further than `sigma` robust deviations from the moving median are replaced by it (defaults 1 s, 5). |
 | `wiener` | <code>wiener [--ncoeff n] [--mu off&#124;on&#124;v] [--epsilon off&#124;on&#124;e] [--update sac&#124;lms] [--start t --end t]</code> | Prediction-error (SAC WIENER) filter, designed on the selected time window, which must contain noise only. Whitens the noise and enhances onsets. |
+| `rq` | <code>rq [--q Q] [--r &lt;km&gt;&#124;header] [--c &lt;km/s&gt;] [--eta e] [--fref Hz] [--fmax Hz] [--max_gain g]</code> | Remove the seismic Q factor (SAC RQ): the amplitude spectrum is multiplied by $\exp(\pi R f / (Q C))$, keeping the phase. `--r header` takes the distance from the event information. Use `--fmax` or `--max_gain` to avoid amplifying high-frequency noise. |
+| `denoise` | `denoise [--wavelet <name>] [--threshold t]` | Wavelet (DWT) denoising: soft threshold of the detail coefficients (default `sym4`, 0.04). |
+| `diff` / `int` | <code>diff [--method gradient&#124;spectral]</code> <br> <code>int [--method cumtrapz&#124;spline&#124;spectral]</code> | Differentiate / integrate the traces (e.g. velocity to acceleration or to displacement). Use `rmean` and `taper` before integrating. |
+| `remove_response` | <code>remove_response [--units DISP&#124;VEL&#124;ACC&#124;WA] [--pre_filt f1 f2 f3 f4] [--water_level dB]</code> | Remove the instrument response, or simulate a Wood-Anderson (`WA`). Needs the inventory (`-i`). |
+| `synch` | <code>synch [mccc&#124;starttime]</code> | Synchronise the traces: by multichannel cross-correlation (`mccc`, default, no picks needed) or to a common start time. The picks keep their absolute times. To align on a phase, use `shift`. |
 | `flip` | <code>flip [&lt;index&gt;&#124;all]</code> | Invert the polarity. |
 | `reverse` | <code>reverse [&lt;index&gt;&#124;all]</code> | Reverse the traces in time. |
 | `cut` | `cut` <br> `cut --phase <name> <before> <after>` <br> `cut --reference <before> <after>` <br> `cut --start "<UTC>" --end "<UTC>"` | Trim the traces to the selected time window, around a pick, around the last reference time, or between two dates (`YYYY-MM-DD HH:MM:SS`). |
@@ -210,7 +223,7 @@ These commands use the selected time window if there is one. See [Time-Frequency
 | Command | Syntax | Description |
 |---------|--------|-------------|
 | `pm` | `pm` | Particle motion of every complete three-component station (ZNE, Z12, ZYX) in the selected time window. See [Particle Motion](particle_motion_documentation.md). |
-| `load_picks` | `load_picks --file <path>` | Load picks from a phase file (NonLinLoc format) and draw them. |
+| `load_picks` | `load_picks --file <path> [--delim <char>] [--start <time>] [--end <time>] [--all]` | Load picks from a pick table (SurfQuake pick file or ISP / NonLinLoc input, single or multi-event) and draw them. Only the picks inside the traces (or between `--start` and `--end`, `YYYY-MM-DDTHH:MM:SS`) are drawn; `--all` loads every pick. Later edits are written back to the same file. |
 | `plot_type` | <code>plot_type standard&#124;record&#124;overlay</code> | Change the layout. |
 
 ### Your own scripts
@@ -233,6 +246,29 @@ These commands use the selected time window if there is one. See [Time-Frequency
 >> write --folder_path ./processed_h5
 >> p
 ```
+
+### Macros
+
+A macro is a text file with one prompt command per line, run with `macro <file>` (or `batch <file>`) exactly as if you typed the commands. Use it to repeat the same processing on every event or day.
+
+```
+# my_processing.txt: comments start with '#', empty lines are ignored
+rmean
+taper --max_percentage 0.05
+filter bandpass 1 10 --corners 4
+cut --start "2021-01-26 21:43:30" --end "2021-01-26 21:44:30"
+spectrum all
+```
+
+```
+>> macro my_processing.txt
+```
+
+- `show_mode` is off while the macro runs, and the figure is redrawn once at the end. Add `show_mode on` or `pause` lines to watch every step.
+- An unknown or failing command stops the macro; `--keep-going` runs the rest anyway.
+- `p` or `exit` in the file end the macro (and the prompt).
+- A macro can call another macro (at most 5 levels, never itself).
+- Relative paths in the file are relative to the folder where you started surfquake.
 
 ---
 
@@ -258,7 +294,12 @@ plotting:
   show_arrivals: false
   pick_output_file: ./picks.csv
   auto_load_pick_file: false
+  pick_start: null
+  pick_end: null
+  event_pick_tolerance: 30
   show_info_picks: false
+  show_events: true
+  cf_mode: alone
   show_crosshair: false
   plot_output_path: null
   format_save: png
@@ -298,8 +339,12 @@ plotting:
 |-----|---------|-------------|
 | `show_arrivals` | `false` | Draw the origin time (blue) and the theoretical arrivals (green, dashed, labelled) stored in the headers. |
 | `pick_output_file` | `./picks.csv` | File where the picks are written (NonLinLoc phase format). |
-| `auto_load_pick_file` | `false` | Load the picks of `pick_output_file` when the figure opens. |
+| `auto_load_pick_file` | `false` | Load the picks of `pick_output_file` when the figure opens (only those inside the time span of the traces). |
+| `pick_start`, `pick_end` | `null` | Narrow the time span of the loaded picks (`YYYY-MM-DDTHH:MM:SS`). `null`: start / end of the traces. |
+| `event_pick_tolerance` | 30 | Multi-event pick files: a new pick goes to the event whose picks span [first pick − tolerance, last pick + tolerance] (s). |
 | `show_info_picks` | `false` | Show a box with the information of the current pick. |
+| `show_events` | `true` | Draw the events of a multi-event pick file (line, label and picks in the event colour). |
+| `cf_mode` | `alone` | Characteristic functions (envelope, snr, entropy, kurtosis, cwt_cf). `alone`: only the CFs are drawn and the commands act on them. `both`: the standard plot shows the seismogram (semi-transparent, left axis) and its CF (orange, right axis), and the commands act on the seismograms. See [Characteristic Functions](characteristic_functions_documentation.md). |
 | `show_crosshair` | `false` | Dashed lines following the mouse. `single`: vertical line in all subplots and horizontal line in the one under the mouse (recommended; `true` means this). `vertical`, `horizontal` (useful with `sharey: true`), `all`, or `false`. |
 
 ### Saving figures
