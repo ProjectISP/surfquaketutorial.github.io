@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../img/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
       
       
 
@@ -2692,7 +2692,7 @@ U = \frac{1/T_A - 1/T_B}{1/(T_A c_A) - 1/(T_B c_B)}
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>-o, --out           [OPTIONAL] Output CSV (default: &lt;model name&gt;_dispersion.csv next to the model)
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>-w, --wave          [OPTIONAL] rayleigh, love or both (default both)
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>-n, --nmodes        [OPTIONAL] Number of modes, 1 = fundamental only (default 1)
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>-p, --periods       [OPTIONAL] Periods [s]: a comma list "1,2,5,10" or a file with the periods
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>-p, --periods       [OPTIONAL] Periods [s]: a comma list &quot;1,2,5,10&quot; or a file with the periods
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>                    in the first column. Overrides --pmin/--pmax/--np
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>--pmin, --pmax      [OPTIONAL] Period range [s] (default 1 to 150)
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>--np                [OPTIONAL] Number of periods (default 100)
@@ -2822,42 +2822,42 @@ U = \frac{1/T_A - 1/T_B}{1/(T_A c_A) - 1/(T_B c_B)}
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/surf_disp/surf96.py" rel="noopener noreferrer" target="_blank"><code>LayeredModel</code></a></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>LayeredModel(h, vp, vs, rho)
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    """
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    &quot;&quot;&quot;
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    - h: thicknesses [km] of the N-1 layers above the half-space
 <a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    - vp, vs, rho: N values, the last one is the half-space
 <a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>      (vs = 0 in the first layer = water layer)
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    """
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    &quot;&quot;&quot;
 </code></pre></div>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/surf_disp/surf96.py" rel="noopener noreferrer" target="_blank"><code>Surf96Solver</code></a></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>class Surf96Solver:
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    def __init__(self, model: LayeredModel, iflsph: int = 0, backend: str = "auto")
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    def __init__(self, model: LayeredModel, iflsph: int = 0, backend: str = &quot;auto&quot;)
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        """
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>        &quot;&quot;&quot;
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>        - iflsph: 0 flat Earth, 1 spherical Earth (earth-flattening)
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        - backend: "auto" (Numba if available), "numba" or "python" (reference implementation)
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>        - backend: &quot;auto&quot; (Numba if available), &quot;numba&quot; or &quot;python&quot; (reference implementation)
 <a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
 <a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        Methods:
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>        - dispersion(periods, wave="rayleigh", nmodes=1, return_group=False,
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>        - dispersion(periods, wave=&quot;rayleigh&quot;, nmodes=1, return_group=False,
 <a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>                     ddc=0.005, hfrac=0.005)
 <a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>          returns dict(periods, phase (nmodes, nper), group (nmodes, nper) or None, state)
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>        """
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>        &quot;&quot;&quot;
 </code></pre></div>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/surf_disp/surf96.py" rel="noopener noreferrer" target="_blank"><code>dispersion_many</code></a>: many models in parallel.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>dispersion_many(models, periods, wave="rayleigh", nmodes=1, return_group=False,
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>                iflsph=0, backend="auto", n_threads=None)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>dispersion_many(models, periods, wave=&quot;rayleigh&quot;, nmodes=1, return_group=False,
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>                iflsph=0, backend=&quot;auto&quot;, n_threads=None)
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    """
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    &quot;&quot;&quot;
 <a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    - models: list of LayeredModel (they may have different numbers of layers)
 <a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    - n_threads: CPU cores to use (default: all)
 <a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    returns dict(periods, phase (nmodels, nmodes, nper), group or None, state: list)
-<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    """
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    &quot;&quot;&quot;
 </code></pre></div>
 <p><a href="https://github.com/rcabdia/SurfQuakeCore/blob/main/surfquakecore/surf_disp/disp_tools.py" rel="noopener noreferrer" target="_blank"><code>disp_tools</code></a>: the functions used by <code>surfquake surfdisp</code>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>read_model96(path)                    -&gt; (LayeredModel, iflsph, title)
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>make_periods(pmin, pmax, npts, spacing="log", periods=None)
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>dispersion_table(model, periods, waves=("rayleigh", "love"), nmodes=1, group=True, iflsph=0)
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>make_periods(pmin, pmax, npts, spacing=&quot;log&quot;, periods=None)
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>dispersion_table(model, periods, waves=(&quot;rayleigh&quot;, &quot;love&quot;), nmodes=1, group=True, iflsph=0)
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>write_dispersion_csv(table, out)
-<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>plot_dispersion(table, out_figure, title="")
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>plot_dispersion(table, out_figure, title=&quot;&quot;)
 </code></pre></div>
 <h2 id="example-script">Example script</h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -2865,19 +2865,19 @@ U = \frac{1/T_A - 1/T_B}{1/(T_A c_A) - 1/(T_B c_B)}
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">surfquakecore.surf_disp.disp_tools</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">read_model96</span><span class="p">,</span> <span class="n">make_periods</span><span class="p">,</span> <span class="n">dispersion_table</span><span class="p">,</span>
 <a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>                                                <span class="n">write_dispersion_csv</span><span class="p">,</span> <span class="n">plot_dispersion</span><span class="p">)</span>
 <a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
-<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
 <a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="c1"># one model, as `surfquake surfdisp`</span>
-<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="n">model</span><span class="p">,</span> <span class="n">iflsph</span><span class="p">,</span> <span class="n">title</span> <span class="o">=</span> <span class="n">read_model96</span><span class="p">(</span><span class="s2">"./DOCTAR-1D.out"</span><span class="p">)</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="n">model</span><span class="p">,</span> <span class="n">iflsph</span><span class="p">,</span> <span class="n">title</span> <span class="o">=</span> <span class="n">read_model96</span><span class="p">(</span><span class="s2">&quot;./DOCTAR-1D.out&quot;</span><span class="p">)</span>
 <a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="n">periods</span> <span class="o">=</span> <span class="n">make_periods</span><span class="p">(</span><span class="n">pmin</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">pmax</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">npts</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>                 <span class="c1"># log-spaced</span>
-<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="n">table</span> <span class="o">=</span> <span class="n">dispersion_table</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">periods</span><span class="p">,</span> <span class="n">waves</span><span class="o">=</span><span class="p">(</span><span class="s2">"rayleigh"</span><span class="p">,</span> <span class="s2">"love"</span><span class="p">),</span> <span class="n">nmodes</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="n">table</span> <span class="o">=</span> <span class="n">dispersion_table</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">periods</span><span class="p">,</span> <span class="n">waves</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;rayleigh&quot;</span><span class="p">,</span> <span class="s2">&quot;love&quot;</span><span class="p">),</span> <span class="n">nmodes</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
 <a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>                             <span class="n">group</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">iflsph</span><span class="o">=</span><span class="n">iflsph</span><span class="p">)</span>
-<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>    <span class="n">write_dispersion_csv</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="s2">"./DOCTAR-1D_dispersion.csv"</span><span class="p">)</span>
-<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>    <span class="n">plot_dispersion</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="s2">"./DOCTAR-1D_dispersion.pdf"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">)</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>    <span class="n">write_dispersion_csv</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="s2">&quot;./DOCTAR-1D_dispersion.csv&quot;</span><span class="p">)</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>    <span class="n">plot_dispersion</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="s2">&quot;./DOCTAR-1D_dispersion.pdf&quot;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">title</span><span class="p">)</span>
 <a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>
 <a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>    <span class="c1"># the solver directly: Rayleigh, 3 modes</span>
-<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>    <span class="n">out</span> <span class="o">=</span> <span class="n">Surf96Solver</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">iflsph</span><span class="p">)</span><span class="o">.</span><span class="n">dispersion</span><span class="p">(</span><span class="n">periods</span><span class="p">,</span> <span class="n">wave</span><span class="o">=</span><span class="s2">"rayleigh"</span><span class="p">,</span> <span class="n">nmodes</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>    <span class="n">out</span> <span class="o">=</span> <span class="n">Surf96Solver</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">iflsph</span><span class="p">)</span><span class="o">.</span><span class="n">dispersion</span><span class="p">(</span><span class="n">periods</span><span class="p">,</span> <span class="n">wave</span><span class="o">=</span><span class="s2">&quot;rayleigh&quot;</span><span class="p">,</span> <span class="n">nmodes</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
 <a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>                                                 <span class="n">return_group</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="s2">"phase"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>                                          <span class="c1"># (3, 100)</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="s2">&quot;phase&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>                                          <span class="c1"># (3, 100)</span>
 <a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>
 <a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>    <span class="c1"># many models in parallel (e.g. inside an inversion): perturb the S velocities</span>
 <a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
@@ -2886,8 +2886,8 @@ U = \frac{1/T_A - 1/T_B}{1/(T_A c_A) - 1/(T_B c_B)}
 <a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a>        <span class="n">vs</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">vs</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">0.03</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">nlayer</span><span class="p">))</span>
 <a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a>        <span class="n">vs</span><span class="p">[</span><span class="n">model</span><span class="o">.</span><span class="n">vs</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>                                         <span class="c1"># keep the water layer</span>
 <a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a>        <span class="n">models</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">LayeredModel</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">h</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">vp</span><span class="p">,</span> <span class="n">vs</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">rho</span><span class="p">))</span>
-<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a>    <span class="n">res</span> <span class="o">=</span> <span class="n">dispersion_many</span><span class="p">(</span><span class="n">models</span><span class="p">,</span> <span class="n">periods</span><span class="p">,</span> <span class="n">wave</span><span class="o">=</span><span class="s2">"rayleigh"</span><span class="p">,</span> <span class="n">nmodes</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">return_group</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">"phase"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>                                          <span class="c1"># (200, 1, 100)</span>
+<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a>    <span class="n">res</span> <span class="o">=</span> <span class="n">dispersion_many</span><span class="p">(</span><span class="n">models</span><span class="p">,</span> <span class="n">periods</span><span class="p">,</span> <span class="n">wave</span><span class="o">=</span><span class="s2">&quot;rayleigh&quot;</span><span class="p">,</span> <span class="n">nmodes</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">return_group</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s2">&quot;phase&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>                                          <span class="c1"># (200, 1, 100)</span>
 </code></pre></div>
 
 
@@ -2978,10 +2978,10 @@ U = \frac{1/T_A - 1/T_B}{1/(T_A c_A) - 1/(T_B c_B)}
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.tabs.sticky", "navigation.sections", "navigation.expand", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       
